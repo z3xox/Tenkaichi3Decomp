@@ -595,8 +595,10 @@ int Ui_Init(SDL_Window *window, SDL_GPUDevice *device, void *gl_context, const c
             gPortNetMenuRequest = 1;
         }
         if (sForceTab == 10) { // testing: the Tech tab (8 is the exit question's)
-            sForceTab = 9;
+            sForceTab = 10;
         } else if (sForceTab == 11) { // testing: the Mods tab
+            sForceTab = 9;
+        } else if (sForceTab == 12) { // testing: the Ranked online tab
             sForceTab = 8;
         } else if (sForceTab == 8) { // testing: the exit question
             sForceTab = -1;
@@ -1855,6 +1857,27 @@ static void online_tab(void) {
     }
 }
 
+// Ranked online: the player's rating and the way into a ranked match. There is no rating system yet, so the
+// rating is shown empty and "Find match" has nothing to start; ranked_find_match is where it will be hooked up.
+static int sRankedElo = -1; // this player's ELO rating; -1 none yet
+
+static void ranked_find_match(void) {
+    // (not yet: no ranked matchmaking)
+}
+
+static void ranked_tab(void) {
+    ImGui::AlignTextToFramePadding();
+    if (sRankedElo >= 0) {
+        ImGui::Text("Your ELO: %d", sRankedElo);
+    } else {
+        ImGui::Text("Your ELO:");
+    }
+    ImGui::Spacing();
+    if (ImGui::Button("Find match")) {
+        ranked_find_match();
+    }
+}
+
 static void ui_tab(PortVideo &v) {
     if (sLanguageCount > 0) {
         bool overridden = getenv("BT3_MENU_LANG") != NULL && getenv("BT3_MENU_LANG")[0] != '\0';
@@ -2308,7 +2331,7 @@ static void build(void) {
         open = false;
     }
     if (sForceTab < 0 && (pad_pressed(ImGuiKey_GamepadL1) || pad_pressed(ImGuiKey_GamepadR1))) {
-        sForceTab = (sTab + (ImGui::IsKeyPressed(ImGuiKey_GamepadL1, false) ? 9 : 1)) % 10;
+        sForceTab = (sTab + (ImGui::IsKeyPressed(ImGuiKey_GamepadL1, false) ? 10 : 1)) % 11;
         sPadTab = true;
     }
     ImGui::SetNextWindowPos(ImVec2(io.DisplaySize.x * 0.5f, io.DisplaySize.y * 0.5f), ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
@@ -2400,8 +2423,9 @@ static void build(void) {
             if (tab("Cheats", 5)) { cheats_tab(); ImGui::EndTabItem(); }
             if (tab("Misc", 6)) { misc_tab(); ImGui::EndTabItem(); }
             if (tab("Online", 7)) { online_tab(); ImGui::EndTabItem(); }
-            if (tab("Mods", 8)) { ModsUi_Tab(); ImGui::EndTabItem(); }
-            if (tab("Tech", 9)) { tech_tab(); ImGui::EndTabItem(); }
+            if (tab("Ranked online", 8)) { ranked_tab(); ImGui::EndTabItem(); }
+            if (tab("Mods", 9)) { ModsUi_Tab(); ImGui::EndTabItem(); }
+            if (tab("Tech", 10)) { tech_tab(); ImGui::EndTabItem(); }
             { // the window as wide as its row of tabs needs, at the menu's size (all in sight, none squeezed)
                 ImGuiTabBar *bar = ImGui::GetCurrentContext()->CurrentTabBar;
                 ImGuiWindow *win = ImGui::FindWindowByName("Settings"); // (the tabs' content is a child: the window itself)
