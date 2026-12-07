@@ -16,7 +16,7 @@ a94212278ad76b25	Batalla Dragón en línea
 # Evolution Z
 3d369436311831a0	Evolución Z
 # Ultimate Training
-a3eef288166f4c08	Entrenamiento definitivo
+a3eef288166f4c08	Entrenamiento
 # Data Center
 8c3ea2d345ee40d2	Centro de datos
 # Character Reference
