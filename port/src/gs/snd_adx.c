@@ -223,7 +223,13 @@ static int decode(Player *p, int16_t *out, int frames) {
     float gl[2], gr[2];
 
     for (ch = 0; ch < 2; ch++) { /* pan per input channel */
-        int pan = p->pan[ch] != PAN_AUTO ? p->pan[ch] : p->channels == 1 ? 0 : ch == 0 ? -15 : 15;
+        /* A stereo file's channel keeps its side, and the pan the game gives moves it from there, as CRI's library
+           did: the game starts its music with pan 0 on both channels (src/sys/adx.c, Bgm_Play), which taken as a
+           place put both in the middle and played every stereo song in mono. A mono file's pan is the place. */
+        int side = p->channels == 1 ? 0 : ch == 0 ? -15 : 15;
+        int pan = p->pan[ch] == PAN_AUTO ? side : p->channels == 1 ? p->pan[ch] : side + p->pan[ch];
+        if (pan < -15) { pan = -15; }
+        if (pan > 15) { pan = 15; }
         if (sMono) { pan = 0; }
         gl[ch] = pan <= 0 ? 1.0f : (float)(15 - pan) / 15.0f;
         gr[ch] = pan >= 0 ? 1.0f : (float)(15 + pan) / 15.0f;
