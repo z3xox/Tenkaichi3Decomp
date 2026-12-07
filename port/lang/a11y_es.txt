@@ -1708,10 +1708,7 @@ d8417b41ca27bc8f	Escenario nuevo
 ~datos repet.	datos de repetición
 ~dat. rep.	datos de repetición
 ~repet.	repetición
-~Guar. datos rep.	Guardar datos de repetición
-~datos repet.	datos de repetición
 ~datos rep.	datos de repetición
-~repet.	repetición
 ~Personaj. contraseña	Personaje de contraseña
 ~Personaj.	Personaje
 ~Aleator.	Aleatorio
