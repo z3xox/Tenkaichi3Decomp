@@ -3442,6 +3442,13 @@ the game uses.
   mediodía"), a character with the name a select gave, an item with the item text's (loaded with the list), when
   the whole name starts as the short one does.
 
+## Screen reader: Sim Dragon's greyed-out buttons and the turns to the fight
+
+- **The board's greyed-out buttons** (`SimState.off`; the cursor skips them) are said in the board's state (on the
+  day's start and F3), with why ("Senzu (12 turns)": the bean's wait; training and exploring wait for health above
+  20 percent), and each time one greys out or opens again.
+- **The turns to the round's fight** (on its last turn) follow the turn when it changes and are in the state.
+
 ## Menu fonts: two settings that draw text from a TrueType font (pull request #64, 2026-10-13)
 
 By Victorgonl (pull request #64), merged with fixes on top. Notes for users: `docs/port/menu_font.md`.

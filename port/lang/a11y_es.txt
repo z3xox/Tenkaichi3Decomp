@@ -1801,3 +1801,20 @@ de308304c6da03d2	%s puntos Z
 # The copyright page (a picture, in English on every disc), said in the reader's language
 # © 2007 Atari, Inc. All rights reserved. © 2007 Bird Studio/Shueisha, Toei Animation. Licensed by Funimation Productions, Ltd. All Rights Reserved. Dragon Ball, Dragon Ball Z, Dragon Ball GT, and all logos, character names and distinctive likenesses thereof are trademarks of Toei Animation. Developed by Namco Bandai Games Inc. Game: © 2007 Namco Bandai Games Inc. Marketed and distributed by Atari, Inc., New York, NY. Atari and the Atari logo are trademarks owned by Atari Interactive, Inc. All other trademarks are the property of their respective owners. "PlayStation" and the "PS" Family logo are registered trademarks of Sony Computer Entertainment Inc. The ESRB rating icons are registered trademarks of the Entertainment Software Association.
 a02e250b412788ee	© 2007 Atari, Inc. Todos los derechos reservados. © 2007 Bird Studio/Shueisha, Toei Animation. Con licencia de Funimation Productions, Ltd. Todos los derechos reservados. Dragon Ball, Dragon Ball Z, Dragon Ball GT y todos los logotipos, nombres de personajes y rasgos distintivos de estos son marcas comerciales de Toei Animation. Desarrollado por Namco Bandai Games Inc. Juego: © 2007 Namco Bandai Games Inc. Comercializado y distribuido por Atari, Inc., Nueva York, NY. Atari y el logotipo de Atari son marcas comerciales propiedad de Atari Interactive, Inc. Todas las demás marcas comerciales son propiedad de sus respectivos dueños. "PlayStation" y el logotipo de la familia "PS" son marcas registradas de Sony Computer Entertainment Inc. Los iconos de clasificación de la ESRB son marcas registradas de la Entertainment Software Association.
+# Sim Dragon: the board's greyed-out buttons, the turns to the round's fight
+# . Not available: 
+6b001e92fb20bd4d	. No disponible: 
+#  (%d turns)
+05680a9a110dc133	 (%d turnos)
+#  (little health)
+2b89c9cc25511cb4	 (poca salud)
+# . The fight next turn
+54b75fda8d9c9d94	. La pelea es en el próximo turno
+# . The fight in %d turns
+96a1103c589162dc	. La pelea en %d turnos
+# . The fight is this turn
+8555d00889e3c54f	. La pelea es en este turno
+# %s: not available
+8e6592c1e020efc7	%s: no disponible
+# %s: available again
+c7204770b7d5907e	%s: disponible otra vez

@@ -5129,6 +5129,58 @@ static void sim_items(char *out, int cap) {
     }
 }
 
+/* The name of board button `button` (0 train, 1 explore, 2 rest, 3 senzu): the bracketed word of its line. */
+static void sim_button_name(char *out, int cap, int button) {
+    A11ySimDay GAME_PTR d = gSimDay;
+    char line[A11Y_TEXT], *end;
+
+    if (d == NULL || text_line(line, sizeof(line), d->msgText, SIMDAY_LINE_BUTTON + button) == 0 || line[0] != '[' ||
+        (end = strchr(line, ']')) == NULL) {
+        snprintf(out, cap, trc("menu", "Item %d"), button + 1);
+        return;
+    }
+    *end = '\0';
+    snprintf(out, cap, "%s", line + 1);
+}
+
+/* The board's greyed-out buttons (the cursor skips them) into out at n, as ". Not available: Senzu, 12 turns": the
+   senzu waits turns after it is eaten, training and exploring wait for health above 20 percent. */
+static size_t sim_blocked(char *out, size_t cap, size_t n) {
+    A11ySimRun GAME_PTR r = SIM_RUN;
+    char name[128];
+    int i, first = 1;
+
+    for (i = 0; i < 4 && n < cap; i++) {
+        if (!((r->off >> i) & 1)) {
+            continue;
+        }
+        sim_button_name(name, sizeof(name), i);
+        n += (size_t)snprintf(out + n, cap - n, "%s%s", first ? tr(". Not available: ") : ", ", name);
+        if (i == 3 && r->wait > 0 && n < cap) {
+            n += (size_t)snprintf(out + n, cap - n, tr(" (%d turns)"), r->wait);
+        } else if (i < 2 && n < cap) {
+            n += (size_t)snprintf(out + n, cap - n, "%s", tr(" (little health)"));
+        }
+        first = 0;
+    }
+    return n;
+}
+
+/* The turns until the round's fight (it is on the last turn) into out at n. */
+static size_t sim_fight_in(char *out, size_t cap, size_t n, int turn) {
+    int left = 9 - turn % 10;
+
+    if (n < cap) {
+        if (left > 0) {
+            n += (size_t)snprintf(out + n, cap - n, left == 1 ? tr(". The fight next turn") : tr(". The fight in %d turns"),
+                                  left);
+        } else {
+            n += (size_t)snprintf(out + n, cap - n, "%s", tr(". The fight is this turn"));
+        }
+    }
+    return n;
+}
+
 /* The board's state: round, turn, level, the four stats and the items. Also on F3 while the board is on. */
 static void sim_status(int flags) {
     A11ySimDay GAME_PTR d = gSimDay;
@@ -5136,13 +5188,17 @@ static void sim_status(int flags) {
     char text[A11Y_TEXT], items[A11Y_TEXT / 2];
     int max = d != NULL && d->level != NULL && r->level >= 0 && r->level <= SIM_LEVEL_MAX ? d->level[r->level].max : 0;
 
+    size_t n;
+
     sim_items(items, sizeof(items));
-    snprintf(text, sizeof(text),
-             tr("Round %d, turn %d of %d. Level %d. Attack %d and defence %d, of %d. Health %d percent. Points %d. "
-                "Items: %s"),
-             r->turn / 10 + 1, r->turn % 10 + 1, 10, r->level + 1, r->stat[0], r->stat[1], max, r->stat[2],
-             r->stat[3] * 100, items);
-    PortA11y_Say(text, flags);
+    n = (size_t)snprintf(text, sizeof(text),
+                         tr("Round %d, turn %d of %d. Level %d. Attack %d and defence %d, of %d. Health %d percent. "
+                            "Points %d. Items: %s"),
+                         r->turn / 10 + 1, r->turn % 10 + 1, 10, r->level + 1, r->stat[0], r->stat[1], max, r->stat[2],
+                         r->stat[3] * 100, items);
+    n = sim_fight_in(text, sizeof(text), n, r->turn);
+    sim_blocked(text, sizeof(text), n);
+    say_long(text, flags);
 }
 
 /* 1 when the board is on (F3 says its state then: fight_gauges). */
@@ -5337,7 +5393,7 @@ static int sim_has_items(void) {
 }
 
 static void sim_day(void) {
-    static int open, state, cur, turn, event, versus, said = -1;
+    static int open, state, cur, turn, event, versus, off, said = -1;
     A11ySimDay GAME_PTR d = gSimDay;
     A11ySimRun GAME_PTR r;
     char text[A11Y_TEXT], line[A11Y_TEXT], name[128], foe[128];
@@ -5357,6 +5413,7 @@ static void sim_day(void) {
         open = 1;
         state = cur = event = versus = -1;
         turn = r->turn;
+        off = r->off;
         sim_status(follow());
         sim_changes(1);
     }
@@ -5366,9 +5423,25 @@ static void sim_day(void) {
     case SIMDAY_ST_TRAIN:
         sSimMsg = 1;
         if (r->turn != turn) {
+            size_t n;
+
             turn = r->turn;
-            snprintf(text, sizeof(text), tr("Round %d, turn %d of %d"), turn / 10 + 1, turn % 10 + 1, 10);
+            n = (size_t)snprintf(text, sizeof(text), tr("Round %d, turn %d of %d"), turn / 10 + 1, turn % 10 + 1, 10);
+            sim_fight_in(text, sizeof(text), n, turn);
             PortA11y_Say(text, 0);
+        }
+        if (r->off != off) { /* a button greyed out or open again (the cursor skips the greyed ones) */
+            int i;
+
+            for (i = 0; i < 4; i++) {
+                if (((r->off ^ off) >> i) & 1) {
+                    sim_button_name(name, sizeof(name), i);
+                    snprintf(text, sizeof(text), (r->off >> i) & 1 ? tr("%s: not available") : tr("%s: available again"),
+                             name);
+                    PortA11y_Say(text, 0);
+                }
+            }
+            off = r->off;
         }
         now = d->cur[d->state];
         if (!entered && now == cur) {
