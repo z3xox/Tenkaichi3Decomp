@@ -1673,3 +1673,8 @@ a02e250b412788ee	© 2007 Atari, Inc. Tutti i diritti riservati. © 2007 Bird Stu
 8e6592c1e020efc7	%s: non disponibile
 # %s: available again
 c7204770b7d5907e	%s: di nuovo disponibile
+# Sim Dragon: the board reader's hint, the round's picture
+# F3 repeats the board's state
+a3d3230c5526637e	F3 ripete lo stato del tabellone
+# Round %d. X starts the fight
+80a52f122d847e52	Round %d. X inizia il combattimento

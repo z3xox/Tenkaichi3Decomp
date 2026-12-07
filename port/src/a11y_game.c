@@ -5082,6 +5082,8 @@ extern A11ySimDay GAME_PTR gSimDay; /* NULL outside the board */
 #define SIMDAY_ST_VERSUS 5
 #define SIMDAY_ST_WINDOW 6
 #define SIMDAY_ST_WINDOW_ITEMS 7
+#define SIMDAY_ST_ROUND 10       /* the round's picture, then its wait for X (11) */
+#define SIMDAY_ST_ROUND_WAIT 11
 #define SIMDAY_LINE_BUTTON 0x50  /* + button: what the board's button does */
 #define SIMDAY_LINE_TRAIN 0x54   /* + training */
 #define SIM_LEVEL_MAX 6
@@ -5405,7 +5407,7 @@ static int sim_has_items(void) {
 }
 
 static void sim_day(void) {
-    static int open, state, cur, turn, event, versus, off, said = -1;
+    static int open, state, cur, turn, event, versus, off, round, said = -1;
     A11ySimDay GAME_PTR d = gSimDay;
     A11ySimRun GAME_PTR r;
     char text[A11Y_TEXT], line[A11Y_TEXT], name[128], foe[128];
@@ -5420,20 +5422,23 @@ static void sim_day(void) {
     if (!(d->flags & SIMDAY_STARTED)) {
         return;
     }
+    /* the board's message window is read here alone, in every state (msg_window stays quiet) */
+    sSimMsg = 1;
     r = SIM_RUN;
     if (!open) {
         open = 1;
-        state = cur = event = versus = -1;
+        state = cur = event = versus = round = -1;
         turn = r->turn;
         off = r->off;
         sim_status(follow());
+        PortA11y_Say(tr("F3 repeats the board's state"), 0);
         sim_changes(1);
     }
     entered = d->state != state;
     switch (d->state) {
     case SIMDAY_ST_BOARD:
     case SIMDAY_ST_TRAIN:
-        sSimMsg = 1;
+        /* the cursor's button or training: the message window shows its line, said with it */
         if (r->turn != turn) {
             size_t n;
 
@@ -5455,6 +5460,7 @@ static void sim_day(void) {
             }
             off = r->off;
         }
+        said = d->msgLine;
         now = d->cur[d->state];
         if (!entered && now == cur) {
             break;
@@ -5468,7 +5474,6 @@ static void sim_day(void) {
         say_item(line, now, d->state == SIMDAY_ST_BOARD ? 4 : 3, follow());
         break;
     case SIMDAY_ST_SELECT: /* the question (the message window's line, said here with the answer) and yes / no */
-        sSimMsg = 1;
         now = d->cur[SIMDAY_ST_SELECT];
         if ((entered || now != cur) && now >= 0 && now < 2) {
             cur = now;
@@ -5486,6 +5491,14 @@ static void sim_day(void) {
             cached_name(name, sizeof(name), SIM_PLAYER);
             cached_name(foe, sizeof(foe), d->enemyChara);
             snprintf(text, sizeof(text), tr("Round %d fight: %s versus %s. X to go on"), r->turn / 10 + 1, name, foe);
+            PortA11y_Say(text, 0);
+        }
+        break;
+    case SIMDAY_ST_ROUND:
+    case SIMDAY_ST_ROUND_WAIT: /* the round's picture: its number, the fighters' lines (voiced), X starts the fight */
+        if (round != r->turn) {
+            round = r->turn;
+            snprintf(text, sizeof(text), tr("Round %d. X starts the fight"), r->turn / 10 + 1);
             PortA11y_Say(text, 0);
         }
         break;
@@ -5508,15 +5521,6 @@ static void sim_day(void) {
         }
         break;
     case SIMDAY_ST_SCRIPT:
-        /* the event's lines (a training's "training..." and its outcome, a rest, an event's story): its script puts
-           them in the message window one at a time, each waiting for the button */
-        sSimMsg = 1;
-        if (d->msgLine >= 0 && d->msgLine != said) {
-            if (text_line(line, sizeof(line), d->msgText, d->msgLine) > 0) {
-                PortA11y_Say(line, d->event == SIMEV_CARDS || d->event == SIMEV_SHELLS ? 0 : follow());
-            }
-        }
-        said = d->msgLine;
         if (d->event != event) {
             event = d->event;
             entered = 1;
@@ -5530,11 +5534,20 @@ static void sim_day(void) {
         }
         break;
     }
+    /* every other line the message window shows, in any state: an event's story and its outcome, a training's
+       "training..." and what it gave, a rest, the lines before and after a fight; each as it comes */
+    if (d->state != SIMDAY_ST_BOARD && d->state != SIMDAY_ST_TRAIN && d->state != SIMDAY_ST_SELECT &&
+        d->state != SIMDAY_ST_WINDOW && d->state != SIMDAY_ST_WINDOW_ITEMS && d->msgLine >= 0 && d->msgLine != said) {
+        if (text_line(line, sizeof(line), d->msgText, d->msgLine) > 0) {
+            sim_unbracket(line);
+            PortA11y_Say(line, d->state == SIMDAY_ST_SCRIPT && (d->event == SIMEV_CARDS || d->event == SIMEV_SHELLS)
+                                   ? 0
+                                   : follow());
+        }
+        said = d->msgLine;
+    }
     if (d->state != SIMDAY_ST_SCRIPT) {
         event = -1;
-        if (d->state != SIMDAY_ST_SELECT) {
-            said = -1;
-        }
     }
     state = d->state;
     sim_changes(0);

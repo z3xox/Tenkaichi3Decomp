@@ -3456,6 +3456,14 @@ the game uses.
   `ItemHelp_Draw` keeps the item it drew for which opening (src/menu/menu_v_c.c), so the page is said once it shows
   the item it was opened for; pages other screens open (the shop, Evolution Z, Shenron) stay theirs to say.
 
+## Screen reader: Sim Dragon's board read whole
+
+- **The board's message window is read by the board's reader alone, in every state**: each line as it comes (an
+  event's story and outcome, a training and what it gave, a rest, the lines around a fight), not only while an event
+  script runs; the buttons' and trainings' lines are said with the cursor, the question with its yes / no.
+- **The round's picture** (states 10 and 11) is said ("Round 2. X starts the fight"), and the board says on opening
+  that F3 repeats its state.
+
 ## Menu fonts: two settings that draw text from a TrueType font (pull request #64, 2026-10-13)
 
 By Victorgonl (pull request #64), merged with fixes on top. Notes for users: `docs/port/menu_font.md`.
