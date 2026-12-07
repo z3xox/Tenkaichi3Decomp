@@ -3166,6 +3166,15 @@ buttons (only its coming up was run); the setup's keyboard navigation (read in D
 the window was not opened); anything on Windows itself (wine only); the Spanish of the three new lines of the exit
 question (not the author's). Online only between two copies on one machine.
 
+## Sound: stereo music in stereo
+
+- **The game starts its music centred on both channels** (`Bgm_Play` / `MapBgm_Play` give pan 0, and `Adx_SetPan`
+  sets each channel's pan to it). `snd_adx.c` took a channel's pan as its place, so a stereo file's left and right
+  were both put in the middle: every stereo song (and the movies' sound) played in mono, louder by their sum. Now a
+  stereo file's channel keeps its side (left, right) and the game's pan moves it from there, as CRI's library does;
+  a mono file's pan is still its place, and the options' Mono still puts everything in the middle. Players noticed it
+  against the Wii version, whose music is heard in stereo.
+
 ## Menu fonts: two settings that draw text from a TrueType font (pull request #64, 2026-10-13)
 
 By Victorgonl (pull request #64), merged with fixes on top. Notes for users: `docs/port/menu_font.md`.
