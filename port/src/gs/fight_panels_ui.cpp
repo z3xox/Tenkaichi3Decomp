@@ -65,6 +65,12 @@ static const char *chara_name(int chara) {
     return chara >= 0 && chara < (int)(sizeof(kCharaNames) / sizeof(kCharaNames[0])) ? kCharaNames[chara] : NULL;
 }
 
+// For the screen reader (a11y_game.c): a character's name where no screen's own text has given it yet. NULL past the
+// table.
+extern "C" const char *Port_CharaNameEn(int chara) {
+    return chara_name(chara);
+}
+
 // ---------------------------------------------------------------------------------------------------- portrait files
 // A large portrait file: byte-pair packed (the game's sys/bpe.c), a texture file with one 256 x 512 picture of 256
 // colours, its pixels in the GS's 8-bit layout as the game uploads them (a 128 x 256 32-bit rectangle) and its CLUT

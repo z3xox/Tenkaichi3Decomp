@@ -3087,8 +3087,14 @@ Settings (`bt3_settings.txt`; none of them in the settings window):
 | `a11y_key_repeat` | the key that says the last message again, an SDL scancode (default F2); the touchpad click too, outside a fight |
 | `a11y_key_gauges1`, `a11y_key_gauges2` | the keys for player 1's and player 2's gauges (default F3, F4) |
 | `a11y_cue_volume` | the two cues, percent (default 60; 0: none) |
+| `a11y_subtitles` | 1 (default): the lines a voice also says (the main menu guides', the story's) are read as subtitles; 0: left to the voice |
+| `a11y_alerts` | whose health is said by itself at 50, 25 and 10 percent: 1 player 1, 2 player 2, 3 both (default), 0 none |
+| `a11y_key_foe1`, `a11y_key_foe2` | the keys that say where the rival is from player 1's and player 2's side: how far, in which direction, how high (default F5, F6) |
+| `a11y_key_radar`, `a11y_radar` | the key that switches the radar on and off (default F7), and whether it starts on (default 0) |
+| `a11y_radar_side`, `a11y_radar_volume` | the player the radar follows, 1 or 2 (default 1); the tone's volume, percent (default 50; 0: none) |
+| `a11y_radar_flip` | 1 swaps left and right, 2 ahead and behind, 3 both: for a camera whose axes are the other way round than assumed (see below) |
 | `a11y_menu_voices`, `a11y_fight_voices` | the game's two voice channels, percent of their own volume, in the menus (default 50, so the reader is heard over the guides) and in a battle (default: the same) |
-| `a11y_lang="pt"` | the language, a code of two or three letters (default: the system's) |
+| `a11y_lang="pt"` | the language, a code of two or three letters (default: the game's, `menu_lang`; without one, the system's) |
 | `a11y_log=1` | what is said, into `a11y_log.txt` in the program's folder |
 | `a11y_missing=1` | out of English, each line said without a translation, once, into `a11y_untranslated.txt` |
 
@@ -3165,6 +3171,298 @@ Windows with NVDA); the keys and the touchpad (the requests were made by `BT3_A1
 buttons (only its coming up was run); the setup's keyboard navigation (read in Dear ImGui's tabbing rule and built,
 the window was not opened); anything on Windows itself (wine only); the Spanish of the three new lines of the exit
 question (not the author's). Online only between two copies on one machine.
+
+## Screen reader: the Ultimate Battle's team select, health alerts, the rival's place and a radar
+
+Added on top of the screen reader above (`port/src/a11y_game.c`, `port/src/gs/a11y.c`, `port/lang/a11y_es.txt`).
+They only read the game's state, like the rest of it: nothing is written, no random number is drawn.
+
+- **The team select of the Ultimate Battle** (mode 15 with a team size of 2 or more, `UbTeamSel`, `ub_team_select`).
+  It was "not read yet". Each member is read as the one-fighter selects are (grid, form, item set, costume), as
+  "Fighter 2 of 3: ..."; on the "done" plate the team is said: its names and, when there is a DP limit, the DP. The
+  game's structure is read by offsets (`A11yUbTeamSel`, checked in a build against `include/menu/menu_m.h`).
+- **Health alerts** (`fight_alerts`): each player's health is said by itself when it falls to 50, 25 and 10 percent of
+  the bar, once for each level; the last cuts what is being said. After a recovery (more than 5 percent above the
+  level) it is told again on the next fall, so health that wavers around a line does not repeat. A fighter that comes
+  in (the next of a team, a new fight) starts silently from where its health is. `a11y_alerts` chooses whose.
+- **The rival's place on request** (`say_foe`, F5 from player 1's side, F6 from player 2's): "Player 2: 34 meters,
+  ahead and to the right, 12 meters above". The distance is in metres (the units of `src/battle/btl_char_move.h`), from
+  the two fighters' pose blocks (`fighter + 0x10`); the direction is in eight steps of 45 degrees, from the camera's
+  `world2view` matrix of the view the player is seen through (`gBtlCam`: the half of a split screen, else the view
+  `BtlCam_SelectView` chose); above and below by the world's y, which points down (`BtlCharApi_GetHeightAboveGround`
+  is the ground's y minus the fighter's), told from 3 metres.
+- **The radar** (F7 switches it, `a11y_radar=1` starts it on; `fight_radar`, `PortA11y_Ping`): a 70 ms tone, repeated
+  every 8 blanks when the rival is at hand and every 60 when it is far (80 metres). It sounds on the side the rival is
+  on (equal-power pan), louder when it is closer, an octave higher for 40 metres above and an octave lower for 40
+  below, with a buzzing edge when the rival is behind. It is made like the cues, on their stream, and a tone is left
+  out while 300 ms of sound are already waiting.
+
+- **Subtitles** (`a11y_subtitles`, default 1): the reader used to keep quiet for a line whose voice was playing (the
+  guides of the main menu, the story's scenes). Now it reads them (`msg_window`, `shown_text`), also in a fight, where
+  the text drawn is otherwise only noted in the log. The voices play at `a11y_menu_voices` percent (default 50) so the
+  screen reader can be heard over them. Out of English the line is the game's own text unless `a11y_<code>.txt` has it.
+- **The skill list** of the pause menu (`skill_list`): it was left to the generic reader, which says everything drawn as
+  one message. Now it says its name, then for each page its number and title, and for each entry (up and down) its name,
+  its place in the page and the detail lines and note the game draws under it. It reads the script behind `gBtlMenu`
+  (`BtlTextWork`, src/battle/btl_seq.c) and the lines' mask digit as `BtlText_CheckLineMask` does.
+
+- **The game's lines in the player's language.** `text_line` read the lines of the screens' text tables as the disc has
+  them (English); the game itself draws them through `UiText_TranslateLine` (src/sys/dialog.c, src/battle/view_b.c), so
+  with a translation catalog (`gamedata/game-text/translations/ui/<locale>.json`) the screen said English where the
+  screen showed the player's language: the characters' names of the selects, the Disc Fusion discs, the Mission 100
+  names, kinds and rules. It asks the same way now.
+- **The main menu** says no count ("3 of 8"). **The saga and episode lists** say a name when a11y_<code>_own.txt has one
+  for "Saga 3" or "Saga 3, episode 2" (the names are pictures in the game, not text; `python3 port/tools/a11y_names.py
+  --template` prints a list to fill in, and `a11y_names.py names.txt >> a11y_es_own.txt` makes the lines), else the
+  number as before. The episode's description (the narrator's prologue before the fight) is read as text once opened.
+- **The ranking** (mode 26, `ub_rank`): "Place 12: Name" for the place under the cursor, "Place 40, your place: Name" for
+  the player's own; the names are the screen's text. **Evolution Z's top menu** (mode 48, `evo_top`): its three plates
+  by name. The game keeps the address of the screen's object (a local of `EvoTop_Run`) in `gPortEvoTop`, in `#ifdef PORT`,
+  for it.
+  **The Data Center's top menu** (mode 53, `dc_menu`) says its three plates (password, fighter catalog, replay) as the cursor
+  moves; the game keeps the menu's address in `gPortDcMenu` while it runs. The list of saved custom characters (mode 55, `dc_list`: slot, its menu, items, the delete question) and the password screen
+  (mode 54, `dc_pass`: each key as the cursor reaches it, what was typed or deleted, the new character, the slot to keep it in)
+  are read the same way, through `gPortDcList` and `gPortDcPass`. The pause menu now goes through the same
+  `UiText_TranslateString` as the game's drawing, so it is read in the game's language. Not run in the real game.
+  **Evolution Z's character customising** (mode 49, `evo_custom`, through `gEvoZ`) says the character under the cursor with his
+  ability limit and item slots, the three plates and the item set, each of the eight slots with its item and the action
+  chosen (change, details, remove, remove all), the item list with its tabs, an item's details, and the Z points page (the
+  amount, what the next level needs, the digit). **The windows of the port** (F1, Dragon Net Battle): the speech takes the
+  texts they draw from `a11y_<code>.txt` (`retr` in `gs/ui_a11y.cpp`, whole texts: the explanations too, as one line each in the file); a text with a number or a name put into it is said as drawn.
+  Not run in the real game.
+  **Shenron's wish screen** (mode 70, `shen_menu`, through `gPortShen`) says each wish of the list with its place and, in the
+  confirmation, the wish and yes, no or details (the third plate; `ShenCfm_Update` opens the details on cursor 2). The dragon's lines are said with its voice (they wait for it, up to three
+  seconds), and the Character Reference's guide lines and voice samples are not said (its profiles are read by `char_ref`;
+  the window's text is said in the intro, the list and Chi-Chi's comment, and not in the page's menu, the voice sample
+  and the rest, where the game draws the last comment's line again, which read it twice or at the wrong moment).
+  The dragon's lines are said once, by `msg_window`: the whole wish screen is an own screen, so the text reader that
+  would say the same subtitle a second time skips it. A wish the save already has
+  (`shen_owned`, the same test as `ShenCfm_IsOwned`) is said with "You already have this" in the list, and on "yes" in the
+  confirmation (which the game dims and only buzzes); "details" of a wish that is not an item says "Not available".
+  The dragon's line is held back until the greeting has been started (`SHEN_FLAG_GREETED`): its text is set while the
+  dragon is still being summoned, well before its voice.
+  The item details page of a wish (the third plate) is said when it opens (`item_help`, the name and the description from
+  `gItemHelp`).
+  **Disc Fusion** (`disc_fusion`) says the guide's line itself, from the screen's text (line `voiceLine` of section 10),
+  when the line changes and a11y_subtitles is on, and `msg_window` leaves that screen's window alone then.
+  Not run in the real game.
+
+  **The boot screens** (`boot_screens`, through `gPortBootScreen`, set by `Logo_ShowAll` and `Title_Run`) are pictures,
+  so the reader only says "Logo n of 6" for each of the six logos and "Copyright notice" for the page before the title.
+  Not run in the real game.
+
+**French, German and Italian.** `port/lang/a11y_fr.txt`, `a11y_de.txt` and `a11y_it.txt` have the reader's short labels and
+messages (the menus, the Evolution Z and Shenron lines, the boot screens, the online messages and the one-sentence
+settings explanations, and the long ones); the eight saga names and the 48 episode names are translated (from the English list,
+in the game's order, 3, 4, 7, 5, 16, 5, 4, 4 episodes; English says that list's names, kept in `kHistNames`), and the
+rest of the lines of the game are the disc's own. Written without a speaker of those languages to read them.
+
+**Not run.** This was written and checked without the game's build or a screen reader: the changed files pass a
+syntax check with gcc (64-bit pointers), the new structures' offsets were checked with 4-byte pointers, and the
+direction sectors, the tone (side, loudness, clipping, backlog) and the alert levels were run in small stand-alone
+programs made from this code. Not run: the game itself, real speech, the keys, and what the camera matrix means. The
+reader assumes the view's x points right and its z ahead (the usual way these matrices are made). To check: in a
+fight, put the rival clearly on the right of the screen and press F5; if it says left, set `a11y_radar_flip=1`; if
+"ahead" and "behind" are the other way round, 2. `BT3_A11Y_FOE=<n>` asks for the rival's place every n blanks, for a
+log (`BT3_A11Y_LOG`), which also notes the raw numbers ("foe: from player 1: dist ... lateral ... forward ... up ...").
+
+## Screen reader: the item panel, Sim Dragon and the Battle Circuit
+
+Added on top of the above (`port/src/a11y_game.c`; the lines in `port/lang/a11y_{es,de,fr,it}.txt`). Only reads, as
+the rest.
+
+- **The item panel of the selects** (`item_panel`, `gItemPanel`, src/menu/menu_g.c): the panel that a set's items
+  open in (square on an item set). It is one module per side, shared by the versus selects, the one-fighter selects
+  and the team selects, so it is read for all of them. When it opens: the set, its character and the slots it uses of
+  the character's ability limit; then the row under the cursor: the item and the slots it takes, or an empty row,
+  with its place among the rows the cursor reaches (the rows in use and the eighth, always reachable: an item row,
+  not "back", though menu_g.h calls it ITEMPANEL_BACK). With both players' panels open, the player is said first.
+  The selects no longer say "Item panel" themselves.
+- **Sim Dragon** (modes 22 and 23; `sim_day`, `sim_result`): on the board, the round, turn, level, the four stats and
+  the items carried when it opens, and again with F3 (the gauges' key); the button or training under the cursor
+  with the game's own line for it (the message window's, which `msg_window` then leaves alone); the turn as it
+  changes; what an event changed (attack, defence, health, points, the level and the items, once they stop counting);
+  the yes / no of an event; the fight announced ("Round 3 fight: A versus B"); the START window (back, items, quit)
+  and its item list. The mini games: the card game says the cards while they lie face up, the place under the cursor
+  and each card picked (right or wrong; the cards are said as numbers 1..10, which is what their order is); the shell
+  game says where the mark is, each swap as it starts ("2 and 4") and the figure under the cursor; the rock game only
+  the rocks broken (its swing is a matter of timing: not read). The result: the sheet (the screen's headline, the
+  rows, the time, the score and the rank), the bonus pages, game over, continue yes / no, the zeni earned and the
+  reward item.
+- **The Battle Circuit of Disc Fusion** (mode 28, `ubz_sel`): each course with its name (the screen's text), whether
+  it was cleared and its best time and score; X opens its sheet, read as its list of opponents. The result screen of
+  the two Disc Fusion modes (27 and 30, `ub_result`) is read like Sim Dragon's.
+- Names of characters outside a select (the circuit's opponents, Sim Dragon's rival): the names a select gave,
+  else the English names of the fighter panels (`Port_CharaNameEn`, gs/fight_panels_ui.cpp).
+- Fixed: the Ultimate Battle's team select was not an own screen (`own_screen`), so its text was also read as plain
+  text, twice.
+
+**Not run** either: checked with a 32-bit syntax check (the structures' offsets with 4-byte pointers). Guesses to
+check in the game: the names of the score rows after the first are pictures, so they are said as "Row 2", "Row 3";
+the rank as "Rank n of 4" (4 the best); the START window's rows as back, items, quit; that "Batalla circuito" is the
+course mode (`UbzSel`).
+
+## Screen reader: Mission 100, Survival and the Disc Fusion ranking, read further
+
+On top of the above (`port/src/a11y_game.c`, the lines in `port/lang/a11y_{es,de,fr,it}.txt`). Only reads.
+
+- **Mission 100's list** (`mission_select`) says a cleared mission's best time and score (the save's record). Its
+  window now names the opponents (not only how many), the stage and the time limit (`rule_text`: the mission's
+  rule, 1..5 = 60, 90, 180, 240, 45 seconds, 0 none; "random" for a stage drawn at the start), then X / triangle.
+- **Survival's course window** (`survival_select`): how many opponents, how many of them are drawn at random, the
+  stage and the time limit.
+- **The results of Mission 100 (mode 16, `mis_result`) and Survival (mode 19, `surv_result`)**, as Sim Dragon's: the
+  sheet with the mission's name or the screen's headline, won / lost / given up, a new record, the missions cleared so
+  far; the rows (in Survival the fourth is the opponents beaten), the time, the score and the rank; the bonus pages
+  (up and down); the zeni earned; "all the missions cleared"; the reward window (its own text: the new mode or the
+  item). The result screens share `score_pages` now (the sheet first, then a page as it is turned).
+- **The Disc Fusion ranking** (mode 26, `ub_rank`), all of its states and no longer only the list: when the list
+  opens (and back from a fight) the player's place and what can be chosen (only the place just above, "the one to
+  beat", up the list; any place below); an intruder that cuts in; "Place 12: A versus B" before the fight; won or
+  lost after it. The whole screen is an own screen now (the versus panel's names are not read twice).
+
+**Not run** either: a 32-bit syntax check with the layouts. To check: that the cleared mission's record shows its
+best score as the game draws it (`best` * 100).
+
+## Screen reader: rewards, the story's result, passwords and more of the menus
+
+On top of the above (`port/src/a11y_game.c`; the lines in `port/lang/a11y_{es,de,fr,it}.txt`). Only reads.
+
+- **The reward window** (`get_win`, `GetWin` of src/battle/view_a.c): the story's rewards after an episode, the World
+  Tour's prizes and Shenron's wish, each as it comes: what it is (a new character, stage, item, episode, a Dragon
+  Ball, zeni) and its name, from the window's own texts. The game counts what the window shows in `gPortGetWinSeq`
+  (`#ifdef PORT` in `GetWin_Open` and `GetWin_Next`).
+- **The story's episode result** (mode 8, `hist_result`): the episode's name, won or lost, the points and the money.
+- **A character's password** (Evolution Z's "Password", the Data Center list's "Password"; `say_password`): the code
+  the window shows (`gChrPassText`), character by character, small letters with "small" before them, the symbols by
+  name. F2 says it again.
+- **The World Tour** (`tour_status`): when its menu opens, the hour of its clock and the tournament it has open, with
+  its level.
+- **Training** (`train_menu`): the explanation pages' number ("Page 2 of 5"; their text is the message window's) and
+  "Lesson cleared".
+- **The character reference** says how many characters it lists when it opens. **Options**: each row says its
+  setting (stereo or mono, the two volumes, the voices' language, the screen's position), and the screen position
+  page says the position as it moves.
+- **Duel**: the label of the team select (mode 40) no longer says "not read yet" (it is read: `team_select`).
+- **Tenkaichi Budokai Online** in Spanish: `port/translations/port/es.json` (made with `port/tools/tbo_strings.py es`),
+  350 lines translated (the fighters' names and the lines that are the same in both languages are left as they are).
+  The online pages say and draw their lines through it when the language is Spanish. Not reviewed by a second
+  speaker.
+
+**Not run** either: a 32-bit syntax check with the layouts. To check in the game: the reward window's headings
+(the kind is the game's number: 7, "Unlocked", is a new mode or saga), and that the voices' row says the language
+the game uses.
+
+## Screen reader: two fixes (the password screen, the character reference)
+
+- **The Data Center's password screen** no longer says the guide's greeting while the password is typed. The screen
+  draws its message window every frame with the greeting in it, but slides it in only when a password is wrong and
+  for the slot list (`dc_pass_window_shut`: `msg_window` leaves it while it is out of sight, and forgets its line, so
+  a second wrong password is said again).
+- **The character reference's page items** are said with the game's words ("Character Introduction", "Voice
+  Playback", "Chi-Chi's Commentary", "View Model": the port's label catalog, `character-reference-normal/0/n`)
+  through the reader's lines, which spell out what the pictures shorten (the Spanish game's "Introduc. personajes",
+  "Ver mod."); in a language the reader has no line for, with the menu translation's text (`MenuTranslation_Text`).
+
+## Screen reader: the game's abbreviations said whole
+
+- **Word replacements** (`~word<tab>words` in `a11y_<code>.txt` or `a11y_<code>_own.txt`, on the game's own lines)
+  now find a word with its first letter in either case, and give the words said that case ("~mod." takes "Ver Mod."
+  and says "Ver Modelo"). `a11y_es.txt` carries the first list of the Spanish disc's abbreviations ("Introduc.",
+  "mod.", "niv.", "máx.", "pts.", ...): a word is replaced only when it stands whole, so a list longer than the disc
+  needs costs nothing.
+- **With `a11y_missing=1`** the words of the game's lines that look shortened (a full stop that ends no sentence:
+  a small letter, a digit, ')' ',' or ':' after it, or the end of a short line with no other stop) go to
+  `a11y_untranslated.txt` once each as `~word.<tab>`: finished with the whole word after the tab, the line goes into
+  `a11y_es_own.txt` (or the language's file). Lines of that kind already in `a11y_untranslated.txt` are not written
+  again.
+
+## Screen reader: Sim Dragon's events, more abbreviations, the quick match's answers
+
+- **Sim Dragon's board** says the lines of the event running itself (`sim_day`, state SCRIPT): a training's
+  "training..." line and its outcome, a rest, an event's story, each as its script puts it in the message window
+  (`msgLine`), and the question of a yes / no only once. The button and training lines lose their brackets
+  ("[Entrenar] Gasta salud..." is said "Entrenar. Gasta salud..."). The START window counts two rows when the run
+  carries no item (the game skips "Items" then): "Quit, 2 of 2".
+- **Abbreviations** from a player's log in `a11y_es.txt`: "Personaj. contraseña", "Aleator.", "Volver a selecc.
+  person.", "Volver menú princip.", "Goku (med)".
+- **The matchmaking's answers** (`port/src/gs/net_match.c`, "Quick match needs an official release of the game." and
+  the rest) are in `sTbNetLines` (`src/menu/port_tbo.c`), so the translation catalogs have them; `es.json` has them
+  in Spanish.
+
+## Screen reader: the boot screens read, and the Spanish disc's own words
+
+- **The logos** are said by name (Atari, FUNimation Entertainment, Okratron 5000, Bandai Namco Games, Spike,
+  CRIWARE: the order of `Logo_ShowAll`), and **the copyright page** with its whole text, as it stands on the screen
+  (a picture, in English on every disc).
+- **The World Tour's tournaments** are said in the game's order (include/menu/menu_j.h: World Tournament, World
+  Martial Arts Big Tournament, Cell Games, Otherworld, Yamcha Game): the reader had the second one last.
+- **A saga's episodes cleared** count only the saga's episodes (the save's word has more bits set: "16 of 3").
+- **The Disc Fusion and World Tour selects** keep the characters' names for the screens that show only faces (the
+  circuit's opponents were said with the English names).
+- **Spanish**: the menus say what the Spanish disc shows (taken from a player's video): "Gira Mundo Dragón",
+  "Entrenamiento" in the main menu, "Seleccionar escenario", "Índice de éxito", "Créditos del equipo", "Inicio",
+  "Registro de batalla", "Explicación", "Normal" and "Personalizada 1" for the item sets, "Color 1", "Solo", "Batalla
+  PD", "PD", "Tiempo duelo", "Dificultad COM", "Gira Mundial", "Libre", "Torneo Mundial", "Gran Torneo Mundial",
+  "Juegos Célula", "Torneo del más allá", "Básico", "Intermedio", "Avanzado", "Entrenamiento de batalla", "Tienda",
+  "Número 1 de 7: sin datos", "Mando", "Tipo cámara", "Cámara tipo A", "Vibración de la pantalla", "Ajuste pantalla",
+  "Predeterminado", "Altavoz", "Cambiar voces", "Tipo de control", "Pulsa el botón START", Shenron's "Elegir",
+  "Cancelar", "Explicación" and "¡Puntos Z conseguidos!". A label the game words otherwise in one place has a sense
+  key (`trc`): "main menu", "sim", "shenron", "item set".
+
+## Screen reader: the game's language
+
+- **The reader speaks the game's language** (`menu_lang`, as the language select at the start or F1 > UI > Language
+  chose it, or `$BT3_MENU_LANG`), no longer the system's: a German game on a Spanish system said its own labels in
+  Spanish. `a11y_lang` (or `$BT3_A11Y_LANG`) still chooses another; the system's language is the default only
+  while the game has none.
+- **The language select at the start** switches the reader at once (`PortA11y_LanguageChosen`): the lines of the
+  language chosen are read, the old ones stay in memory for the labels being drawn.
+
+## The port's own text in German, French and Italian; screen reader fixes
+
+- **`port/translations/port/de.json`, `fr.json` and `it.json`**: the text the PC port adds (the quit question, the
+  online menus of Tenkaichi Budokai Online, the matchmaking's answers, the update notes), translated from the
+  English like `es.json`; the fighters' names stay as the disc has them. A game in one of these languages no longer
+  shows that text in English.
+- **The F1 window's roles and states** ("checked", "tab", "combo box"...) have lines in the four languages, and the
+  open tab's name is said in the reader's language.
+- **Shenron**: the money wish is said with what it is ("50000 Z points"), an item wish with the item's whole name
+  when the item text is loaded.
+- **The English disc's name marks** ("Krillin ®", "Yamcha ㌧": font codes after some names) are left out of the names.
+- **A mission's rule** that ends in "!" gets no full stop after it.
+- **Spanish**: the Sim Dragon's question on leaving says "menú de batalla definitivo"; the reader says "menú de Batalla
+  definitiva" (a word replacement of `a11y_es.txt`).
+
+## Screen reader: the copyright page in the reader's language, Shenron's whole names
+
+- **The copyright page** is said in the reader's language (a line of `a11y_<code>.txt` for its English text), with the
+  page's capitals written as words ("Funimation", "Toei Animation": "FUNimation" was spelled out letter by letter).
+- **Shenron's list** shows short names ("Des. - Medi"): a stage wish is said with the stage's whole name ("Desierto,
+  mediodía"), a character with the name a select gave, an item with the item text's (loaded with the list), when
+  the whole name starts as the short one does.
+
+## Screen reader: Sim Dragon's greyed-out buttons and the turns to the fight
+
+- **The board's greyed-out buttons** (`SimState.off`; the cursor skips them) are said in the board's state (on the
+  day's start and F3), with why ("Senzu (12 turns)": the bean's wait; training and exploring wait for health above
+  20 percent), and each time one greys out or opens again.
+- **The turns to the round's fight** (on its last turn) follow the turn when it changes and are in the state.
+
+## Screen reader: the item details page from the selects' item panel
+
+- **X on an item of the item panel** (the versus, one-fighter, team and tournament selects) opens its details page:
+  the reader says the item's name and description. `ItemHelp_Open` counts the openings (`gPortItemHelpSeq`) and
+  `ItemHelp_Draw` keeps the item it drew for which opening (src/menu/menu_v_c.c), so the page is said once it shows
+  the item it was opened for; pages other screens open (the shop, Evolution Z, Shenron) stay theirs to say.
+
+## Screen reader: Sim Dragon's board read whole
+
+- **The board's message window is read by the board's reader alone, in every state**: each line as it comes (an
+  event's story and outcome, a training and what it gave, a rest, the lines around a fight), not only while an event
+  script runs; the buttons' and trainings' lines are said with the cursor, the question with its yes / no.
+- **The round's picture** (states 10 and 11) is said ("Round 2. X starts the fight"), and the board says on opening
+  that F3 repeats its state.
 
 ## Menu fonts: two settings that draw text from a TrueType font (pull request #64, 2026-10-13)
 

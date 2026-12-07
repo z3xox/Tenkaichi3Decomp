@@ -1,0 +1,1680 @@
+# Lines of the screen reader in German (Deutsch), for the languages of the European disc.
+# Format: a line starting with '#' is a note; the others are the FNV-1a hash (64 bits, 16 hex digits) of the English line,
+# a tab, and the line to say (see port/src/gs/a11y.c). Put your own lines in a11y_de_own.txt (they win).
+
+# Dragon History
+6fef1d3d57e9788a	Dragon-Geschichte
+# Ultimate Battle
+104b7f197f7d2e58	Ultimativer Kampf
+# Dragon World Tour
+ddd6ac9e66399ecc	Dragon-Weltreise
+# Duel
+47728b72f6c25e3b	Duell
+# Dragon Net Battle
+a94212278ad76b25	Dragon Net Battle
+# Evolution Z
+3d369436311831a0	Evolution Z
+# Ultimate Training
+a3eef288166f4c08	Ultimatives Training
+# Data Center
+8c3ea2d345ee40d2	Datenzentrum
+# Character Reference
+cb34bf43f5544c2d	Charakter-Referenz
+# Options
+463b8c4e92751ba5	Optionen
+# Shenron
+a465bd8f68fb8e88	Shenlong
+# New Game
+b7a371822ed26471	Neues Spiel
+# Continue
+81ecf2d4386b8e84	Fortsetzen
+# Yes
+cb489a1a173ac3f0	Ja
+# No
+09205907b5b56cda	Nein
+# Wasteland - Noon
+a92f090e1d88ecdf	Ödland - Mittag
+# Rocky Area - Noon
+2f2b6d7a5c6477c7	Felsgebiet - Mittag
+# Planet Namek
+e68df78c1edbb22b	Planet Namek
+# Dying Namek
+a9bcee967b23d6da	Sterbendes Namek
+# World Tournament Stage - Noon
+3c130f86b3fd73ef	Turnierarena - Mittag
+# Kami's Lookout
+08945dddc181da1c	Gottes Palast
+# Cell Games Arena - Evening
+a8efe0dd67743516	Cell-Spiele-Arena - Abend
+# Supreme Kai's World
+aeaaf8c875693aa1	Welt des Obersten Kai
+# Hyperbolic Time Chamber
+424b05e0ba93914d	Raum von Geist und Zeit
+# City Ruins - Noon
+ac48280a0c36bf98	Stadtruinen - Mittag
+# Mountain Road - Noon
+9e500836248a8027	Bergstraße - Mittag
+# Islands
+b96dd84c4100882d	Inseln
+# Kame House
+9ec6c7c4af2f628f	Kame-Haus
+# Planet - Night
+457351029eb37cea	Planet - Nacht
+# Glacier
+ee04f306ad5af932	Gletscher
+# Ruined Earth
+adc96cffc2669bde	Zerstörte Erde
+# Outer Space
+a12b8e1f06b549a2	Weltraum
+# Penguin Village
+e67e8529ccea2cab	Pinguindorf
+# Hell
+3526fdd86112af06	Hölle
+# Desert - Noon
+e001d184ecd2118f	Wüste - Mittag
+# King's Castle
+4db8655614215804	Königsschloss
+# Muscle Tower
+cb4c2d8c53dd93e3	Muskelturm
+# Mount Paozu
+d88567c52795b11f	Berg Paozu
+# Wasteland - Evening
+4c476b1a3472d743	Ödland - Abend
+# Wasteland - Night
+4d6a560e0410379d	Ödland - Nacht
+# Rocky Area - Evening
+d99f7b566929a3eb	Felsgebiet - Abend
+# Rocky Area - Night
+5d4b91fd1fcec425	Felsgebiet - Nacht
+# World Tournament Stage - Evening
+8cd853657272f453	Turnierarena - Abend
+# Cell Game - Noon
+654dcddacb08955c	Cell-Spiel - Mittag
+# City Ruins - Evening
+b24dab6e8e0570a6	Stadtruinen - Abend
+# City Ruins - Night
+f3184ce36b6dc180	Stadtruinen - Nacht
+# Desert - Evening
+934a5a2c0506e673	Wüste - Abend
+# Desert - Night
+bde047f03ca0facd	Wüste - Nacht
+# Mountain Road - Evening
+f51cf178ea7b19cb	Bergstraße - Abend
+# Planet - Evening
+333a2264593a28a8	Planet - Abend
+# Random
+8fb7a126449e0462	Zufall
+# Locked
+e3e714766f25ef93	Gesperrt
+# Custom characters
+3839a4c2c86c9d2a	Eigene Charaktere
+# Empty
+500fd71a4232050e	Leer
+# 1P vs CPU
+a2195b0072470e09	1P gegen CPU
+# 1P vs 2P
+e800f9a8e83b401f	1P gegen 2P
+# CPU vs CPU
+32ba9300249201de	CPU gegen CPU
+# Battle Settings
+542e98f2af1009b8	Kampfeinstellungen
+# Single Battle
+e58ca663436dee69	Einzelkampf
+# Team Battle
+b7eadeb50195b08e	Teamkampf
+# DP Battle
+699524d22a7f6659	DP-Kampf
+# 10 DP
+f808b0760b0ea2d8	10 DP
+# 15 DP
+44453c5e43f5228d	15 DP
+# 20 DP
+471ebc0c4a6b0de1	20 DP
+# Duel Time
+bbf2fb90fadb7438	Duellzeit
+# CPU Level
+4686f6ac617db5eb	CPU-Stufe
+# Referee
+f9cde6d9d432680f	Schiedsrichter
+# Transformation
+a458c5015ed94d30	Verwandlung
+# Stage Destruction
+08c86d9d2cbc867d	Zerstörung der Umgebung
+# Restore Defaults
+910b37b4dc95d345	Standardwerte wiederherstellen
+# 60
+07f58c07b4b7c89b	60
+# 90
+08140207b4d18eac	90
+# 180
+454dc7181805e6f4	180
+# 240
+6031301827820379	240
+# Infinite
+0c024c0024360a2d	Unendlich
+# Very Weak
+4ab76c4dd119394f	Sehr schwach
+# Weak
+680119021b521f09	Schwach
+# Normal
+9ff3121d30f88d52	Normal
+# Strong
+8e52c9ecf3c109ba	Stark
+# Very Strong
+3942ee29c6331e2c	Sehr stark
+# Ox-King
+f10bf0d8985a32ee	Ochsenkönig
+# Videl
+85186d61e0d560c5	Videl
+# Supreme Kai
+5e7de8d5b0fcffa7	Oberster Kai
+# Announcer 1
+890339300643b24b	Sprecher 1
+# Announcer 2
+89033a300643b3fe	Sprecher 2
+# Announcer 3
+89033b300643b5b1	Sprecher 3
+# Sim Dragon
+e6d4d553c1380887	Sim Dragon
+# Mission 100
+ad7795985ec904ce	Mission 100
+# Survival
+a133b0539876f28f	Überleben
+# Disc Fusion
+58ea7b855b647290	Disc-Fusion
+# Open tournament
+0725c5d92a4f4358	Offenes Turnier
+# Free play
+b0f5bfd680d6caf7	Freies Spiel
+# World Tournament
+6335b87158fb1fc6	Weltturnier
+# Cell Games
+aeb94d5a65ca72c2	Cell-Spiele
+# Other World Tournament
+73af4ed16d15d3c4	Turnier im Jenseits
+# Yamcha Game
+b9169a45384ac19e	Yamchas Spiel
+# Tenkaichi Budokai
+4a514b2049f62e1c	Tenkaichi Budokai
+# Novice
+b073bb3ffd367afb	Anfänger
+# Advanced
+21b06c38fc4164db	Fortgeschritten
+# Expert
+5f45b0a663a21651	Experte
+# Choose a saga
+c4fef8f5b844b15d	Wähle eine Saga
+# Level
+aa8aa81ad6f055fd	Stufe
+# Easy
+483d9e6c1ccd1f9b	Leicht
+# Hard
+58c7b5d87587287c	Schwer
+# Free practice, choose a character
+fb20bd980f0fdfcd	Freies Training, wähle einen Charakter
+# Lessons
+c167a2d4a83b8c36	Lektionen
+# Start
+ae1c7f13b7c0c47f	Start
+# Ranking
+2cbcbf64d696b3b1	Rangliste
+# How to play
+60cc0d3776de9158	Spielanleitung
+# Character Introduction
+cc37e5b537668d3c	Charaktervorstellung
+# Voice Playback
+7209a22b4c13ed5e	Stimmwiedergabe
+# Chi-Chi's Commentary
+8275a10a6a9cbbf9	Chichis Kommentare
+# View Model
+e8f138659b472cd5	Modell ansehen
+# Buy
+166a4319b11387ab	Kaufen
+# Collection
+a7eea45fe1e4d231	Sammlung
+# Cancel
+2ceb11be2290bb1b	Abbrechen
+# Details
+355b21b89ce5d9c5	Details
+# Save / Load
+f28ef543998bda07	Speichern / Laden
+# Screen
+744d993d03f29851	Bildschirm
+# Sound
+2593d0c70a1c5074	Ton
+# Controller
+96785479b0f40a01	Controller
+# Exit
+122c4e6c8ff0ed45	Beenden
+# Screen type
+2171a5d8b38ad9bb	Bildschirmtyp
+# Screen setting 2
+b464d4097d615c7b	Bildschirmeinstellung 2
+# Screen position
+6a0c1e8acca9e2b0	Bildschirmposition
+# Default
+11326fd2590f4e5e	Standard
+# Stereo / Mono
+aa00ea63af24957f	Stereo / Mono
+# Volume
+5b528a7f6c0c40af	Lautstärke
+# Sound test
+3d68d449f6b0d5d8	Soundtest
+# Voices
+e3767266a468255e	Stimmen
+# Button setup
+e7f7c870197dbc84	Tastenbelegung
+# Vibration
+598c7839e7feb2c9	Vibration
+# Save
+33f85f24c0f5f008	Speichern
+# Load
+4f20edb48a6287c9	Laden
+# Type 1
+50b82a5325d72af2	Typ 1
+# Type 2
+50b8295325d7293f	Typ 2
+# Type 3
+50b8285325d7278c	Typ 3
+# Choice 1
+96b9fafbae67b6a9	Auswahl 1
+# Choice 2
+96b9f7fbae67b190	Auswahl 2
+# Stereo
+5c73b6a46de9972d	Stereo
+# Mono
+37edf2aec5ab122a	Mono
+# English
+4caed5b7a7e5d89b	Englisch
+# Japanese
+dd35b688281b6dea	Japanisch
+# Off
+302cbb19bf9a174a	Aus
+# On
+091d5807b5b33550	Ein
+# default buttons
+68cabaf5f8f1c7c3	Standardtasten
+# own buttons, X edits them
+e39148f495996d7b	eigene Tasten, X bearbeitet sie
+# choose a saga
+0828dbca8c95857d	wähle eine Saga
+# Episode list
+90a0ed5508d1f982	Episodenliste
+# Episode result
+682c2399b941061f	Episodenergebnis
+# Saga ending
+21ec0cf200823c88	Ende der Saga
+# Choose a mission
+7c10a6e5c14fa47d	Wähle eine Mission
+# Choose your fighters, not read yet
+ed745c98595c9c82	Wähle deine Kämpfer, noch nicht gelesen
+# Mission result
+09311c7a3b79ac92	Missionsergebnis
+# Survival result
+f4721b1daf4b7fcc	Überlebensergebnis
+# Sim Dragon, the day
+fdcee8c41fbd3c80	Sim Dragon, der Tag
+# Day result
+6c4b35c48111f9fe	Tagesergebnis
+# Result
+890e983a7be64da4	Ergebnis
+# Choose a course
+69c73414fc4e34d4	Wähle einen Kurs
+# Tournament bracket
+b38d54b8751d04b6	Turnierbaum
+# Team select, not read yet
+8bf44dc7ccd81bf5	Teamauswahl, noch nicht gelesen
+# opponent
+90eaf167ae67e404	Gegner
+# opponents
+a71caa2d5a893635	Gegner
+# Choose your fighter
+920480d1b63fb886	Wähle deinen Kämpfer
+# Tournament entry
+e38e35017a55308e	Turnieranmeldung
+# %d.%d
+211bf1f5e73b04e7	%d.%d
+# , %d of %d
+ec7b3f05f50df16a	, %d von %d
+# Press START button
+029b8581e5cff644	START-Taste drücken
+# Main Menu
+76813002d9c586bf	Hauptmenü
+# Page %d of %d: 
+1218b4742012e117	Seite %d von %d: 
+# Mission %d
+78865cd5fa8f82ba	Mission %d
+# , cleared
+e8d4b9b9b642cd27	, abgeschlossen
+# , closed
+a769fcab8a811081	, gesperrt
+# , prizes %d and %d
+5d97253c7e4cb205	, Preise %d und %d
+# Level: %s
+b68d1cd63be685c7	Stufe: %s
+# Entrants: %d
+43266d9bc674949d	Teilnehmer: %d
+# Completed: %d percent
+35613091158e76d8	Abgeschlossen: %d Prozent
+# Watch the ending
+3b07e2f05385d962	Ende ansehen
+# , new
+e63bab3ddfead73d	, neu
+# , %d of %d episodes cleared
+f2ade074ff228c94	, %d von %d Episoden abgeschlossen
+# Episode %d
+99f2e0a0f6175417	Episode %d
+# , new|episode
+6d91f169cd9a36dc	, neu|episode
+# , cleared|episode
+43a534c3ce122b36	, abgeschlossen|episode
+# Class %d
+f43a3f58b73e4074	Klasse %d
+# , %d of %d lessons cleared
+9fcffb6b7404f24f	, %d von %d Lektionen abgeschlossen
+# Lesson %d
+c5fb64b14a46a192	Lektion %d
+# Course %d
+56b265b5cff48c69	Kurs %d
+# %s: X to start, triangle to go back
+fcdbe6082eb0819e	%s: X zum Starten, Dreieck zum Zurückgehen
+# . Best: %d opponents beaten, time %d:%02d:%02d, score %d
+574c18d6cdf3ea62	. Bestwert: %d Gegner besiegt, Zeit %d:%02d:%02d, Punkte %d
+# Rank %d: no record
+42c1e6985680cb86	Rang %d: kein Rekord
+# Rank %d: %d points%s
+6835ac890f04251e	Rang %d: %d Punkte%s
+# , cleared|ranking
+e5f47d61d9767a6d	, abgeschlossen|ranking
+# %sPage %d of %d
+a9b33ba36905cf01	%sSeite %d von %d
+# Character %d
+fd9aec8c72541291	Charakter %d
+# nobody
+1d3b7e9137dffe1e	niemand
+#  (player %d)
+761113ab81f500a8	 (Spieler %d)
+# %s wins
+76693856f4931e48	%s gewinnt
+# Round %d: 
+44cde10ed7e7e0b2	Runde %d: 
+# %s versus %s. X to go on
+bf07f9dc8bc02827	%s gegen %s. X zum Fortfahren
+# , row %d of %d
+c8a4d9ecdb00d276	, Reihe %d von %d
+# No items
+a70d23a470af74da	Keine Gegenstände
+# Item set %d
+136b9006844280c7	Gegenstandssatz %d
+# Item panel
+c0593df42382b810	Gegenstandsfeld
+# Costume %d
+a7028809b2e475a2	Kostüm %d
+# Ready
+9c13a2548d254014	Bereit
+# Player %d: %s
+23f6f4167aa617c3	Spieler %d: %s
+# Random|song
+abd7f8391541aef3	Zufall|song
+# Locked|song
+5010c586c500b2cc	Gesperrt|song
+# Stage and music
+ba7d1aaee7d3d163	Umgebung und Musik
+# Music: %s
+da4aed893437c916	Musik: %s
+# Character select
+c1733128deb8fab8	Charakterauswahl
+# Entrant %d of %d: %s
+3e1ea9cda45a5b1e	Teilnehmer %d von %d: %s
+# Confirm the team
+689fb7e4f7adff2d	Team bestätigen
+# Member %d: 
+5f2e1e7562d63eba	Mitglied %d: 
+# Member %d: empty
+ab3bbe2da8d301ef	Mitglied %d: leer
+# Team ready
+b09ed0af0daa4313	Team bereit
+# . Team DP: %d of %d
+2d60fcb95f7f8b13	. Team-DP: %d von %d
+# Member %d: %s
+7920481d4b1557ba	Mitglied %d: %s
+# Team %d: %s
+a22c88acde1dfb4f	Team %d: %s
+# Team select
+f71c8bdfa698487c	Teamauswahl
+# Save replay data
+ae9388c15429fb55	Wiederholung speichern
+# View replay data
+dfb4752b6325b8c5	Wiederholungsdaten ansehen
+# Replay %d of %d: 
+2ec14ac94d52e1cb	Wiederholung %d von %d: 
+# empty
+904fefb3d01cb2ae	leer
+#  versus 
+e2a557ed91ba66a7	 gegen 
+# Character reference
+7489deed7e1b9f8d	Charakter-Referenz
+# %sX plays a line, triangle goes back
+efc01e70f86cac66	%sX spielt eine Zeile ab, Dreieck geht zurück
+# Costume %d. X shows the model
+8fde59311a756e8c	Kostüm %d. X zeigt das Modell
+# Model shown. Triangle goes back
+80d94efed1c0d360	Modell angezeigt. Dreieck geht zurück
+# Item shop
+b3712dcd4b15c8ee	Gegenstandsladen
+# . Money: %d zeni. Collection: %d of %d, %d percent
+c6a2e70147f00399	. Geld: %d Zeni. Sammlung: %d von %d, %d Prozent
+# Tab %d of %d%s. 
+07002e4e059937d9	Reiter %d von %d%s. 
+# , all
+6487493d96841708	, alle
+# Not owned
+11be46552c22e797	Nicht im Besitz
+# Item %d
+de5e2e2723bc7063	Gegenstand %d
+# %s, owned
+84ab42d5e3d52796	%s, im Besitz
+# %s, %d zeni
+c82d80095f275878	%s, %d Zeni
+# Buy %s for %d zeni? You have %d. 
+5d4e05ec12b977f0	%s für %d Zeni kaufen? Du hast %d. 
+# Bought %s. %d zeni left. X to go on
+5acf97467b7dd114	%s gekauft. %d Zeni übrig. X zum Fortfahren
+# : 1P %s, 2P %s
+e5bdf85006acf000	: 1P %s, 2P %s
+# Duel|screen
+57073441b53ba5f1	Duell|screen
+# %dP: %s
+12f0a0c827d1c036	%dP: %s
+# %s, %d of 9
+c6f823748b71d23a	%s, %d von 9
+# Effects
+d004bbafa47097e5	Effekte
+# Music
+9ca372a6096ddd54	Musik
+# Player %d
+484012a7c7abc741	Spieler %d
+# Player %d, vibration: %s
+39595d2ce369e98b	Spieler %d, Vibration: %s
+# Volume change dropped, it was not kept with X
+217a0f05a31f3eb2	Lautstärkeänderung verworfen, sie wurde nicht mit X behalten
+# Volume. Left and right change it, X keeps it, triangle leaves and undoes what was not kept
+9b68e823db8baec2	Lautstärke. Links und rechts ändern sie, X behält sie, Dreieck verlässt und macht Nichtbehaltenes rückgängig
+# Kept
+d5e577de736671b9	Behalten
+# Item %d|menu
+ea95648875dd6d42	Option %d|menu
+# Fight over
+40ab375948ddef79	Kampf beendet
+# Pause
+061cc20e3432dead	Pause
+# Player %d: health %s of %s bars, ki %s of %d, blast %d of %d
+51941966a23e3c69	Spieler %d: Gesundheit %s von %s Balken, Ki %s von %d, Blast %d von %d
+# , max power
+4d3dc239edc30f60	, maximale Kraft
+# , %d fighters still up
+dfd76cb726caaa09	, %d Kämpfer noch auf den Beinen
+# Close the game? Progress that was not saved is lost.
+0560a602fbaf05f4	Spiel beenden? Nicht gespeicherter Fortschritt geht verloren.
+# Left and right choose, Enter confirms, Escape goes back to the game
+22301f9513285cb5	Links und rechts wählen, Enter bestätigt, Escape geht zurück zum Spiel
+# Back to the game
+6376cd42a8789562	Zurück zum Spiel
+# Choose your team
+b28b82bbb7a502a0	Wähle dein Team
+# Fighter %d of %d: %s
+58b2e57e16090a4b	Kämpfer %d von %d: %s
+# Team: %s
+1f0e610e354bc1fe	Team: %s
+# No fighters chosen yet
+29a7d87949dfaba0	Noch keine Kämpfer gewählt
+# , DP %d of %d
+158783ca9d05d610	, DP %d von %d
+# Player %d: health at %d percent
+2b8d153bc07ccb22	Spieler %d: Gesundheit bei %d Prozent
+# Player %d: %d meters, %s
+c87aa7bac0bfe88c	Spieler %d: %d Meter, %s
+# ahead
+121a19da0e2b9b8e	vorne
+# ahead and to the right
+8a593f19e4e7e9a9	vorne rechts
+# to the right
+c04cd087bbef16bd	rechts
+# behind and to the right
+2baedd3644b1314c	hinten rechts
+# behind
+fd7bbb6eebc12569	hinten
+# behind and to the left
+125bb8872a1632c3	hinten links
+# to the left
+ef6fd525a37ffa48	links
+# ahead and to the left
+f904de8666c2f87c	vorne links
+# , %d meters above
+0f6077c14a7a916b	, %d Meter darüber
+# , %d meters below
+3579211b8a3e6b37	, %d Meter darunter
+# , at the same height
+c6d6dc8085794a96	, auf gleicher Höhe
+# Radar on
+15ee84d6d93bc9ec	Radar an
+# Radar off
+8031331320afd506	Radar aus
+# Skill list
+c61c8e5199405ede	Fähigkeitenliste
+# Page %d of %d, %s. 
+71ec2df69da49a4b	Seite %d von %d, %s. 
+# Place %d: %s
+00a55ffc1d7fbaff	Platz %d: %s
+# Place %d, your place: %s
+9f142b4002e6e777	Platz %d, dein Platz: %s
+# Character Customize
+62bc613e1cf4f763	Charakter anpassen
+# Item Shop
+88e32cc149a5550e	Gegenstandsladen
+# Evolution Z Explanation
+76ff4ae1261ecfc3	Erklärung zu Evolution Z
+# Password Input Screen
+9d2fe75b4995ea80	Passworteingabe
+# Fighter Catalog
+5a4587049e8c760d	Kämpferkatalog
+# Replay
+81a19821f3e4a3d2	Wiederholung
+# Items
+fe386c25c1567ecf	Gegenstände
+# Password
+f6e1665c7022a1f8	Passwort
+# Delete
+dc673e73b5c13aea	Löschen
+# Empty slot
+ede23f9bbb9f484e	Leerer Platz
+# Delete this character?
+3a5fb53ade23310e	Diesen Charakter löschen?
+# Give up this character?
+57d8702a96c7e5f9	Diesen Charakter aufgeben?
+# Overwrite this slot?
+562176e9ae1d27b3	Diesen Platz überschreiben?
+# New character: %s
+0bb76d16b1c0badc	Neuer Charakter: %s
+# Switch capitals and small letters
+b5c8fcee7bf219b9	Zwischen Groß- und Kleinbuchstaben wechseln
+# OK
+091d3d07b5b3076f	OK
+# Move left
+0f9bd72eb7af566d	Nach links
+# Move right
+fb6b6593c14a94e6	Nach rechts
+# Capital letters
+ea982289f9e8e806	Großbuchstaben
+# Small letters
+d801bcd21cdce0fd	Kleinbuchstaben
+# Typed. %d of 34. 
+28afaed74046f986	Eingegeben. %d von 34. 
+# Deleted. %d of 34. 
+702179cc95553337	Gelöscht. %d von 34. 
+# . Password: %s
+5f71bde92f06ac8c	. Passwort: %s
+# Number sign
+ca1559d1cc5c6671	Raute
+# Dollar
+b1f2e5190094b6df	Dollar
+# Percent
+6471dfb2f0b9deda	Prozent
+# Ampersand
+381c3f93a7c1a664	Kaufmännisches Und
+# At sign
+17b4e755214d8f29	At-Zeichen
+# Exclamation mark
+0579b8e630844bbb	Ausrufezeichen
+# Question mark
+dee685a67cc64c0a	Fragezeichen
+# Hyphen
+aa6f03c34c2654a1	Bindestrich
+# Plus
+cce75a19b57e0095	Plus
+# Asterisk
+021596d53b130701	Sternchen
+# Open parenthesis
+91b51cb51ed9f05d	Klammer auf
+# Close parenthesis
+85c02a526d5fda57	Klammer zu
+#   nothing arrived from the other player
+32bc735a383e89e9	  vom anderen Spieler ist nichts angekommen
+#   the other player's game is behind
+e845288e24cd488d	  das Spiel des anderen Spielers hinkt hinterher
+#  (auto)
+9541b5b2f83f703d	 (auto)
+#  (relay)
+c57e8e6b06151e61	 (Relay)
+#  pressed
+08c0dd7aa3dc0877	 gedrückt
+# (The release has no notes.)
+befd8f11ea314676	(Diese Version hat keine Hinweise.)
+# (this controller has none)
+620d7dc99fdce2bc	(dieser Controller hat keine)
+# 0 frames
+c77196d0f7943457	0 Bilder
+# 1 frame
+cfa7c22be79f5df1	1 Bild
+# 2 frames
+35c3ea2109651fe5	2 Bilder
+# 3 frames
+ddcc632380911c6c	3 Bilder
+# 4 frames
+48c330df14bdf29b	4 Bilder
+# 5 frames
+3afe45423ee0862a	5 Bilder
+# 6 frames
+8778b23233b2ba19	6 Bilder
+# 1 line/s: Enter to send
+1d601c3d0ab16709	1 Zeile pro Sekunde: Enter zum Senden
+# 120 pictures a second
+8f5f1c3aa5478556	120 Bilder pro Sekunde
+# 240 pictures a second
+155c1b964fbaf551	240 Bilder pro Sekunde
+# 60 pictures a second
+dd4f536f4cf16a17	60 Bilder pro Sekunde
+# 180 seconds
+940e9d7a158254a1	180 Sekunden
+# 240 seconds
+30225879671cde10	240 Sekunden
+# 60 seconds
+eb5f62d08f422b8e	60 Sekunden
+# 90 seconds
+bad6b3045457fa79	90 Sekunden
+# 2D filtering
+e7ed429ead2e598d	2D-Filterung
+# 4:3 (original)
+ebf5afcacc338b92	4:3 (Original)
+# A / Cross
+c0667f99734eb971	A / Kreuz
+# B / Circle
+cabcf2d14c40ef14	B / Kreis
+# X / Square
+2e35f67018106c49	X / Quadrat
+# Y / Triangle
+3aaa109bb5e9a537	Y / Dreieck
+# A stage's background sound (wind, water) and its own effects.
+494d87ec8501ce08	Der Hintergrundton einer Umgebung (Wind, Wasser) und ihre eigenen Effekte.
+# Action
+a442044b586ec8bf	Aktion
+# Aspect ratio
+2d9478bfee840fe6	Seitenverhältnis
+# At the edges, long health bars
+1954c21b29bc73df	An den Rändern, lange Gesundheitsbalken
+# At the screen's edges
+d55e1d083d6fabcd	An den Bildschirmrändern
+# Audio
+08e6bd98452e6bb9	Audio
+# Automatic (from the connection)
+d29f3610b5cfbb08	Automatisch (nach der Verbindung)
+# Back
+c16e00a7a8b2fde2	Zurück
+# Back / Select
+fcccea84b34adf09	Zurück / Select
+# Back to the lobby
+55aaaa5ce2e5ab58	Zurück zur Lobby
+# Battle
+842625237cdf6677	Kampf
+# Battle font
+a259b981f4ca9920	Kampfschrift
+# Black
+5e3cb80d43a34044	Schwarz
+# Bombardment fix
+475d09bc9f4721b5	Bombardement-Korrektur
+# Border
+9370dc6afa716b57	Rand
+# Change view
+86e168fdea38f4e2	Ansicht wechseln
+# Chat (Tab)
+1e5bb9c1d10f54b1	Chat (Tab)
+# Chat size
+c6b0e1bcc71c7380	Chat-Größe
+# Cheats
+ab03f0f3851e7fad	Cheats
+# Check for updates
+e6a8976fdb8243a6	Nach Updates suchen
+# Checking your game data...
+bc9735b2ba762584	Deine Spieldaten werden geprüft...
+# Checking your game data... Connecting begins when it is done.
+4a09e8917d6f3145	Deine Spieldaten werden geprüft... Das Verbinden beginnt danach.
+# Checking your game data... The search begins when it is done.
+2701546d701d8bae	Deine Spieldaten werden geprüft... Die Suche beginnt danach.
+# Choose what your screen can show. F9 switches it off and on.
+2e6c0108e8d0cb35	Wähle, was dein Bildschirm anzeigen kann. F9 schaltet es ein und aus.
+# Chosen by the desktop
+4a3cf07e3c7caa7f	Vom Desktop gewählt
+# Clashes: Square counts as a direction
+34c8f02e1cc90a09	Duelle: Quadrat zählt als Richtung
+# Click to copy
+7a1d3718f1c32f69	Zum Kopieren klicken
+# Close the lobby
+94db1fcb802b5260	Lobby schließen
+# Compact
+7c87dc5c593f3de6	Kompakt
+# Controls
+83cd32b685ccc9b7	Steuerung
+# Copied
+f4de3bfbfaca12e5	Kopiert
+# Copy Code
+76293c58814dd2e9	Code kopieren
+# D-pad down
+8a580d442a3221a1	Steuerkreuz unten
+# D-pad left
+5f85fb8aba9b553c	Steuerkreuz links
+# D-pad right
+956ec51e27d1cc69	Steuerkreuz rechts
+# D-pad up
+397e326391128634	Steuerkreuz oben
+# DP battle (10 DP)
+31bdcf64469fe23f	DP-Kampf (10 DP)
+# DP battle (15 DP)
+2a296538907b68f0	DP-Kampf (15 DP)
+# DP battle (20 DP)
+9ee91499f0acf514	DP-Kampf (20 DP)
+# Default: the first of the list.
+11c074475099109f	Standard: der erste der Liste.
+# Depth tint
+6870cf107b1ba8ef	Tiefentönung
+# Dialogue / UI font
+dd68f6004779d7bd	Dialog- / Oberflächenschrift
+# Display
+1125d159f7e64df5	Anzeige
+# Distance blur
+8569af9564aa3c07	Entfernungsunschärfe
+# Done.
+7301570d0bb8fc6d	Fertig.
+# Drag anywhere to move the chat window. Click a line to copy it.
+e7bfcfb1465d7919	Irgendwo ziehen, um das Chatfenster zu verschieben. Eine Zeile anklicken, um sie zu kopieren.
+# End an online match on a desync
+76ed65eb07effadf	Online-Kampf bei Desynchronisation beenden
+# Ends the match and the lobby for everyone.
+5988bd9528bfcd79	Beendet den Kampf und die Lobby für alle.
+# Enter: send   Esc/Tab: close   Ctrl+V: paste
+aaae8e0a912ca0ef	Enter: senden   Esc/Tab: schließen   Strg+V: einfügen
+# Exit game
+52d5a94f25cf83b5	Spiel beenden
+# F1 to update, or github.com/z3xox/Tenkaichi3Decomp/releases
+3f79b7e089bc4f63	F1 zum Aktualisieren, oder github.com/z3xox/Tenkaichi3Decomp/releases
+# Fighter panels
+5cb5249be98c34a5	Kämpferfelder
+# Finish the online session first.
+027d8d25fb728c2c	Beende zuerst die Online-Sitzung.
+# Form font
+5be6d8a1ce49b970	Formschrift
+# Found a player. Connecting...
+b8ac719ecc24cf41	Spieler gefunden. Verbinde...
+# Found the lobby. Connecting to its owner...
+b3d29839530cca2a	Lobby gefunden. Verbinde mit dem Besitzer...
+# Full
+b0e97584dc715a5c	Voll
+# Full screen
+a3d326f1be347f60	Vollbild
+# Game language based on available translations.
+bb87c144cd464438	Spielsprache nach verfügbaren Übersetzungen.
+# Game speed
+1f5244ede517c9e0	Spielgeschwindigkeit
+# Glare and glow
+da33a328fe1dd5ee	Blendung und Glühen
+# Glare strength
+6d06aafee1c82729	Stärke der Blendung
+# Glow strength
+a02daa7aa0019b9d	Stärke des Glühens
+# Guide
+7bf3b283b3f22c4b	Anleitung
+# HUD Style
+c26c6e7c38e9d177	HUD-Stil
+# Half a second of both motors at this strength.
+f936bac16267e05f	Eine halbe Sekunde beide Motoren mit dieser Stärke.
+# Hide the mouse pointer during play
+d55f2199c34f1511	Mauszeiger beim Spielen ausblenden
+# Hide what's new
+d27cb8aadaafcd31	Neuigkeiten ausblenden
+# Host
+6b05f9d8801fc14f	Host
+# Host's address
+61f70825c2b1c791	Adresse des Hosts
+# If the chosen one cannot start, the game tries the other.
+395fb0e1ad096ca7	Wenn die gewählte nicht starten kann, versucht das Spiel die andere.
+# In the middle, as in 4:3
+c6068d95af29987e	In der Mitte, wie bei 4:3
+# In the middle: the original 4:3 arrangement, next to the timer.
+013724527f47deb3	In der Mitte: die ursprüngliche 4:3-Anordnung, neben dem Timer.
+# Input delay
+73cca9856d8295d4	Eingabeverzögerung
+# Internal resolution
+90ba62dd9afac382	Interne Auflösung
+# It only changes your own pad, so it can be used in online play.
+75b8fa040b32f33c	Es ändert nur deinen eigenen Controller, daher auch online nutzbar.
+# Join
+6c6bf3ea2ad3d219	Beitreten
+# Join the lobby
+449c8f453794ccaa	Der Lobby beitreten
+# Keyboard
+868a566fb9603774	Tastatur
+# Language
+efcf950b3cc4fc3b	Sprache
+# Language saved. It will apply on the next launch.
+d6287d2cf6e4a921	Sprache gespeichert. Sie gilt ab dem nächsten Start.
+# Large
+c8736ef79380e634	Groß
+# Later
+b718fbf789a9f5c9	Später
+# Leave the lobby
+3134c8ec8ec7b317	Lobby verlassen
+# Left paddle 1
+62364958b9da4f6b	Paddle links 1
+# Left paddle 2
+62364a58b9da511e	Paddle links 2
+# Left shoulder
+f5ca0828d577d5d8	Linke Schultertaste
+# Left stick
+b25219a8f9810d90	Linker Stick
+# Left stick click
+0fc6e24df57b6008	Klick des linken Sticks
+# Left trigger
+fccc7f9c106bcfcc	Linker Trigger
+# Let others watch your matches
+7a369541c511413c	Andere deine Kämpfe ansehen lassen
+# Light
+3b0ab4b52326316f	Leicht
+# List Dragon Net Battle in the main menu
+d94bdd6e0e0b67f9	Dragon Net Battle im Hauptmenü anzeigen
+# Looking for the lobby...
+d075b3f8c60be8f4	Suche die Lobby...
+# Low input lag
+9eef69a8119921e9	Geringe Eingabeverzögerung
+# Low input lag (experimental)
+adb4b23a080e7b66	Geringe Eingabeverzögerung (experimentell)
+# Menu font
+0917d2082e4183ef	Menüschrift
+# Menu size
+1935b7b4f3e9a8af	Menügröße
+# Menus
+a597982e46a96c4b	Menüs
+# Menus in 4:3
+00d949248c869da5	Menüs in 4:3
+# Misc
+04e610aea9079cc9	Sonstiges
+# Misc 1
+ca40a2ea0c2c9f6e	Sonstiges 1
+# Mods
+37cbf6aec58e3290	Mods
+# Movement blur
+8f6b372ed9d1aa51	Bewegungsunschärfe
+# Music follows game speed
+f0573481466cc183	Musik folgt der Spielgeschwindigkeit
+# Mute
+e0f67eae944f8f94	Stumm
+# Name font
+51aea011ffb22c43	Namensschrift
+# No difference at 1x.
+43600636bfdf6a8b	Kein Unterschied bei 1x.
+# No limit
+fd0dcab6acf65c1d	Kein Limit
+# No reminder over the menus until the next start.
+422f82e6fa626b57	Keine Erinnerung über den Menüs bis zum nächsten Start.
+# None
+669b18c6d2d9c95b	Keine
+# Not during an online session: finish it first.
+9a8bc61fccfd1f3f	Nicht während einer Online-Sitzung: beende sie zuerst.
+# Off (30, as the console)
+05050bfa76ebeeaa	Aus (30, wie die Konsole)
+# Off (wait for each other)
+ad4019c12653a4fa	Aus (aufeinander warten)
+# Off is the default: it adds a little delay.
+50d031a755f53b85	Aus ist die Voreinstellung: es fügt eine kleine Verzögerung hinzu.
+# Online
+eadeb3a807d7478a	Online
+# Online chat
+1e2f4778f30ec060	Online-Chat
+# Open Dragon Net Battle
+ff653cb0760f36b7	Dragon Net Battle öffnen
+# Open a lobby
+82133203e697e08a	Eine Lobby öffnen
+# Open online chat
+ef517faf1a0d1e22	Online-Chat öffnen
+# Open this window
+e6d32a9d7ed5e589	Dieses Fenster öffnen
+# OpenGL
+ce042102c6c4d532	OpenGL
+# Original
+06f6c6f99db6b552	Original
+# Outline
+19daf2f26c19543d	Umriss
+# Paste
+d374c80e17e18808	Einfügen
+# Player
+333dc56ddffd8ea0	Spieler
+# Player 1
+3817fd31d1f7a5c3	Spieler 1
+# Player 2
+3817fe31d1f7a776	Spieler 2
+# Player name
+ef41eca34f0a8cc3	Spielername
+# Port
+b354dc19a7208a86	Port
+# Quick match
+accaa2f371f3dc2d	Schnelles Match
+# Quick saving
+f088120fade65b22	Schnellspeichern
+# Release page
+8710fd1f348160c1	Versionsseite
+# Renderer
+ff70f823592e1d9e	Renderer
+# Reset
+255857544a9d5ec0	Zurücksetzen
+# Reset to defaults
+07733503b383d73d	Auf Standard zurücksetzen
+# Restart now
+0586c6db55ce141c	Jetzt neu starten
+# Right paddle 1
+6b6d50ef4e468384	Paddle rechts 1
+# Right paddle 2
+6b6d53ef4e46889d	Paddle rechts 2
+# Right shoulder
+126966c01b6315bb	Rechte Schultertaste
+# Right stick
+6b51ef85c1861879	Rechter Stick
+# Right stick click
+f3d2ac6c5153794d	Klick des rechten Sticks
+# Right trigger
+bb73052d8a394a61	Rechter Trigger
+# Rival
+a26dccb97522482b	Rivale
+# Rollback
+85866424ecc3b35d	Rollback
+# Room code
+5ee9d8dda2190c73	Raumcode
+# START + SELECT
+41051aa04f79ff2e	START + SELECT
+# Saved
+44fa1773e1e78784	Gespeichert
+# Search again
+db01b5a0631865f1	Erneut suchen
+# Search for a match
+440cf4fe026813b4	Nach einem Match suchen
+# Searching for a player in this queue...
+4d5cc51eea09d66c	Suche einen Spieler in dieser Warteschlange...
+# See-through tint
+d1332a30ccd5b0a1	Durchsichtige Tönung
+# Settings
+9d8b8aa2b404c2c8	Einstellungen
+# Sharp (console)
+437637775c5733bf	Scharf (Konsole)
+# Sharp stage blur
+c754bb9959aa2c42	Scharfe Umgebungsunschärfe
+# Show frame rate, and the connection in an online match
+02752815b5601365	Bildrate und, online, die Verbindung anzeigen
+# Show language selector at startup
+dcea1b675a45fed1	Sprachauswahl beim Start anzeigen
+# Side bars
+89d5caba21740738	Seitenstreifen
+# Side bars: Border
+df6d64e246dbb728	Seitenstreifen: Rand
+# Single battle
+53940627d93b5089	Einzelkampf
+# Skip copyright page
+c89bf436b1d7bc8e	Copyright-Seite überspringen
+# Skip intro video
+96d525169882ba23	Intro-Video überspringen
+# Skip logos
+5b9f5adb5325cfbe	Logos überspringen
+# Skip pictures instead of slowing down
+b59ca2a5722bcaa1	Bilder überspringen statt zu verlangsamen
+# Smooth
+579c69f419b6caef	Weich
+# Smooth motion
+65162b19ddeba80f	Weiche Bewegung
+# Sound effects
+c9c3d8874b465902	Soundeffekte
+# Stage sounds
+a8a3b519a8e304e7	Umgebungsgeräusche
+# Sticks, triggers and vibration
+cb8942f1f0ac8caa	Sticks, Trigger und Vibration
+# Stop watching
+9241f1191921699a	Nicht mehr zusehen
+# Strength
+82c21acdbcd6e830	Stärke
+# Stretched
+95479016b39faf7b	Gestreckt
+# Tab
+6ce0ce19e201b66c	Reiter
+# Takes effect the next time the game starts.
+11734bb1c3e8e609	Gilt ab dem nächsten Spielstart.
+# Team battle
+a5a7a972a614856e	Teamkampf
+# Tech
+24aadbfb1b1a1a11	Technik
+# Test
+2474e7fb1aec9f05	Testen
+# Texture pack (none found)
+1f2f3919a4ba647e	Texturpaket (keines gefunden)
+# The black line around the fighters.
+b741d6ff07f9cfe7	Die schwarze Linie um die Kämpfer.
+# The bloom around bright things and the sky's glare.
+d3a771af5b71458b	Das Leuchten um helle Dinge und die Blendung des Himmels.
+# The blur of the scenery while the view turns or moves fast.
+eeb2436172a2c442	Die Unschärfe der Landschaft, wenn die Ansicht sich dreht oder schnell bewegt.
+# The haze that colours distant things.
+18d4f3d9194af786	Der Dunst, der ferne Dinge färbt.
+# The other player's game is a different version. Search again.
+7cea69b8ddbae1e7	Das Spiel des anderen Spielers hat eine andere Version. Suche erneut.
+# The search could not be started.
+ee8e42e2f663c99a	Die Suche konnte nicht gestartet werden.
+# The soft focus on distant scenery.
+83097961823bfb09	Die weiche Schärfe der fernen Landschaft.
+# The tint that shows a fighter behind scenery.
+77a7dcb8529e37b7	Die Tönung, die einen Kämpfer hinter der Landschaft zeigt.
+# This is a debug function the game's developers left in.
+9575b0758244e779	Das ist eine Debug-Funktion, die die Entwickler des Spiels hinterlassen haben.
+# Time limit
+ee9a7629bb40808f	Zeitlimit
+# Touchpad
+afc1860858a391ad	Touchpad
+# Try again
+cd1dd6ff53d0d01a	Erneut versuchen
+# Unavailable
+43e9aef7aa01fca9	Nicht verfügbar
+# Unlock
+5d303fbc88281c15	Freischalten
+# Unlock everything
+cd8e020e14d739b2	Alles freischalten
+# Unlock everything...
+9818ad30e31e19e0	Alles freischalten...
+# Unlock everything?
+1f870aed69b6ca97	Alles freischalten?
+# Up to 2 frames
+90901c1c124377f3	Bis zu 2 Bilder
+# Up to 4 frames
+eea516cde4f51d7d	Bis zu 4 Bilder
+# Up to 6 frames
+5ac119c28569a2ef	Bis zu 6 Bilder
+# Up to 8 frames
+5627e0d0083e62b9	Bis zu 8 Bilder
+# Update now
+5671fb95bc3d5b04	Jetzt aktualisieren
+# Use a code (no port forwarding needed)
+7ec5091e7765abf9	Einen Code verwenden (keine Portfreigabe nötig)
+# Use it after your save has been loaded (from the main menu on).
+71eb19c6eb4173f3	Verwende es, nachdem dein Spielstand geladen wurde (ab dem Hauptmenü).
+# V-sync
+3cefd718cbcf632f	V-Sync
+# Video
+85186a61e0d55bac	Video
+# Vulkan
+516d54f6b6ecabb2	Vulkan
+# Watch
+9375cab2f4e8da28	Zusehen
+# Weather
+5dbcade048df45b3	Wetter
+# Weather amount
+1f43717bbbe175c5	Wettermenge
+# What's new
+58f6d68cf300bed3	Neuigkeiten
+# Widescreen
+fa6997837d21d4b6	Breitbild
+# Widescreen (beta)
+13e72033d548bdef	Breitbild (Beta)
+# You
+cb6a9c1a1757adbc	Du
+# both (split screen)
+af1cbab3ab081531	beide (geteilter Bildschirm)
+# no controller
+bd5510baa31799ae	kein Controller
+# ping ...
+f93818ff4090fe37	Ping ...
+# player 1
+210212f859dd4b63	Spieler 1
+# player 2
+210213f859dd4d16	Spieler 2
+# press a button...
+ce2c623925f30d15	Taste drücken...
+# press a key...
+5e2bf38e0838c0a2	Taste drücken...
+# per press
+98744a69a7a13513	pro Druck
+# rollback off
+58a2740582a12954	Rollback aus
+# Equip Item
+4d4c4582ffd63502	Gegenstand ausrüsten
+# Distribute Z Points
+f5cdfe7a27134abf	Z-Punkte verteilen
+# Change item
+42e0b1e6623048a0	Gegenstand wechseln
+# Item details
+5bbb6941b3778d50	Gegenstandsdetails
+# Remove item
+08df8d0a773a3ea0	Gegenstand entfernen
+# Remove every item
+277f3abf5691484d	Alle Gegenstände entfernen
+# %s, ability limit %d, %d item slots
+b1b8cb3f1e01ba9c	%s, Fähigkeitslimit %d, %d Gegenstandsplätze
+# Slot %d of %d: %s. 
+5f028f1693775200	Platz %d von %d: %s. 
+# %d Z points, %d needed for the next level, you have %d
+91709e67c0f3934c	%d Z-Punkte, %d für die nächste Stufe nötig, du hast %d
+# Digit %d
+73a806c03da83cd3	Ziffer %d
+# Ability limit up. It is now %d
+e22faf6249729d4d	Fähigkeitslimit erhöht. Es beträgt jetzt %d
+# The two games could not reach each other, directly or through the relay. Search again for another player.
+ffd34303df8ce528	Die beiden Spiele konnten sich weder direkt noch über das Relay erreichen. Suche erneut nach einem anderen Spieler.
+# Nobody was searching this queue in the last three minutes. Search again, or try another queue.
+b65fe9d67a7723a5	In den letzten drei Minuten hat niemand in dieser Warteschlange gesucht. Suche erneut oder probiere eine andere Warteschlange.
+# Update available. Online servers are unreachable until you update.
+a5c07fe62f84a4c4	Update verfügbar. Die Online-Server sind erst nach dem Update erreichbar.
+# The two games could not reach each other, directly or through the relay. Hosting on a port (with port forwarding or a virtual network such as Tailscale) still works.
+4c4281b3bccf5687	Die beiden Spiele konnten sich weder direkt noch über das Relay erreichen. Hosten auf einem Port (mit Portweiterleitung oder einem virtuellen Netzwerk wie Tailscale) funktioniert weiterhin.
+# The other game is a different version. Everyone needs the same release.
+0081c3e76b34e7dc	Das andere Spiel hat eine andere Version. Alle brauchen dieselbe Version.
+# You are in the lobby. Its screen opens from the main menu (Tenkaichi Budokai Online).
+8eefd1e32e7e6723	Du bist in der Lobby. Ihr Bildschirm öffnet sich über das Hauptmenü (Tenkaichi Budokai Online).
+# The update is installed, but the new version could not be started: close the game and start it again.
+6067f3801d7baa06	Das Update ist installiert, aber die neue Version konnte nicht gestartet werden: Schließe das Spiel und starte es neu.
+# Wish %d
+534fcb585b0b6cd3	Wunsch %d
+# %s. Is this your wish? 
+432a8b9d124dcec4	%s. Ist das dein Wunsch? 
+# You already have this
+ddd3d33a62c45a32	Du besitzt das schon
+# You already have this, you cannot wish for it
+dde791fa13896c85	Du besitzt das schon, du kannst es dir nicht wünschen
+# Not available
+322e34cfcba47155	Nicht verfügbar
+# Logo %d of %d
+37a4f82c0dc30531	Logo %d von %d
+# Copyright notice
+e8b531da7f8d06aa	Urheberrechtshinweis
+# Render on a second processor core (experimental, after a restart)
+2f218d78b9c243f5	Rendering auf einem zweiten Prozessorkern (experimentell, nach einem Neustart)
+# Replacement textures from the folder "textures" next to the game.
+9578219bbb18b095	Ersatztexturen aus dem Ordner "textures" neben dem Spiel.
+# Put a pack's files (PCSX2 naming, .dds or .png) into a folder "textures" next to the game.
+e30851cf50542963	Lege die Dateien eines Pakets (PCSX2-Namen, .dds oder .png) in einen Ordner "textures" neben dem Spiel.
+# Start without the publisher and developer logos. From the next start of the game.
+0dd6acc983b7a6df	Ohne die Logos von Publisher und Entwicklern starten. Ab dem nächsten Spielstart.
+# Start without the opening movie. From the next start of the game.
+7a2cf2db388a97cc	Ohne das Intro-Video starten. Ab dem nächsten Spielstart.
+# The page of legal text shown for five seconds before the title screen, every time.
+c2959de21d9aca49	Die Seite mit dem Rechtstext, die jedes Mal fünf Sekunden vor dem Titelbildschirm erscheint.
+# Show the language list at every normal startup when more than one language is available.
+24eff67913436280	Die Sprachliste bei jedem normalen Start anzeigen, wenn mehr als eine Sprache verfügbar ist.
+# Shows the entry beside Tenkaichi Budokai Online the next time the main menu is opened.
+e0a1130dd65624bd	Zeigt den Eintrag neben Tenkaichi Budokai Online, sobald das Hauptmenü das nächste Mal geöffnet wird.
+# Choose original battle announcements and HUD text, or any battle font listed in fonts.tsv.
+d94dfdc50ecd77af	Wähle die originalen Kampfansagen und HUD-Texte oder eine beliebige in fonts.tsv aufgeführte Kampfschrift.
+# Hits, blasts, menu sounds. Takes effect with the next sound that starts.
+944909d302eb79af	Treffer, Explosionen, Menügeräusche. Wirkt ab dem nächsten Ton, der startet.
+# The fighters' voices in a fight and the spoken lines outside one.
+9e68408ccd5b84ca	Die Stimmen der Kämpfer im Kampf und die gesprochenen Zeilen außerhalb davon.
+# Ends the match for everyone: all go back to the lobby window, where the rules can be changed.
+4e95eb1869e7dda9	Beendet das Match für alle: alle kehren zum Lobby-Fenster zurück, wo die Regeln geändert werden können.
+# Back to the main menu. A player leaving ends the match; a spectator leaving changes nothing for the others.
+d0adba2a39d96d2a	Zurück zum Hauptmenü. Verlässt ein Spieler das Match, endet es; verlässt ein Zuschauer es, ändert sich für die anderen nichts.
+# Player 1's view, player 2's, or both (split screen). Also V or R1 while watching.
+569726ca47a1d0ad	Die Ansicht von Spieler 1, von Spieler 2 oder beide (geteilter Bildschirm). Auch V oder R1 beim Zuschauen.
+# Your records list will be emptied. This cannot be undone once the game saves.
+b427e2633bae2b32	Deine Rekordliste wird geleert. Das lässt sich nicht rückgängig machen, sobald das Spiel speichert.
+# Dragon Net Battle is the first online window of this port. Tenkaichi Budokai Online (the main menu) does everything it does: lobbies by code or by address, and quick matches.
+700e4ab8c5bcbc6a	Dragon Net Battle ist das erste Online-Fenster dieser Portierung. Tenkaichi Budokai Online (das Hauptmenü) kann alles, was es kann: Lobbys per Code oder Adresse und Schnellspiele.
+# The lobby's first rules; its owner changes them on its page. Everyone needs the same game data.
+9ff732c066458c9f	Die ersten Regeln der Lobby; der Besitzer ändert sie auf ihrer Seite. Alle brauchen dieselben Spieldaten.
+# Close the game? Unsaved progress will be lost.
+7b67cb3220f5eab7	Spiel beenden? Nicht gespeicherter Fortschritt geht verloren.
+# Fight players on other computers. One of you opens a lobby, the others join it with its code or the owner's address; its page (Tenkaichi Budokai Online) has the places, the rules and the matches.
+bd3f0f859e1582a6	Kämpfe gegen Spieler an anderen Computern. Einer von euch eröffnet eine Lobby, die anderen treten ihr mit ihrem Code oder der Adresse des Besitzers bei; auf ihrer Seite (Tenkaichi Budokai Online) stehen die Plätze, die Regeln und die Spiele.
+# which must be reachable from the others (port forwarding or a virtual network).
+51035f7ed4012f5b	Deine Lobby erhält einen kurzen Code, den du den anderen nennst, und die Spiele finden sich über einen kleinen Vermittlungsdienst. Das funktioniert mit den meisten Heimroutern. Ohne ihn liegt die Lobby an einem Port, der für die anderen erreichbar sein muss (Portweiterleitung oder ein virtuelles Netzwerk).
+# more processor time. Off: both games wait for each other every frame.
+759a679c1a327b7f	Mit Rollback erscheinen deine eigenen Bewegungen sofort, und das Spiel korrigiert sich, wenn die Tasten des anderen Spielers eintreffen. Mehr Bilder vertragen eine langsamere Verbindung und kosten mehr Prozessorzeit. Aus: Beide Spiele warten in jedem Bild aufeinander.
+# starts: 1 frame on a good one, more on a slow one.
+17d424261eec7ba2	Wie lange deine eigene Bewegung nach einem Tastendruck braucht. Eine langsame Verbindung braucht mehr, sonst muss das Spiel zu viel erraten und ruckelt. Automatisch misst die Verbindung, wenn das Spiel beginnt: 1 Bild bei einer guten, mehr bei einer langsamen.
+# The two games connect to each other directly when they can, as in most online fighting
+ebd59fa27a6f2632	Die beiden Spiele verbinden sich direkt miteinander, wenn es geht, wie in den meisten Online-Kampfspielen:
+# games: a player who inspects their own network traffic can see the other's address.
+209d4327f6b71c7c	Ein Spieler, der seinen eigenen Netzwerkverkehr untersucht, kann die Adresse des anderen sehen.
+# In a match both players get the same roster, with everything unlocked, and your own save is
+7ec38c0fa5bc756e	In einer Partie haben beide Spieler dieselbe Charakterliste mit allem freigeschaltet, und dein eigener Spielstand wird
+# left alone. When the match ends everyone is back on the lobby's page.
+12704266a3259532	nicht angetastet. Wenn die Partie endet, sind alle wieder auf der Seite der Lobby.
+# Higher is sharper and uses more video memory.
+46d59c082e8486d7	Wie fein das Spiel gezeichnet wird. 1x ist die eigene Auflösung der PlayStation 2. Höher ist schärfer und braucht mehr Videospeicher.
+# Wider than 4:3 shows more of the fight to the sides. Menus are stretched.
+012a0090b82cab3f	Breiter als 4:3 zeigt mehr vom Kampf an den Seiten. Die Menüs werden gedehnt.
+# No difference at 1x.
+96ef9de6023d398c	Wie der Kampfbildschirm, die Menüs und der Text über der inneren Auflösung 1x gezeichnet werden. Scharf: Jedes Pixel der PlayStation 2 ist ein Block. Weich: wie ein Emulator es zeigt. Bei 1x kein Unterschied.
+# Off is the default: it adds a little delay.
+3748dbe6be4f283b	Jedes Bild wartet auf die Bildwiederholung des Monitors. Schalte es ein, wenn das Bild zerreißt. Aus ist die Voreinstellung: Es fügt eine kleine Verzögerung hinzu.
+# not slower). It helps where the graphics chip is the slow part. On by default.
+07f81e083afde4d9	Wenn dieser Computer ein Bild nicht rechtzeitig anzeigen kann, läuft das Spiel normalerweise langsamer. Eingeschaltet bleibt es bei voller Geschwindigkeit und lässt stattdessen Bilder aus (ruckeliger, nicht langsamer). Es hilft dort, wo der Grafikchip der langsame Teil ist. Standardmäßig an.
+# cannot keep up it may stutter where the original order would not.
+be3ab7a330260f36	Das Spiel liest den Controller, rechnet und wartet dann, bevor es das Bild zeigt: etwa 33 ms in einem Kampf. Eingeschaltet kommt das Warten zuerst, und das Bild folgt deinem Tastendruck mit den wenigen Millisekunden, die der Computer braucht. Das Spiel selbst ändert sich nicht. Mit Weicher Bewegung ebenfalls: Ihr Zwischenbild folgt deinem Tastendruck sofort und wird einen Bildaufbau später vervollständigt. Wird online nicht verwendet. Standardmäßig aus: Auf einem Computer, der nicht mitkommt, kann es ruckeln, wo die ursprüngliche Reihenfolge es nicht täte.
+# Not with the OpenGL renderer, and not on machines with two cores or fewer.
+ea2ee996f284f538	Das Bild wird auf einem eigenen Kern vorbereitet und angezeigt, während das Spiel den nächsten Moment berechnet: schneller dort, wo der Prozessor der langsame Teil ist (alte oder stromsparende Computer). Dasselbe Bild und dasselbe Spiel. Gilt beim nächsten Start des Spiels. Nicht mit dem OpenGL-Renderer und nicht auf Computern mit zwei oder weniger Kernen.
+# If the chosen one cannot start, the game tries the other.
+414b19847f82f5c2	Gilt beim nächsten Start des Spiels. Beide zeichnen dasselbe Bild; Vulkan ist schneller. Wenn der gewählte nicht starten kann, versucht das Spiel den anderen.
+# Choose what your screen can show. F9 switches it off and on.
+645459d844a73e59	Experimentell. Das Spiel berechnet einen Kampf 30-mal pro Sekunde. Damit werden mehr Bilder zwischen je zwei gezeichnet. Der Kampf selbst ändert sich nicht, auch nicht das Online-Spiel. Das neueste Bild kommt später auf dem Bildschirm an: 17 ms bei 60, 25 ms bei 120, 29 ms bei 240. Wähle, was dein Bildschirm darstellen kann. F9 schaltet es ein und aus.
+# with a picture taller than 1080 pixels; this makes them larger or smaller than that.
+30d9e816e7bdcee6	Die Größe dieses Fensters, der Online-Fenster, des Chats und der Hinweise. Sie wachsen bereits bei einem Bild höher als 1080 Pixel; dies macht sie größer oder kleiner als das.
+# others (a fifth faster at 3x).
+7f54fe0f18f29518	Der Staub- oder Dunstschleier über einigen Schauplätzen (Wüste und Felsgebiet am Mittag, Felsgebiet am Abend, Gottes Palast; der Gletscher, der Muskelturm und der Raum von Geist und Zeit haben auch etwas). Eine schwache Tönung aus großen weichen Sprites über dem ganzen Bild: Ausgeschaltet laufen diese Schauplätze so schnell wie die anderen (ein Fünftel schneller bei 3x).
+# Light: half of the haze's sprites, a thinner haze; about half of what switching it off gains.
+546bc43fa49a110d	Leicht: die Hälfte der Sprites des Dunsts, ein dünnerer Dunst; etwa die Hälfte dessen, was das Ausschalten bringt.
+# 100% is what the PlayStation 2 draws; the default here is 60%.
+c712a473afe0eee0	Das Leuchten um Figuren und Objekte (die Haare eines Super-Saiyajins, Auren). 100 % ist das, was die PlayStation 2 zeichnet; hier ist die Voreinstellung 60 %.
+# 100% is what the PlayStation 2 draws; the default here is 60%.
+04e99103f12e641e	Das Leuchten des Himmels und des Lichts der Kulisse. 100 % ist das, was die PlayStation 2 zeichnet; hier ist die Voreinstellung 60 %.
+# emulators show it upscaled). Off: as soft as the PlayStation 2 draws it. No difference at 1x.
+273aceb278d3ce5f	Ein: Die Unschärfe des Hintergrunds behält die Details der inneren Auflösung (schärfer, wie andere Emulatoren es hochskaliert zeigen). Aus: so weich, wie die PlayStation 2 es zeichnet. Bei 1x kein Unterschied.
+# Your saves, settings, game data, mods and texture packs are not touched.
+eaf25dc1b7e8ef2a	Lädt die neue Version im Hintergrund herunter und prüft ihre Signatur; währenddessen spielst du weiter (das Online-Spiel wartet, bis sie installiert ist). Danach installiert Jetzt neu starten sie. Deine Spielstände, Einstellungen, Spieldaten, Mods und Texturpakete bleiben unberührt.
+# goes wrong, every file is put back). Your saves and settings are not touched.
+d94ca76767a60223	Installiert das Update über den Spielordner und startet die neue Version (geht etwas schief, wird jede Datei zurückgelegt). Deine Spielstände und Einstellungen bleiben unberührt.
+# Opens the release page in your browser. To update by hand, copy the new files over the old ones.
+c9a325ad2d46b04b	Öffnet die Seite der Version in deinem Browser. Zum manuellen Aktualisieren kopierst du die neuen Dateien über die alten.
+# Nothing is downloaded until you press Update now (at the top of this window).
+67891bd688999bc4	Einmal pro Start fragt es GitHub nach der neuesten Version und meldet, wenn sie neuer ist als diese. Es wird nichts heruntergeladen, bis du Jetzt aktualisieren drückst (oben in diesem Fenster).
+# The version of Tenkaichi3Decomp currently running ("dev": built locally, never offered updates).
+86b8d6f924fdc136	Die Version von Tenkaichi3Decomp, die gerade läuft („dev“: lokal gebaut, ihr werden nie Updates angeboten).
+# question before the game closes and while a chat line is typed.
+31dd387f0919334b	Der Zeiger wird über dem Spiel versteckt und in diesem Fenster, in den Online-Fenstern, in der Frage vor dem Schließen des Spiels und beim Tippen einer Chatzeile gezeigt.
+# still shown. Online the game's own pages always run. Off: the game's own pages.
+4803e75551b3507a	Speichern und Laden ohne die Memory-Card-Seiten: keine Fragen, kein Warten, eine kleine Karte in der Ecke beim Speichern, und der geladene Spielstand beim Start ohne Seite. Laden in den Optionen fragt weiterhin zuerst und lädt dann sofort. Eine fehlende oder volle Karte oder ein fehlgeschlagenes Speichern werden weiterhin angezeigt. Online laufen immer die eigenen Seiten des Spiels. Aus: die eigenen Seiten des Spiels.
+# goes on (the two screens may then show different fights). On: the match ends there.
+2a6f436c18a2d97f	Die beiden Spiele vergleichen, was sie berechnen. Aus: Wenn sie nicht mehr übereinstimmen, wirst du gewarnt und die Partie geht weiter (die beiden Bildschirme zeigen dann eventuell verschiedene Kämpfe). Ein: Die Partie endet dort.
+# are shown or sent. A player without it sees nothing.
+3a16473c41bc7ce8	Text mit dem anderen Spieler einer Online-Partie. Tab öffnet eine Zeile (Einstellung key_chat), Enter sendet sie, Esc speichert sie; beim Tippen spielt die Tastatur nicht, ein Controller schon. Aus: Es werden keine Zeilen angezeigt oder gesendet. Ein Spieler ohne dies sieht nichts.
+# Large: 8 / 6, wider, for large screens.
+1eed15a2c89d78ca	Wie breit der Online-Chat ist und wie viele Zeilen er zeigt (beim Tippen / sonst). Kompakt: 4 / 2, schmaler. Normal: 6 / 4. Groß: 8 / 6, breiter, für große Bildschirme.
+# Battle announcements have their own setting below.
+8b736b29e0ecd3a5	Original verwendet die Sprites des Spiels. Andere Schriften ersetzen sofort die passenden Menübeschriftungen. Die Kampfansagen haben weiter unten ihre eigene Einstellung.
+# Original keeps the game's glyphs. Text placement, colors, shadows and icons are preserved.
+1f4635055fd501dc	Ersetzt die gemeinsame Schrift, die Dialoge, Untertitel und gewöhnlicher Oberflächentext verwenden. Original behält die Glyphen des Spiels. Textposition, Farben, Schatten und Symbole bleiben erhalten.
+# In the middle: the original 4:3 arrangement, next to the timer.
+c3438d592c6281b3	Wo die Lebensbalken und Anzeigen eines Kampfes bei einem Bild breiter als 4:3 platziert werden. Lange Balken: Die Balken reichen von den Rändern bis zur Uhr. In der Mitte: die ursprüngliche 4:3-Anordnung, neben dem Timer.
+# each menu's parts against the side they belong to.
+16a4032b4ee18db9	Wie die Menüs ein Bild breiter als 4:3 füllen (Kämpfe behalten das breite Bild). Gedehnt: die 4:3-Menüs auf die Breite gedehnt. 4:3: in ihrer eigenen Form, mit Seitenstreifen an den Seiten. Panorama (Beta): in ihrer eigenen Form über die ganze Breite, die Hintergründe füllen sie aus, und die Teile jedes Menüs liegen an der Seite, zu der sie gehören.
+# picture, kept in proportion) and fill.png (stretched over the rest). Read at start.
+7e1b861049afb278	Was die Seiten füllt, wo das Bild schmaler als das Fenster ist: ein 4:3-Bild, oder die Menüs mit „Menüs: 4:3“, in einem breiten Fenster. Kämpferfelder: der Rand und in einem Kampf der Kämpfer jeder Seite mit Namen und Form. Eigene: ein Ordner „bars“ neben dem Spiel mit trim.png (der Streifen entlang des Bildes, proportional) und fill.png (über den Rest gedehnt). Wird beim Start gelesen.
+# (a font of your own: add it to fonts/fonts.tsv). Default: the first of the list.
+865a85c61bdea620	Der Name des Kämpfers entlang des Feldes. Die Schriften des Spiels, wie bei der Menüschrift (eine eigene Schrift: füge sie zu fonts/fonts.tsv hinzu). Voreinstellung: die erste der Liste.
+# Default: the first of the list.
+d5ebbce302ea6789	Die Form unter dem Porträt. Die Schriften des Spiels, wie bei der Menüschrift. Voreinstellung: die erste der Liste.
+# at its own pitch, as an emulator does. Spoken lines always follow the game.
+11e58c98563409a1	Wenn das Spiel mit einer anderen Geschwindigkeit als 100 % läuft (eine Online-Partie, der Cheat-Reiter): Aus: Die Musik klingt unverändert; Ein: Sie wird mit dem Spiel schneller oder langsamer, mit eigener Tonhöhe, wie ein Emulator es tut. Gesprochene Zeilen folgen immer dem Spiel.
+# Fixes for the original game's fighting mechanics, made by the community. Each one changes how fights play, so they are off by default. They apply from the next fight, offline only: online matches and replays always use the game's original rules.
+92b8f31aa6e934ed	Korrekturen der Kampfmechanik des Originalspiels, von der Community gemacht. Jede verändert, wie Kämpfe ablaufen, deshalb sind sie standardmäßig aus. Sie gelten ab dem nächsten Kampf, nur offline: Online-Partien und Wiederholungen verwenden immer die Originalregeln des Spiels.
+# moment you pressed it.
+49dde00a66628a6f	Behält einen gültigen Z-Konter (oben + Angriff, zum richtigen Zeitpunkt), den das Originalspiel verliert, wenn deine Bewegung deine Trefferbox in demselben Bild ändert, in dem der Angriff eintrifft. Zeitpunkt der Eingabe, Wartezeit und Voraussetzungen bleiben die ursprünglichen; es prüft nur den Konter mit deiner Haltung in dem Moment, in dem du gedrückt hast.
+# Ki costs, timing (six frames) and priorities stay the original ones.
+4f875d590d538c1d	In einer Kette starker Ki-Salven mit Sprints dazwischen konnte der Körperkontakt mit dem Gegner den Sprint ein Bild vor der nächsten Salve stoppen und die Kette brechen. Damit wartet dieser Stopp ein Bild, nur wenn die nächste Salve genau ein Bild entfernt ist. Ki-Kosten, Timing (sechs Bilder) und Prioritäten bleiben die ursprünglichen.
+# From the community's "BT3 PS2 Port Gameplay Source" v0.3.1 (Z Counter 2 v0.9.0, Bombardment v2.2).
+8ee8fc5312be5444	Aus dem „BT3 PS2 Port Gameplay Source“ v0.3.1 der Community (Z Counter 2 v0.9.0, Bombardment v2.2).
+# its speed is the host's or the queue's.
+057146618755bab0	Wie schnell das Spiel außerhalb des Online-Spiels läuft (der Ton behält seine Tonhöhe). 100 % ist die eigene Geschwindigkeit des Spiels; 114 % ist das, was das kompetitive Spiel verwendet. Eine Online-Partie verwendet diesen Wert nie: Ihre Geschwindigkeit ist die des Gastgebers oder der Warteschlange.
+# Unlock everything: all characters, stages, music and items, and the largest amount of Zenni. This is a debug function the game's developers left in.
+7db90e8a507455c9	Alles freischalten: alle Charaktere, Schauplätze, Musik und Items und die größte Menge Zenni. Das ist eine Debug-Funktion, die die Entwickler des Spiels zurückgelassen haben.
+# It also empties your records list, and it becomes permanent the next time the game saves. Use it after your save has been loaded (from the main menu on).
+2c8c44bb284fb44b	Es leert auch deine Rekordliste und wird beim nächsten Speichern des Spiels dauerhaft. Benutze es, nachdem dein Spielstand geladen wurde (ab dem Hauptmenü).
+# when the stick is let go.
+e0de537b3d81c3db	Wie weit der Stick bewegt werden muss, bevor dem Spiel etwas gemeldet wird (die schattierte Mitte). Original: die eigene des Spiels, 39 % für links und rechts und für oben und unten getrennt, ein Quadrat. Von 0 % bis 90 %: stattdessen eine runde dieser Größe; von ihrem Rand aus wächst der Wert gleichmäßig bis zum Maximum bei voll ausgelenktem Stick, und der Stick zählt als Richtung auf halbem Weg zwischen den beiden. Der weiße Punkt ist der Stick, der Ring das, was dem Spiel gegeben wird; nach dem Namen des Sticks die Richtung, die das Spiel versteht. Wähle eine Größe, die dort liegt, wo der Punkt ruht, wenn du den Stick loslässt.
+# The game gives none in a replay or for a side the computer plays.
+a8a825d9de0ed964	Die eigene Vibration des Spiels (Treffer, Zusammenstöße, Aufladen) am Controller dieses Spielers. Die Option Optionen > Controller > Vibration des Spiels muss ebenfalls eingeschaltet sein: Sie ist es, außer du hast sie ausgeschaltet. Das Spiel gibt in einer Wiederholung oder für eine Seite, die der Computer spielt, keine ab.
+# Choose a binding, then press the new key or button. Esc keeps it, Delete clears it;
+0a666fee1ea295ba	Wähle eine Belegung und drücke dann die neue Taste oder den neuen Knopf. Esc behält sie, Entf löscht sie;
+# It only changes your own pad, so it can be used in online play.
+26be0927a8370ed3	Bei einem Strahl- oder Salvenduell zählt das Spiel die neu gedrückten Richtungen: den Stick drehen oder das Steuerkreuz antippen. Eingeschaltet zählt jeder Druck auf Quadrat während des Duells als eine davon, wie ein Antippen des Steuerkreuzes. Es ändert nur deinen eigenen Controller, deshalb kann es online verwendet werden.
+# Never more than one a frame, which is the most the game counts from any pad.
+a92b3c36ee753c20	Was ein Druck auf Quadrat zählt. Das Steuerkreuz hat vier Tasten, die der Reihe nach angetippt werden, und der Stick vier Richtungen pro Umdrehung; Quadrat ist eine einzelne Taste. 1 ist ein einzelnes Antippen des Steuerkreuzes. Nie mehr als eines pro Bild, was das Maximum ist, das das Spiel von irgendeinem Controller zählt.
+# Saga 1
+ae658b660583d566	Saiyajin-Saga
+# Saga 2
+ae658a660583d3b3	Freezer-Saga
+# Saga 3
+ae6589660583d200	Cyborg-Saga
+# Saga 4
+ae6590660583dde5	Boo-Saga
+# Saga 5
+ae658f660583dc32	Spezial-Saga
+# Saga 6
+ae658e660583da7f	Dragon Ball GT-Saga
+# Saga 7
+ae658d660583d8cc	Dragon Ball-Saga
+# Saga 8
+ae6594660583e4b1	Was-wäre-wenn-Saga
+# Saga 1, episode 1
+695b70ca9783e26c	Gemeinsamer Feind
+# Saga 1, episode 2
+695b73ca9783e785	Gokus stille Wut
+# Saga 1, episode 3
+695b72ca9783e5d2	Die ultimative Entscheidungsschlacht
+# Saga 2, episode 1
+d54ede18b88bffdb	Super-Saiyajin?!
+# Saga 2, episode 2
+d54edf18b88c018e	Freezers ultimative Verwandlung!
+# Saga 2, episode 3
+d54ee018b88c0341	Besiege Freezer!
+# Saga 2, episode 4
+d54ee118b88c04f4	Legendärer Super-Saiyajin
+# Saga 3, episode 1
+b530894931429ad2	Wütender Androide
+# Saga 3, episode 2
+b53088493142991f	Vegetas Neugier
+# Saga 3, episode 3
+b53087493142976c	Perfekter Körper
+# Saga 3, episode 4
+b5308649314295b9	Die Cell-Spiele beginnen
+# Saga 3, episode 5
+b530854931429406	Gohan explodiert!
+# Saga 3, episode 6
+b530844931429253	Entscheidungskampf
+# Saga 3, episode 7
+b5308349314290a0	Frieden in der Zukunft
+# Saga 4, episode 1
+95077423ee1337f9	Schicksalskampf: Goku gegen Vegeta
+# Saga 4, episode 2
+95077123ee1332e0	Abschied vom stolzen Krieger
+# Saga 4, episode 3
+95077223ee133493	Die letzte Fusion
+# Saga 4, episode 4
+95077723ee133d12	Kampf um das Universum
+# Saga 4, episode 5
+95077823ee133ec5	Der Abschluss
+# Saga 5, episode 1
+3838ba582f628b98	Allein in der letzten Schlacht
+# Saga 5, episode 2
+3838bd582f6290b1	Der Stärkste der Welt
+# Saga 5, episode 3
+3838bc582f628efe	Letzter Kampf um die Erde
+# Saga 5, episode 4
+3838bf582f629417	Super-Saiyajin Goku
+# Saga 5, episode 5
+3838be582f629264	Zerstöre den Makyo-Stern
+# Saga 5, episode 6
+3838c1582f62977d	Der Stärkste gegen den Stärksten
+# Saga 5, episode 7
+3838c0582f6295ca	Aufeinandertreffen der ultimativen Krieger
+# Saga 5, episode 8
+3838b3582f627fb3	Ultimativer Kampf! Drei Super-Saiyajin
+# Saga 5, episode 9
+3838b2582f627e00	Legendärer Super-Saiyajin
+# Saga 5, episode 10
+eaf04bd884734e78	Lodere! Ultimativer brennender Kampf
+# Saga 5, episode 11
+eaf04cd88473502b	Galaktische Krise
+# Saga 5, episode 12
+eaf04dd8847351de	Ich werde die Erde beschützen!
+# Saga 5, episode 13
+eaf04ed884735391	Gefährliches Duo! Der ultimative Krieger schläft nicht
+# Saga 5, episode 14
+eaf04fd884735544	Unschuldiges Monster
+# Saga 5, episode 15
+eaf050d8847356f7	Fusion wiedergeboren! Goku und Vegeta
+# Saga 5, episode 16
+eaf051d8847358aa	Drachenfaust-Explosion! Wenn Goku es nicht tut, wer dann?
+# Saga 6, episode 1
+1e70616058997687	Unsterbliches Monster
+# Saga 6, episode 2
+1e7062605899783a	Ultimativer Androide
+# Saga 6, episode 3
+1e706360589979ed	Sonnenkrieger: 6000 Grad Kraft!
+# Saga 6, episode 4
+1e705c6058996e08	Ultimativer Super-Gogeta
+# Saga 6, episode 5
+1e705d6058996fbb	Ein Wunder rettet den Tag!
+# Saga 7, episode 1
+e967553ca2c5014e	Decke gegen Boden
+# Saga 7, episode 2
+e967543ca2c4ff9b	Kampf im Korin-Turm
+# Saga 7, episode 3
+e967533ca2c4fde8	Goku schlägt zurück
+# Saga 7, episode 4
+e9675a3ca2c509cd	Pinguindorf
+# Saga 8, episode 1
+abdb96342d70e485	Traumkampf: Goku gegen Arale
+# Saga 8, episode 2
+abdb93342d70df6c	Liebevoller Androide
+# Saga 8, episode 3
+abdb94342d70e11f	Galaxiekampf
+# Saga 8, episode 4
+abdb91342d70dc06	Unerwartete Hilfe
+# The item panel of the selects, Sim Dragon and the Battle Circuit of Disc Fusion (added with them)
+# Item set %d of %s: %d of %d slots used
+745c13ba406806b1	Gegenstandssatz %d von %s: %d von %d Plätzen belegt
+# %s, %d slots
+10a8d5b117445a59	%s, %d Plätze
+# Round %d, turn %d of %d. Level %d. Attack %d and defence %d, of %d. Health %d percent. Points %d. Items: %s
+4d5adce0994bdc10	Runde %d, Zug %d von %d. Stufe %d. Angriff %d und Verteidigung %d, von %d. Gesundheit %d Prozent. Punkte %d. Gegenstände: %s
+# Round %d, turn %d of %d
+180a12235518bb4a	Runde %d, Zug %d von %d
+# Attack %+d, now %d
+e0812331f5e23c44	Angriff %+d, jetzt %d
+# Defence %+d, now %d
+b7b998606aa970ca	Verteidigung %+d, jetzt %d
+# Health %+d percent, now %d
+9dcdb9558c7a4de3	Gesundheit %+d Prozent, jetzt %d
+# Points %+d, now %d
+460bc2e30a3f3943	Punkte %+d, jetzt %d
+# Level up: level %d
+366011d0a73bb5ab	Stufenaufstieg: Stufe %d
+# New item: %s
+9bc34b14463c8a06	Neuer Gegenstand: %s
+# Item lost: %s
+939c6db2f16c69ca	Gegenstand verloren: %s
+# Items: %s
+e3f2f9953b40f621	Gegenstände: %s
+# Quit
+45156213b0fb2396	Beenden
+# Round %d fight: %s versus %s. X to go on
+da084505ce714efe	Kampf der Runde %d: %s gegen %s. X zum Fortfahren
+# Cards, from the left: 
+a68de0a705d80ffe	Karten, von links: 
+# Card %d, right
+46f6539cddbd494a	Karte %d, richtig
+# Card %d, wrong
+0c5ea638083a5bbd	Karte %d, falsch
+# Place %d of %d
+dfbfbc9cdd8489a7	Platz %d von %d
+# The mark is under figure %d of %d
+681a57161a7ff132	Die Markierung ist unter Figur %d von %d
+# %d and %d
+c48e0caab30c6afe	%d und %d
+# Figure %d of %d
+6342f41ed9d65b94	Figur %d von %d
+# Right
+366991b9c9287765	Richtig
+# Wrong
+670aaa17382d2876	Falsch
+# Rocks broken: %d
+ad6c26843564c11d	Zerbrochene Felsen: %d
+# Health left: %d percent, %d points. 
+ff73e53fdb5dcb34	Verbleibende Gesundheit: %d Prozent, %d Punkte. 
+# Row %d: %d, %d points. 
+9e722a00598d7713	Zeile %d: %d, %d Punkte. 
+# Time %d:%02d:%02d. 
+00d50284676c32b9	Zeit %d:%02d:%02d. 
+# %d bonuses: up and down read them. 
+b0991ad873566c57	%d Boni: hoch und runter lesen sie. 
+# Score %d
+9fda88c2d5a60fce	Punktzahl %d
+# . Rank %d of %d
+ec684be634643eb4	. Rang %d von %d
+# Bonuses, page %d of %d. 
+3f4a54357d066cc0	Boni, Seite %d von %d. 
+# Bonus %d
+3b8e829ddd5f061d	Bonus %d
+# %s, %d points. 
+7a189b30c39535a5	%s, %d Punkte. 
+# %d zeni earned. Money: %d zeni. X to go on
+06b56050e9880cf8	%d Zeni verdient. Geld: %d Zeni. X zum Fortfahren
+# Item received: %s
+490764a4bf0782ab	Gegenstand erhalten: %s
+# Game over. X to go on
+22d2814082d18dcb	Spiel vorbei. X zum Fortfahren
+# Go on with the next round?
+aa7c4d95cd7d365d	Mit der nächsten Runde weitermachen?
+# The run ends here. X to go on
+7eedb5226c515651	Der Durchgang endet hier. X zum Fortfahren
+# All rounds cleared. X to go on
+8be90487a4fa3d2d	Alle Runden geschafft. X zum Fortfahren
+# . Best time %d:%02d:%02d, score %d
+e3d26ad453c723d2	. Bestzeit %d:%02d:%02d, Punktzahl %d
+# Opponents: 
+1926eceef3cc5967	Gegner: 
+# . X to start, triangle to go back
+23f4c2e2c6867576	. X zum Starten, Dreieck zum Zurückgehen
+# The item panel of the selects, Mission 100, Survival and the Disc Fusion ranking (more) (added with them)
+# 45 seconds
+216fb98d93f80e33	45 Sekunden
+# , %d of them at random
+845eabac43115685	, %d davon zufällig
+# , new record
+8969ef7aa94488ce	, neuer Rekord
+# , the one to beat
+4907665882c5add3	, der zu schlagende
+# . %d of %d missions cleared
+0296f87afea284df	. %d von %d Missionen geschafft
+# . %d opponents
+72f165c7a6dd4748	. %d Gegner
+# . No time limit
+275380a74056511e	. Kein Zeitlimit
+# . Stage: %s
+82236cadc44912e1	. Umgebung: %s
+# . Time limit: %s
+0e796de2939652a7	. Zeitlimit: %s
+# All the missions cleared. X to go on
+65f4e142d451b0ca	Alle Missionen geschafft. X zum Fortfahren
+# An intruder cuts in: %s
+7152b8f3687068c3	Ein Eindringling mischt sich ein: %s
+# Given up
+6bc5316adf73a85f	Aufgegeben
+# Lost
+4f5ee9b48a97e21b	Niederlage
+# Won
+74be1d19e63c03ef	Sieg
+# Opponents beaten: %d, %d points. 
+cf4519dc82d3afbf	Besiegte Gegner: %d, %d Punkte. 
+# Place %d: %s versus %s. X to start
+39229b36e5ab5a6a	Platz %d: %s gegen %s. X zum Starten
+# You won
+55adc746795f7f24	Du hast gewonnen
+# You lost
+d052d16ce4204a62	Du hast verloren
+# Your place: %d of %d, the first
+52c408b5748ad975	Dein Platz: %d von %d, der erste
+# Your place: %d of %d. Up: the place above, to beat. Down: the places below
+d95351786a555105	Dein Platz: %d von %d. Hoch: der Platz darüber, zu schlagen. Runter: die Plätze darunter
+# The item panel of the selects, rewards, the story's result, passwords, the World Tour's clock, training pages and options (added with them) (added with them)
+# : %d zeni
+cd4bdb95faefc8f6	: %d Zeni
+# : horizontal %d, vertical %d
+be78029b48c9268f	: horizontal %d, vertikal %d
+# : music %d, effects %d, of 9
+c76594ccaa71b0be	: Musik %d, Effekte %d, von 9
+# Character reference, %d characters
+4b1afc77dc38c7c4	Charakter-Referenz, %d Charaktere
+# Cleared. Points: %d. Money: %d zeni. X to go on
+0abc2669f7512412	Geschafft. Punkte: %d. Geld: %d Zeni. X zum Fortfahren
+# Dragon Ball
+ffbecc439c925feb	Dragonball
+# Horizontal %d, vertical %d
+7a1f659100815e45	Horizontal %d, vertikal %d
+# It is %d o'clock. No tournament is open
+c98ea32ad5f16a43	Es ist %d Uhr. Kein Turnier ist offen
+# It is %d o'clock. Open tournament: %s, level %s
+acfc3b7c6ad16c7e	Es ist %d Uhr. Offenes Turnier: %s, Stufe %s
+# Lesson cleared
+12269c4a645047ad	Lektion geschafft
+# Lost. X to go on
+e76e509ae211988f	Niederlage. X zum Fortfahren
+# New character
+e466d19bf5cd35a2	Neuer Charakter
+# New episode
+f30193d4f3ccebcc	Neue Episode
+# New item
+c1b6cdbe946ba044	Neuer Gegenstand
+# New stage
+d8417b41ca27bc8f	Neue Umgebung
+# Page %d of %d
+31cbf1ec297119a5	Seite %d von %d
+# Password, %d characters: 
+03c49fb9621bd51d	Passwort, %d Zeichen: 
+# Unlocked
+855bf63d9883ae5c	Freigeschaltet
+# Zeni
+4979c76d360f06b1	Zeni
+# small %c
+2e59adacc8eece10	klein %c
+# The game's own words for menus it shows (v34: Spanish disc), the World Tour's second tournament, training's levels, Sim Dragon's plates and window
+# World Martial Arts Big Tournament
+3bade9d232151a32	Großes Weltturnier
+# Basic
+ed2d45e3f811c81d	Grundlagen
+# Intermediate
+b39c29728a3aab64	Fortgeschritten
+# Battle record
+1ffc86e38fd85b5c	Kampfbilanz
+# Explanation
+1b23c41934894f30	Erklärung
+# Choose
+bf4808a055e7aa00	Wählen
+# Confirm Z Items
+f164f05afe8a9df1	Z-Gegenstände prüfen
+# End Sim Dragon
+9f0ba9ef6d625528	Sim Dragon beenden
+# The F1 window's roles and states (gs/ui_a11y.cpp), Shenron's money wish
+# checked
+a01d5521a3fab666	aktiviert
+# not checked
+878eb0536a44064f	nicht aktiviert
+# tab
+56d7ae194448aa0c	Registerkarte
+# selected
+03c44f5a1b0581d4	ausgewählt
+# not selected
+84a89aa5da625be7	nicht ausgewählt
+# expanded
+cbcd2d25940f8ef8	erweitert
+# collapsed
+df0ed011e7a2c72e	reduziert
+# combo box
+3cf89d0892dc5594	Kombinationsfeld
+# editing
+e0407fa1e3aa274f	Bearbeitung
+# button
+1aa9c45c0f9ef371	Schaltfläche
+# unavailable
+833996a486514c49	nicht verfügbar
+# text field
+75c027602b1a366e	Textfeld
+# %s tab
+95be84ab8260ed92	Registerkarte %s
+# %s Z Points
+de308304c6da03d2	%s Z-Punkte
+# The copyright page (a picture, in English on every disc), said in the reader's language
+# © 2007 Atari, Inc. All rights reserved. © 2007 Bird Studio/Shueisha, Toei Animation. Licensed by Funimation Productions, Ltd. All Rights Reserved. Dragon Ball, Dragon Ball Z, Dragon Ball GT, and all logos, character names and distinctive likenesses thereof are trademarks of Toei Animation. Developed by Namco Bandai Games Inc. Game: © 2007 Namco Bandai Games Inc. Marketed and distributed by Atari, Inc., New York, NY. Atari and the Atari logo are trademarks owned by Atari Interactive, Inc. All other trademarks are the property of their respective owners. "PlayStation" and the "PS" Family logo are registered trademarks of Sony Computer Entertainment Inc. The ESRB rating icons are registered trademarks of the Entertainment Software Association.
+a02e250b412788ee	© 2007 Atari, Inc. Alle Rechte vorbehalten. © 2007 Bird Studio/Shueisha, Toei Animation. Lizenziert von Funimation Productions, Ltd. Alle Rechte vorbehalten. Dragon Ball, Dragon Ball Z, Dragon Ball GT sowie alle Logos, Namen der Figuren und deren unverwechselbare Darstellungen sind Marken von Toei Animation. Entwickelt von Namco Bandai Games Inc. Spiel: © 2007 Namco Bandai Games Inc. Vermarktet und vertrieben von Atari, Inc., New York, NY. Atari und das Atari-Logo sind Marken im Besitz von Atari Interactive, Inc. Alle anderen Marken sind Eigentum ihrer jeweiligen Inhaber. „PlayStation“ und das „PS“-Familienlogo sind eingetragene Marken von Sony Computer Entertainment Inc. Die ESRB-Alterskennzeichen sind eingetragene Marken der Entertainment Software Association.
+# Sim Dragon: the board's greyed-out buttons, the turns to the round's fight
+# . Not available: 
+6b001e92fb20bd4d	. Nicht verfügbar: 
+#  (%d turns)
+05680a9a110dc133	 (%d Züge)
+#  (little health)
+2b89c9cc25511cb4	 (wenig Gesundheit)
+# . The fight next turn
+54b75fda8d9c9d94	. Der Kampf ist im nächsten Zug
+# . The fight in %d turns
+96a1103c589162dc	. Der Kampf in %d Zügen
+# . The fight is this turn
+8555d00889e3c54f	. Der Kampf ist in diesem Zug
+# %s: not available
+8e6592c1e020efc7	%s: nicht verfügbar
+# %s: available again
+c7204770b7d5907e	%s: wieder verfügbar
+# Sim Dragon: the board reader's hint, the round's picture
+# F3 repeats the board's state
+a3d3230c5526637e	F3 wiederholt den Stand des Spielbretts
+# Round %d. X starts the fight
+80a52f122d847e52	Runde %d. X startet den Kampf
