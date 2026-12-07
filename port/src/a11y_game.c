@@ -4954,11 +4954,23 @@ extern A11yItemPanel GAME_PTR gItemPanel[2];
 /* The panel of each side while it is open: the set, its character and the slots it takes, then the row under the
    cursor (the item's name and the slots it takes, or an empty row) with its place among the rows the cursor reaches.
    With both sides' panels open, the side is said first. */
+extern int gPortItemHelpSeq, gPortItemHelpDrawnSeq, gPortItemHelpItem; /* src/menu/menu_v_c.c */
+
 static void item_panel(void) {
-    static int open[2], row[2];
+    static int open[2], row[2], helpSaid = -1;
     A11yItemPanel GAME_PTR p;
     char text[A11Y_TEXT], name[256];
     int side, id, both, n, rows, place;
+
+    /* X on an item opens its details page over the panel (the select opens it, then draws the item): said once
+       the page has drawn the item it was opened for */
+    if (!((gItemPanel[0] != NULL && (gItemPanel[0]->flags & ITEMPANEL_SHOWN)) ||
+          (gItemPanel[1] != NULL && (gItemPanel[1]->flags & ITEMPANEL_SHOWN)))) {
+        helpSaid = gPortItemHelpSeq; /* (a page opened by another screen, the shop's, is that screen's to say) */
+    } else if (gPortItemHelpSeq != helpSaid && gPortItemHelpDrawnSeq == gPortItemHelpSeq) {
+        helpSaid = gPortItemHelpSeq;
+        item_help(gPortItemHelpItem);
+    }
 
     both = gItemPanel[0] != NULL && gItemPanel[1] != NULL && (gItemPanel[0]->flags & ITEMPANEL_SHOWN) &&
            (gItemPanel[1]->flags & ITEMPANEL_SHOWN);

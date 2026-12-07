@@ -3449,6 +3449,13 @@ the game uses.
   20 percent), and each time one greys out or opens again.
 - **The turns to the round's fight** (on its last turn) follow the turn when it changes and are in the state.
 
+## Screen reader: the item details page from the selects' item panel
+
+- **X on an item of the item panel** (the versus, one-fighter, team and tournament selects) opens its details page:
+  the reader says the item's name and description. `ItemHelp_Open` counts the openings (`gPortItemHelpSeq`) and
+  `ItemHelp_Draw` keeps the item it drew for which opening (src/menu/menu_v_c.c), so the page is said once it shows
+  the item it was opened for; pages other screens open (the shop, Evolution Z, Shenron) stay theirs to say.
+
 ## Menu fonts: two settings that draw text from a TrueType font (pull request #64, 2026-10-13)
 
 By Victorgonl (pull request #64), merged with fixes on top. Notes for users: `docs/port/menu_font.md`.
