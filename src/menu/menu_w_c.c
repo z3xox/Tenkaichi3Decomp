@@ -441,10 +441,17 @@ s32 EvoTop_Leave(EvoTop *m) {
 }
 
 /* The screen's frame loop. Returns 0 (back), 1 or 2 (the plate chosen). */
+#ifdef PORT
+EvoTop *gPortEvoTop = NULL; /* PC build: the screen reader (port/src/a11y_game.c) reads the cursor through this */
+#endif
+
 s32 EvoTop_Run(s32 section) {
     EvoTop m;
 
     memset(&m, 0, sizeof(EvoTop));
+#ifdef PORT
+    gPortEvoTop = &m;
+#endif
     EvoTop_Init(&m, section);
     ColorFade_StartIn(0, 0, 0, 20);
     while (1) {
@@ -464,6 +471,9 @@ s32 EvoTop_Run(s32 section) {
         EvoTop_Input(&m);
     }
     EvoTop_Term(&m);
+#ifdef PORT
+    gPortEvoTop = NULL;
+#endif
     Dma_ResetBuffers();
     return m.result;
 }

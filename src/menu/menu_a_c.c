@@ -323,6 +323,10 @@ extern int Port_NetFixedStart(void); /* port/src/gs/net.c */
 
 /* The title screen's own frame loops. Returns 0 to go on to the main menu, 1 when the attract demo was set up
    (the overlay returns and the battle runs), 2 to play the opening movie. */
+#ifdef PORT
+extern int gPortBootScreen; /* menu_i_c.c */
+#endif
+
 s32 Title_Run(s32 section) {
     s32 result = 1;
     s32 wait = 0;
@@ -334,6 +338,7 @@ s32 Title_Run(s32 section) {
        shortens, is left out. Nothing else happens in its loop. (Not in an online session: a player's setting does
        not change what the two copies compute. A session does not come here as things are.) */
     while (Port_NetFixedStart() || !Port_Setting("skip_copyright", 0)) {
+        gPortBootScreen = 10; /* the screen reader says the copyright page */
 #else
     while (1) {
 #endif
@@ -371,6 +376,9 @@ s32 Title_Run(s32 section) {
             }
         }
     }
+#ifdef PORT
+    gPortBootScreen = 0;
+#endif
     ColorFade_StartIn(0, 0, 0, 0x14);
     for (;;) {
         Gfx_BeginFrame();

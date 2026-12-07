@@ -544,10 +544,17 @@ s32 DcMenu_CheckLeave(DcMenu *menu) {
 }
 
 /* Runs the top menu (progress mode 53) with its own frame loop; returns the mode chosen, 0 = leave. */
+#ifdef PORT
+DcMenu *gPortDcMenu = NULL; /* PC build: the screen reader (port/src/a11y_game.c) reads the cursor through this */
+#endif
+
 s32 DcMenu_Run(s32 section) {
     DcMenu menu;
 
     memset(&menu, 0, sizeof(DcMenu));
+#ifdef PORT
+    gPortDcMenu = &menu;
+#endif
     DcMenu_Init(&menu, section);
     ColorFade_StartIn(0, 0, 0, 0x14);
     while (1) {
@@ -567,6 +574,9 @@ s32 DcMenu_Run(s32 section) {
         DcMenu_Input(&menu);
     }
     ZPROG->dcCursor = menu.cursor;
+#ifdef PORT
+    gPortDcMenu = NULL;
+#endif
     DcMenu_Term(&menu);
     Dma_ResetBuffers();
     return menu.result;

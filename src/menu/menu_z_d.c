@@ -1458,10 +1458,17 @@ s32 DcPass_CheckLeave(DcPass *pass) {
 }
 
 /* The password entry screen (progress mode 54). Returns 0. */
+#ifdef PORT
+DcPass *gPortDcPass = NULL; /* PC build: the screen reader (port/src/a11y_game.c) reads the keyboard through this */
+#endif
+
 s32 DcPass_Run(s32 section) {
     DcPass pass;
 
     memset(&pass, 0, sizeof(pass));
+#ifdef PORT
+    gPortDcPass = &pass;
+#endif
     DcPass_Start(&pass);
     DcPass_Init(&pass, section);
     ColorFade_StartIn(0, 0, 0, 20);
@@ -1482,6 +1489,9 @@ s32 DcPass_Run(s32 section) {
         DcPass_Input(&pass);
         DcPass_UpdateFace(&pass);
     }
+#ifdef PORT
+    gPortDcPass = NULL;
+#endif
     DcPass_Term(&pass);
     Dma_ResetBuffers();
     return pass.result;
