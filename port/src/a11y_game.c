@@ -574,7 +574,7 @@ static void boot_screens(void) {
     if (now >= 1 && now <= 6) {
         PortA11y_Say(kBootLogos[now - 1], A11Y_INTERRUPT);
     } else if (now == 10) {
-        snprintf(text, sizeof(text), "%s. %s", tr("Copyright notice"), tr(kCopyright));
+        snprintf(text, sizeof(text), "%s", tr(kCopyright)); /* (the page's text only: it says what it is) */
         say_long(text, A11Y_INTERRUPT);
     }
 }
