@@ -4,6 +4,8 @@
 #ifdef PORT
 extern void Port_MenuPage(int screen); /* port/src/gs_marker.c: widescreen menus */
 extern void Port_MenuFill(int on);
+/* The screen while DcPass_Run runs (its work is on the stack), for the screen reader (port/src/a11y_game.c). */
+DcPass *gPortDcPass = NULL;
 #endif
 
 /*
@@ -1464,6 +1466,9 @@ s32 DcPass_Run(s32 section) {
     memset(&pass, 0, sizeof(pass));
     DcPass_Start(&pass);
     DcPass_Init(&pass, section);
+#ifdef PORT
+    gPortDcPass = &pass;
+#endif
     ColorFade_StartIn(0, 0, 0, 20);
     while (1) {
         Gfx_BeginFrame();
@@ -1482,6 +1487,9 @@ s32 DcPass_Run(s32 section) {
         DcPass_Input(&pass);
         DcPass_UpdateFace(&pass);
     }
+#ifdef PORT
+    gPortDcPass = NULL;
+#endif
     DcPass_Term(&pass);
     Dma_ResetBuffers();
     return pass.result;

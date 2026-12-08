@@ -3,6 +3,8 @@
 #ifdef PORT
 extern void Port_MenuPage(int screen); /* port/src/gs_marker.c: widescreen menus */
 extern void Port_MenuFill(int on);
+/* The list while DcList_Run runs (its work is on the stack), for the screen reader (port/src/a11y_game.c). */
+DcList *gPortDcList = NULL;
 #endif
 
 /*
@@ -1252,6 +1254,9 @@ s32 DcList_Run(s32 section) {
     DcList_Reset(&list);
     list.section = section;
     DcList_Init(&list);
+#ifdef PORT
+    gPortDcList = &list;
+#endif
     ColorFade_StartIn(0, 0, 0, 0x14);
     while (1) {
         Gfx_BeginFrame();
@@ -1270,6 +1275,9 @@ s32 DcList_Run(s32 section) {
         DcList_Input(&list);
         DcList_UpdateFace(&list);
     }
+#ifdef PORT
+    gPortDcList = NULL;
+#endif
     DcList_Term(&list);
     Dma_ResetBuffers();
     return list.result;

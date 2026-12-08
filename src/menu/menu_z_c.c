@@ -3,6 +3,8 @@
 #ifdef PORT
 extern void Port_MenuPage(int screen); /* port/src/gs_marker.c: widescreen menus */
 extern void Port_MenuFill(int on);
+/* The menu while DcMenu_Run runs (its work is on the stack), for the screen reader (port/src/a11y_game.c). */
+DcMenu *gPortDcMenu = NULL;
 #endif
 
 /*
@@ -549,6 +551,9 @@ s32 DcMenu_Run(s32 section) {
 
     memset(&menu, 0, sizeof(DcMenu));
     DcMenu_Init(&menu, section);
+#ifdef PORT
+    gPortDcMenu = &menu;
+#endif
     ColorFade_StartIn(0, 0, 0, 0x14);
     while (1) {
         Gfx_BeginFrame();
@@ -567,6 +572,9 @@ s32 DcMenu_Run(s32 section) {
         DcMenu_Input(&menu);
     }
     ZPROG->dcCursor = menu.cursor;
+#ifdef PORT
+    gPortDcMenu = NULL;
+#endif
     DcMenu_Term(&menu);
     Dma_ResetBuffers();
     return menu.result;
