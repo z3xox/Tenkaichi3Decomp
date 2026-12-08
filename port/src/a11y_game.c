@@ -4209,6 +4209,69 @@ static void fight_cues(void) {
     }
 }
 
+/* ---- the fight's alerts: player 1's health and ki said as they change, without asking ---- */
+
+/* a11y_fight_alerts=1 (bt3_settings.txt; off unless set): player 1's health is said each time it goes past a step
+   of a11y_fight_step percent of the whole (20 unless set, 5 to 50), down or up; the ki each time it goes past a
+   whole bar. A change must hold ALERT_STEADY blanks, so a gauge that moves on is said once where it stops (a big
+   technique that takes three bars: once). Nothing while the gauges are hidden or a menu is over the fight; it all
+   starts again, silently, when the fighter changes (another member, a transformation, the next fight). */
+#define ALERT_STEADY 20
+static int sAlerts, sAlertStep = 20;
+
+static void fight_alerts(void) {
+    static int who, frame, hpSaid = -1, kiSaid = -1, hpRun, kiRun;
+    char text[128];
+    int now, hp, hpMax, hpStep, ki, n = 0;
+
+    if (!sAlerts || !fighting() || btl_menu_shown() != NULL || BtlChar_FindBySide(0) == NULL) {
+        return;
+    }
+    if ((now = BtlChar_GetFrame()) < frame) {
+        who = 0;
+    }
+    frame = now;
+    hp = BtlCharApi_GetHp(0);
+    hpMax = BtlCharApi_GetHpMax(0);
+    if (hpMax <= 0) {
+        return;
+    }
+    hp = (int)((int64_t)(hp > 0 ? hp : 0) * 100 / hpMax); /* (percent of the whole) */
+    hpStep = (hp + sAlertStep - 1) / sAlertStep;           /* 100: the top step; 80 (of 20): the next one down */
+    ki =BtlCharApi_GetKi(0) / GAUGE_KI_BAR;
+    now = (BtlCharApi_GetActiveMember(0) << 16) | (BtlCharApi_GetChara(0) + 1);
+    if (now != who) { /* (a new fighter: what it has now is where it starts, not said) */
+        who = now;
+        hpSaid = hpStep;
+        kiSaid = ki;
+        hpRun = kiRun = 0;
+        return;
+    }
+    text[0] = '\0';
+    if (hpStep == hpSaid) {
+        hpRun = 0;
+    } else if (++hpRun >= ALERT_STEADY) {
+        hpSaid = hpStep;
+        hpRun = 0;
+        n = snprintf(text, sizeof(text), tr("Health %d%%"), hp);
+    }
+    if (ki == kiSaid) {
+        kiRun = 0;
+    } else if (++kiRun >= ALERT_STEADY) {
+        kiSaid = ki;
+        kiRun = 0;
+        if (n > 0 && n < (int)sizeof(text) - 2) {
+            n += snprintf(text + n, sizeof(text) - n, ", ");
+        }
+        if (n >= 0 && n < (int)sizeof(text)) {
+            snprintf(text + n, sizeof(text) - n, tr("ki %d of %d"), ki, GAUGE_KI_BARS);
+        }
+    }
+    if (text[0] != '\0') {
+        PortA11y_Say(text, A11Y_INTERRUPT);
+    }
+}
+
 /* Once per blank (plat_stub.c: Port_VBlank). */
 void PortA11y_GameTick(void) {
     int v;
@@ -4222,6 +4285,9 @@ void PortA11y_GameTick(void) {
         sMenuVoices = v < 0 ? 0 : v > 100 ? 100 : v;
         v = Port_Setting("a11y_fight_voices", sMenuVoices);
         sFightVoices = v < 0 ? 0 : v > 100 ? 100 : v;
+        sAlerts = Port_Setting("a11y_fight_alerts", 0) != 0;
+        v = Port_Setting("a11y_fight_step", 20);
+        sAlertStep = v < 5 ? 5 : v > 50 ? 50 : v;
     }
     sBlank++;
     battle_watch();
@@ -4260,4 +4326,5 @@ void PortA11y_GameTick(void) {
     shown_text();
     fight_gauges();
     fight_cues();
+    fight_alerts();
 }
