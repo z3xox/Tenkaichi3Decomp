@@ -2531,6 +2531,643 @@ static void shop(void) {
     level = s->level;
 }
 
+/* A character of a password said one by one: capitals as they are, small letters and signs by name. */
+static void pass_char(char *out, int cap, char c) {
+    static const char kSigns[] = "#$%&@!?-+*()";
+    static const char *const kSignNames[12] = {
+        "hash", "dollar", "percent", "ampersand", "at sign", "exclamation mark", "question mark", "minus", "plus",
+        "asterisk", "open bracket", "close bracket",
+    };
+    const char *p;
+
+    if (c >= 'a' && c <= 'z') {
+        snprintf(out, cap, tr("small %c"), c);
+    } else if ((c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9')) {
+        snprintf(out, cap, "%c", c);
+    } else if (c != '\0' && (p = strchr(kSigns, c)) != NULL) {
+        snprintf(out, cap, "%s", tr(kSignNames[p - kSigns]));
+    } else if (c == ' ') {
+        snprintf(out, cap, "%s", tr("blank"));
+    } else {
+        snprintf(out, cap, "%c", c);
+    }
+}
+
+/* src/sys/misc_a_b.c: the 34 characters of the password the window shows (PassWin, src/menu/menu_za_b.c). */
+extern char gChrPassText[0x30];
+
+/* Says the password the window shows, character by character, in its two lines of 17, then how it closes. */
+static void say_password(const char *close) {
+    char text[2 * A11Y_TEXT], one[64];
+    int i, len;
+
+    len = snprintf(text, sizeof(text), "%s", tr("Password, line 1:"));
+    for (i = 0; i < 0x22 && gChrPassText[i] != '\0' && len < (int)sizeof(text) - 64; i++) {
+        if (i == 17) {
+            len += snprintf(text + len, sizeof(text) - len, ". %s", tr("Line 2:"));
+        }
+        pass_char(one, sizeof(one), gChrPassText[i]);
+        len += snprintf(text + len, sizeof(text) - len, "%s %s", i == 0 || i == 17 ? "" : ",", one);
+    }
+    snprintf(text + len, sizeof(text) - len, ". %s", close);
+    say_long(text, follow());
+}
+
+/* include/menu/menu_x.h: EvoTop (src/menu/menu_w_c.c), the top menu of Evolution Z (mode 48), three plates. Its
+   work is a local of EvoTop_Run: gPortEvoTop points at it while it runs. The guide's lines are voiced. */
+typedef struct {
+    char unk0[0xB8];
+    int cursor;    /* 0xB8: plate 0..2 */
+    int voiceLine; /* 0xBC */
+    int result;    /* 0xC0 */
+    int timer;     /* 0xC4 */
+    int flags;     /* 0xC8: EVOTOP_ */
+} A11yEvoTop;
+LAYOUT_ASSERT(offsetof(A11yEvoTop, flags) == 0xC8, "EvoTop");
+extern A11yEvoTop GAME_PTR gPortEvoTop; /* NULL outside the screen */
+#define EVOTOP_CHOSEN 1
+#define EVOTOP_EXPLAIN 0x20
+
+static const char *const kEvoTopPlates[3] = {"Customize characters", "Item shop", "Explanation"};
+
+static void evo_top(void) {
+    static int open, plate, explain;
+    A11yEvoTop GAME_PTR m = gPortEvoTop;
+    int ex;
+
+    if (m == NULL) {
+        open = 0;
+        return;
+    }
+    if ((m->flags & EVOTOP_CHOSEN) || m->cursor < 0 || m->cursor > 2) {
+        return;
+    }
+    if (!open) {
+        heading(tr(kMainMenuItems[5]));
+        open = 1;
+        plate = explain = -1;
+    }
+    ex = (m->flags & EVOTOP_EXPLAIN) != 0;
+    if (ex && explain != 1) {
+        PortA11y_Say(tr("The guide explains. X goes on, triangle stops"), follow());
+    } else if (!ex && (plate != m->cursor || explain == 1)) {
+        say_item(tr(kEvoTopPlates[m->cursor]), m->cursor, 3, follow());
+    }
+    plate = m->cursor;
+    explain = ex;
+}
+
+/* include/menu/menu_v.h: EvoZ (src/menu/menu_v_b.c and the previous chunk), the character customising screen of
+   Evolution Z (mode 49): the character reel, a menu (the item slots, the password, the Z points) with three item
+   sets, the slot list with its four actions, the item list with its tabs, the points page. */
+typedef struct {
+    int col, row;       /* 0x00 */
+    char unk8[0x6C - 8];
+    int chara;          /* 0x6C: character under the cursor */
+} A11yEvoZSide;
+typedef struct {
+    char unk0[0x20];
+    uint32_t GAME_PTR text[3];    /* 0x0020: character names, form names, item names (line = 0-based item) */
+    char unk2C[0x22C - 0x2C];
+    int flags;                    /* 0x022C: EVOZ_ */
+    int cur[11];                  /* 0x0230: [1] menu row, [2] item set, [3] slot row, [5] digit, [8] slot action */
+    int leaveTimer;
+    int state;                    /* 0x0260: EVOZ_ST_ */
+    int faceState;
+    int listSide;
+    int helpItem;                 /* 0x026C */
+    int zp;                       /* 0x0270 */
+    int set;                      /* 0x0274: item set 0..2 */
+    int lastTab;
+    int curItem;
+    int rowsUsed;                 /* 0x0280 */
+    int dialog;                   /* 0x0284: 0 = closed */
+    char unk288[0x314 - 0x288];
+    A11yEvoZSide GAME_PTR side;   /* 0x0314 */
+    char unk318[0x1A60 - 0x318];
+    int capacity;                 /* 0x1A60: item slots of the character */
+    int fits;                     /* 0x1A64: slots the set takes */
+    int kind;
+    int exp;                      /* 0x1A6C */
+    int nextExp;                  /* 0x1A70: 0 at the last level */
+    int expLeft;                  /* 0x1A74 */
+    char unk1A78[0x1A98 - 0x1A78];
+    A11yShopList list;            /* 0x1A98: the same item list as the shop's (VItemList) */
+} A11yEvoZ;
+LAYOUT_ASSERT(offsetof(A11yEvoZSide, chara) == 0x6C && offsetof(A11yEvoZ, flags) == 0x22C &&
+                  offsetof(A11yEvoZ, state) == 0x260 && offsetof(A11yEvoZ, rowsUsed) == 0x280 &&
+                  offsetof(A11yEvoZ, side) == 0x314 && offsetof(A11yEvoZ, capacity) == 0x1A60 &&
+                  offsetof(A11yEvoZ, expLeft) == 0x1A74 && offsetof(A11yEvoZ, list) == 0x1A98, "EvoZ");
+extern A11yEvoZ GAME_PTR gEvoZ; /* NULL outside the screen */
+#define EVOZ_ST_GRID 0
+#define EVOZ_ST_MENU 1
+#define EVOZ_ST_SLOTS 3
+#define EVOZ_ST_PASSWORD 4
+#define EVOZ_ST_ZP 5
+#define EVOZ_ST_PAYING 6
+#define EVOZ_ST_LEVEL_UP 7
+#define EVOZ_ST_HELP 9
+#define EVOZ_ST_LIST 10
+#define EVOZ_LIST_BUSY 0x80
+#define EVOZ_SAVE_CUSTOM 0x1808 /* gSaveData: the item sets by cell of the grid, 0x38 bytes each (menu_v.h VSaveCustom) */
+
+static const char *const kEvoZMenu[3] = {"Equip items", "Password", "Use Z points"};
+static const char *const kEvoZActions[4] = {"Change", "Details", "Remove", "Remove all"};
+static const char *const kEvoZTabs[4] = {"Tab 1", "Tab 2", "Tab 3", "Special slot items"};
+
+/* The item id (1-based, 0 = empty) of slot `row` of the set being edited. */
+static int evo_z_slot(A11yEvoZ GAME_PTR ez, int row) {
+    int cell;
+
+    if (gSaveData == NULL || ez->side == NULL || row < 0 || row > 7 || ez->set < 0 || ez->set > 2) {
+        return 0;
+    }
+    cell = ez->side->col + ez->side->row * 7;
+    if (cell < 0 || cell >= 97) {
+        return 0;
+    }
+    return ((uint16_t GAME_PTR)((uint8_t GAME_PTR)gSaveData + EVOZ_SAVE_CUSTOM + cell * 0x38))[ez->set * 8 + row];
+}
+
+/* The name of item `item` (0-based) from the screen's text. */
+static void evo_z_item(char *out, int cap, A11yEvoZ GAME_PTR ez, int item) {
+    if (item < 0 || item >= SAVE_ITEMS || text_line(out, cap, ez->text[2], item) == 0) {
+        snprintf(out, cap, tr("Item %d"), item + 1);
+    }
+}
+
+/* What the status panel shows: slots used, experience. */
+static void evo_z_status(char *out, int cap, A11yEvoZ GAME_PTR ez) {
+    int len = snprintf(out, cap, tr("Slots used: %d of %d"), ez->fits, ez->capacity);
+
+    if (ez->nextExp != 0) {
+        snprintf(out + len, cap - len, tr(". Experience %d, next level at %d"), ez->exp, ez->nextExp);
+    } else {
+        snprintf(out + len, cap - len, "%s", tr(". Last level"));
+    }
+}
+
+static void evo_z(void) {
+    static int open, state, key1, key2, key3;
+    A11yEvoZ GAME_PTR ez = gEvoZ;
+    A11yShopList GAME_PTR l;
+    char text[2 * A11Y_TEXT], name[512], status[256];
+    int len, item, idx, k1, k2, k3, entered;
+
+    if (ez == NULL) {
+        open = 0;
+        return;
+    }
+    if (ez->side == NULL || ez->dialog != 0) {
+        return; /* the confirmation is a Dialog: dialog() reads it */
+    }
+    if (!open) {
+        heading(tr("Customize characters"));
+        open = 1;
+        state = key1 = key2 = key3 = -1;
+    }
+    entered = state != ez->state;
+    text[0] = '\0';
+    k1 = k2 = k3 = 0;
+    switch (ez->state) {
+    case EVOZ_ST_GRID:
+        k1 = ez->side->chara;
+        k2 = ez->side->row;
+        if (!entered && k1 == key1 && k2 == key2) {
+            break;
+        }
+        chara_name(name, sizeof(name), ez->text[0], ez->text[1], ez->side->chara);
+        evo_z_status(status, sizeof(status), ez);
+        snprintf(text, sizeof(text), "%s. %s", name, status);
+        break;
+    case EVOZ_ST_MENU:
+        k1 = ez->cur[1];
+        k2 = ez->cur[2];
+        if (k1 < 0 || k1 > 2 || k2 < 0 || k2 > 2 || (!entered && k1 == key1 && k2 == key2)) {
+            break;
+        }
+        if (entered || k2 != key2) {
+            snprintf(text, sizeof(text), tr("Item set %d of 3. "), k2 + 1);
+        }
+        len = (int)strlen(text);
+        snprintf(text + len, sizeof(text) - len, "%s", tr(kEvoZMenu[k1]));
+        if (k1 == 2 && ez->nextExp == 0) {
+            len = (int)strlen(text);
+            snprintf(text + len, sizeof(text) - len, ", %s", tr("unavailable"));
+        }
+        add_position(text, sizeof(text), k1, 3);
+        if (entered) {
+            len = (int)strlen(text);
+            snprintf(text + len, sizeof(text) - len, ". %s", tr("Left and right change the item set"));
+        }
+        break;
+    case EVOZ_ST_SLOTS:
+        k1 = ez->cur[3];
+        k2 = ez->cur[8];
+        k3 = evo_z_slot(ez, k1) * 8 + ez->fits;
+        if (k1 < 0 || k1 > 7 || k2 < 0 || k2 > 3 || (!entered && k1 == key1 && k2 == key2 && k3 == key3)) {
+            break;
+        }
+        if (entered || k2 != key2) {
+            snprintf(text, sizeof(text), tr("Action: %s. "), tr(kEvoZActions[k2]));
+        }
+        if (entered || k1 != key1 || k3 != key3) {
+            len = (int)strlen(text);
+            item = evo_z_slot(ez, k1);
+            if (item != 0) {
+                evo_z_item(name, sizeof(name), ez, item - 1);
+            } else {
+                snprintf(name, sizeof(name), "%s", tr("Empty"));
+            }
+            if (k1 == 7) {
+                snprintf(text + len, sizeof(text) - len, tr("Special slot: %s"), name);
+            } else {
+                snprintf(text + len, sizeof(text) - len, tr("Slot %d: %s"), k1 + 1, name);
+            }
+            if (entered) {
+                len = (int)strlen(text);
+                evo_z_status(status, sizeof(status), ez);
+                snprintf(text + len, sizeof(text) - len, ". %s. %s", status,
+                         tr("Left and right choose the action"));
+            }
+        }
+        break;
+    case EVOZ_ST_LIST:
+        if (ez->flags & EVOZ_LIST_BUSY) {
+            return; /* the list is moving in */
+        }
+        l = &ez->list;
+        if (l->tab < 0 || l->tab > 3) {
+            break;
+        }
+        k1 = l->tab;
+        k2 = l->cur[l->tab];
+        if (l->count[k1] <= 0 || l->count[k1] > SAVE_ITEMS) {
+            if (entered || k1 != key1) {
+                snprintf(text, sizeof(text), "%s. %s", tr(kEvoZTabs[k1]), tr("No items"));
+            }
+            break;
+        }
+        if (k2 < 0 || k2 >= l->count[k1] || (!entered && k1 == key1 && k2 == key2)) {
+            break;
+        }
+        if (entered || k1 != key1) {
+            snprintf(text, sizeof(text), "%s. ", tr(kEvoZTabs[k1]));
+        }
+        len = (int)strlen(text);
+        idx = l->ids[k1][k2];
+        evo_z_item(name, sizeof(name), ez, idx);
+        snprintf(text + len, sizeof(text) - len, "%s", name);
+        add_position(text, sizeof(text), k2, l->count[k1]);
+        break;
+    case EVOZ_ST_HELP:
+        if (entered) {
+            item_help(ez->helpItem);
+        }
+        break;
+    case EVOZ_ST_PASSWORD:
+        if (entered) {
+            say_password(tr("Triangle closes"));
+        }
+        break;
+    case EVOZ_ST_ZP:
+        k1 = ez->zp;
+        k2 = ez->cur[5];
+        if (k2 < 0 || k2 > 4 || (!entered && k1 == key1 && k2 == key2)) {
+            break;
+        }
+        if (entered) {
+            snprintf(text, sizeof(text),
+                     tr("Z points to use: %d. You have %d zeni, %d more experience for the next level. "
+                        "Up and down change the amount, left and right choose the digit, X uses them. "),
+                     ez->zp, gSaveData != NULL ? gSaveData->money : 0, ez->expLeft);
+        } else if (k2 != key2) {
+            static const char *const kDigits[5] = {"units", "tens", "hundreds", "thousands", "ten thousands"};
+
+            snprintf(text, sizeof(text), "%s, %d", tr(kDigits[k2]), k1);
+        } else {
+            snprintf(text, sizeof(text), "%d", k1);
+        }
+        break;
+    case EVOZ_ST_LEVEL_UP:
+        if (entered) {
+            evo_z_status(status, sizeof(status), ez);
+            snprintf(text, sizeof(text), "%s. %s", tr("Level up"), status);
+        }
+        break;
+    }
+    if (text[0] != '\0') {
+        PortA11y_Say(text, follow());
+    }
+    if (text[0] != '\0' || entered) {
+        key1 = k1;
+        key2 = k2;
+        key3 = k3;
+    }
+    state = ez->state;
+}
+
+/* include/menu/menu_z.h: DcMenu (src/menu/menu_z_c.c), the top menu of the Data Center (mode 53), three plates.
+   Its work is a local of DcMenu_Run: gPortDcMenu points at it while it runs. The guide's lines are voiced. */
+typedef struct {
+    char unk0[0xC8];
+    int cursor;     /* 0xC8: 0 password, 1 character list, 2 replay */
+    char unkCC[0xDC - 0xCC];
+    int flags;      /* 0xDC: DCMENU_ */
+} A11yDcMenu;
+LAYOUT_ASSERT(offsetof(A11yDcMenu, flags) == 0xDC, "DcMenu");
+extern A11yDcMenu GAME_PTR gPortDcMenu; /* NULL outside the screen */
+#define DCMENU_CHOSEN 1
+#define DCMENU_GREETED 8
+
+static const char *const kDcPlates[3] = {"Enter a password", "Saved characters", "Replays"};
+
+static void dc_menu(void) {
+    static int open, plate;
+    A11yDcMenu GAME_PTR m = gPortDcMenu;
+
+    if (m == NULL) {
+        open = 0;
+        return;
+    }
+    if ((m->flags & DCMENU_CHOSEN) || !(m->flags & DCMENU_GREETED) || m->cursor < 0 || m->cursor > 2) {
+        return;
+    }
+    if (!open) {
+        heading(tr(kMainMenuItems[7]));
+        open = 1;
+        plate = -1;
+    }
+    if (plate != m->cursor) {
+        say_item(tr(kDcPlates[m->cursor]), m->cursor, 3, follow());
+        plate = m->cursor;
+    }
+}
+
+/* include/menu/menu_z.h: DcList (src/menu/menu_y_b.c), the saved custom characters (mode 55): the list of 14
+   slots, the details menu (items, password, delete), the item page and its details. A local of DcList_Run. */
+typedef struct {
+    uint16_t item[8];   /* 1-based, 0 = empty */
+    int unk10;
+    uint16_t level, unk16;
+    int chara;          /* 0x18: -1 = empty */
+} A11yZSaveRec;
+typedef struct {
+    char unk0[0xC8C];
+    uint32_t GAME_PTR nameText;   /* 0xC8C */
+    uint32_t GAME_PTR formText;   /* 0xC90 */
+    uint32_t GAME_PTR itemText;   /* 0xC94: line = 0-based item */
+    char unkC98[0xCA4 - 0xC98];
+    int state;                    /* 0xCA4: DCLIST_ST_ */
+    int menuCursor;               /* 0xCA8 */
+    int itemCursor;               /* 0xCAC */
+    int top, row, extra;          /* 0xCB0: DcChars */
+    A11yZSaveRec rec[14];         /* 0xCBC */
+    char unkE44[0xE60 - 0xE44];
+    A11yZSaveRec shown;           /* 0xE60: DcStatus.rec, the character the details show */
+    int unkE7C[2];
+    int flags;                    /* 0xE84: DCLIST_ */
+} A11yDcList;
+LAYOUT_ASSERT(sizeof(A11yZSaveRec) == 0x1C && offsetof(A11yDcList, state) == 0xCA4 && offsetof(A11yDcList, rec) == 0xCBC &&
+                  offsetof(A11yDcList, shown) == 0xE60 && offsetof(A11yDcList, flags) == 0xE84, "DcList");
+extern A11yDcList GAME_PTR gPortDcList; /* NULL outside the screen */
+#define DCLIST_ST_LIST 0
+#define DCLIST_ST_MENU 1
+#define DCLIST_ST_ITEMS 2
+#define DCLIST_ST_ITEM_HELP 3
+#define DCLIST_ST_PASSWORD 4
+#define DCLIST_GREETED 8
+#define DCLIST_LEAVE 0x10
+
+static const char *const kDcListMenu[3] = {"Items", "Password", "Delete"};
+
+static void dc_list(void) {
+    static int open, state, key1;
+    A11yDcList GAME_PTR d = gPortDcList;
+    char text[A11Y_TEXT], name[512];
+    int k1 = 0, entered, slot, item, len;
+
+    if (d == NULL) {
+        open = 0;
+        return;
+    }
+    if (d->flags & DCLIST_LEAVE) {
+        return;
+    }
+    if (!open) {
+        heading(tr("Saved characters"));
+        open = 1;
+        state = key1 = -1;
+    }
+    entered = state != d->state;
+    text[0] = '\0';
+    switch (d->state) {
+    case DCLIST_ST_LIST:
+        k1 = slot = d->top + d->row;
+        if (slot < 0 || slot >= 14 || (!entered && k1 == key1)) {
+            break;
+        }
+        if (d->rec[slot].chara < 0) {
+            snprintf(text, sizeof(text), "%s", tr("Empty slot"));
+        } else {
+            chara_name(text, sizeof(text), d->nameText, d->formText, d->rec[slot].chara);
+        }
+        add_position(text, sizeof(text), slot, 14);
+        break;
+    case DCLIST_ST_MENU:
+        k1 = d->menuCursor;
+        if (k1 < 0 || k1 > 2 || (!entered && k1 == key1)) {
+            break;
+        }
+        if (entered && d->shown.chara >= 0) {
+            chara_name(name, sizeof(name), d->nameText, d->formText, d->shown.chara);
+            snprintf(text, sizeof(text), "%s. ", name);
+        }
+        len = (int)strlen(text);
+        snprintf(text + len, sizeof(text) - len, "%s", tr(kDcListMenu[k1]));
+        add_position(text, sizeof(text), k1, 3);
+        break;
+    case DCLIST_ST_ITEMS:
+        k1 = d->itemCursor;
+        if (k1 < 0 || k1 > 7 || (!entered && k1 == key1)) {
+            break;
+        }
+        item = d->shown.item[k1];
+        if (item == 0 || item > SAVE_ITEMS) {
+            snprintf(name, sizeof(name), "%s", tr("Empty"));
+        } else if (text_line(name, sizeof(name), d->itemText, item - 1) == 0) {
+            snprintf(name, sizeof(name), tr("Item %d"), item);
+        }
+        if (k1 == 7) {
+            snprintf(text, sizeof(text), tr("Special slot: %s"), name);
+        } else {
+            snprintf(text, sizeof(text), tr("Slot %d: %s"), k1 + 1, name);
+        }
+        break;
+    case DCLIST_ST_ITEM_HELP:
+        if (entered && d->itemCursor >= 0 && d->itemCursor <= 7) {
+            item_help(d->shown.item[d->itemCursor] - 1);
+        }
+        break;
+    case DCLIST_ST_PASSWORD:
+        if (entered) {
+            say_password(tr("X or triangle closes"));
+        }
+        break;
+    }
+    if (text[0] != '\0') {
+        PortA11y_Say(text, follow());
+        key1 = k1;
+    }
+    state = d->state;
+}
+
+/* include/menu/menu_z.h: DcPass (src/menu/menu_z_d.c), the password entry of the Data Center (mode 54): the
+   on-screen keyboard (two pages, capitals and small letters), the 34 cells typed, then the new character and the
+   slot to keep it in. A local of DcPass_Run. */
+typedef struct {
+    char unk0[0x85C];
+    uint32_t GAME_PTR nameText;   /* 0x85C: view.nameText */
+    uint32_t GAME_PTR formText;   /* 0x860 */
+    char unk864[4];
+    char typed[0x23];             /* 0x868: text.text, ' ' = empty cell */
+    char pass[0x25];
+    int cell;                     /* 0x8B0: text.cursor, 0..33 */
+    char unk8B4[0x8D0 - 0x8B4];
+    unsigned state;               /* 0x8D0: DCPASS_ST_ */
+    int page, row, col;           /* 0x8D4: keyPos */
+    int listTop, listCursor, listExtra; /* 0x8E0 */
+    int listChara[14];            /* 0x8EC: -1 = free */
+    int chara;                    /* 0x924: status.chara, the character the password gives */
+    char unk928[0x964 - 0x928];
+    int flags;                    /* 0x964 */
+} A11yDcPass;
+LAYOUT_ASSERT(offsetof(A11yDcPass, typed) == 0x868 && offsetof(A11yDcPass, cell) == 0x8B0 &&
+                  offsetof(A11yDcPass, state) == 0x8D0 && offsetof(A11yDcPass, listChara) == 0x8EC &&
+                  offsetof(A11yDcPass, chara) == 0x924 && offsetof(A11yDcPass, flags) == 0x964, "DcPass");
+extern A11yDcPass GAME_PTR gPortDcPass; /* NULL outside the screen */
+extern char gDcPassKeys[2][5][14];      /* src/menu/menu_z_d.c */
+#define DCPASS_ST_TYPE 0
+#define DCPASS_ST_FAILED 1
+#define DCPASS_ST_SHOWN 2
+#define DCPASS_ST_LIST 3
+#define DCPASS_LEAVE 1
+
+/* The key at the keyboard's cursor. */
+static void dc_key(char *out, int cap, int page, int row, int col) {
+    static const char *const kButtons[7] = {
+        "Quit", "Change letters", "OK", "Delete", NULL, "Cursor left", "Cursor right",
+    };
+    char c = gDcPassKeys[page][row][col];
+
+    if (c == 4) {
+        c = '0';
+    }
+    if (c >= 0 && c < 7 && kButtons[(int)c] != NULL) {
+        snprintf(out, cap, "%s", tr(kButtons[(int)c]));
+    } else {
+        pass_char(out, cap, c);
+    }
+}
+
+static void dc_pass(void) {
+    static int open, state, key1, cell;
+    static char typed[0x22];
+    A11yDcPass GAME_PTR p = gPortDcPass;
+    char text[A11Y_TEXT], name[256], one[64];
+    int k1 = 0, entered, len, slot, i;
+
+    if (p == NULL) {
+        open = 0;
+        return;
+    }
+    if (p->flags & DCPASS_LEAVE) {
+        return;
+    }
+    if (!open) {
+        heading(tr("Enter a password"));
+        open = 1;
+        state = key1 = cell = -1;
+    }
+    entered = state != (int)p->state;
+    text[0] = '\0';
+    switch (p->state) {
+    case DCPASS_ST_TYPE:
+        if (p->page < 0 || p->page > 1 || p->row < 0 || p->row > 4 || p->col < 0 || p->col > 13 ||
+            p->cell < 0 || p->cell > 0x21) {
+            break;
+        }
+        k1 = (p->page * 5 + p->row) * 14 + p->col;
+        if (entered) {
+            snprintf(text, sizeof(text), "%s ",
+                     tr("34 characters. X types the key, circle changes capitals and small letters, "
+                        "L1 and R1 move in the text, triangle deletes, start goes to OK."));
+        }
+        for (i = 0; i < 0x22 && typed[i] == p->typed[i]; i++) {
+        }
+        if (!entered && i < 0x22) {
+            /* a character typed or deleted */
+            len = (int)strlen(text);
+            if (p->typed[i] != ' ') {
+                pass_char(one, sizeof(one), p->typed[i]);
+                snprintf(text + len, sizeof(text) - len, tr("Typed %s. "), one);
+            } else {
+                pass_char(one, sizeof(one), typed[i]);
+                snprintf(text + len, sizeof(text) - len, tr("Deleted %s. "), one);
+            }
+        }
+        if (entered || cell != p->cell) {
+            /* where the next character goes, and what that cell holds */
+            len = (int)strlen(text);
+            pass_char(one, sizeof(one), p->typed[p->cell]);
+            snprintf(text + len, sizeof(text) - len, tr("Character %d of 34: %s. "), p->cell + 1, one);
+        }
+        for (i = 0; i < 0x22; i++) {
+            typed[i] = p->typed[i];
+        }
+        if (entered || k1 != key1) {
+            len = (int)strlen(text);
+            dc_key(name, sizeof(name), p->page, p->row, p->col);
+            snprintf(text + len, sizeof(text) - len, "%s", name);
+        }
+        cell = p->cell;
+        break;
+    case DCPASS_ST_FAILED:
+        if (entered) {
+            snprintf(text, sizeof(text), "%s", tr("Wrong password"));
+        }
+        break;
+    case DCPASS_ST_SHOWN:
+        if (entered) {
+            chara_name(name, sizeof(name), p->nameText, p->formText, p->chara);
+            snprintf(text, sizeof(text), tr("New character: %s. X goes on"), name);
+        }
+        break;
+    case DCPASS_ST_LIST:
+        k1 = slot = p->listTop + p->listCursor;
+        if (slot < 0 || slot >= 14 || (!entered && k1 == key1)) {
+            break;
+        }
+        if (entered) {
+            snprintf(text, sizeof(text), "%s. ", tr("Choose the slot to keep it in"));
+        }
+        len = (int)strlen(text);
+        if (p->listChara[slot] < 0) {
+            snprintf(text + len, sizeof(text) - len, "%s", tr("Empty slot"));
+        } else {
+            chara_name(name, sizeof(name), p->nameText, p->formText, p->listChara[slot]);
+            snprintf(text + len, sizeof(text) - len, "%s", name);
+        }
+        add_position(text, sizeof(text), slot, 14);
+        break;
+    }
+    if (text[0] != '\0') {
+        PortA11y_Say(text, follow());
+        key1 = k1;
+    }
+    state = (int)p->state;
+}
+
 /* The label of value `v` of the duel setting in row `row`, NULL when out of range. */
 static const char *duel_value(int row, int v) {
     switch (row) {
@@ -3197,8 +3834,6 @@ static const struct {
     {35, -1, "Tournament bracket"},
     {40, -1, "Team select, not read yet"},
     {44, 6, NULL},
-    {48, 5, NULL},
-    {53, 7, NULL},
     {60, 8, NULL},
     {62, 9, NULL},
     {70, 10, NULL},
@@ -3280,7 +3915,8 @@ static int own_screen(void) {
     if (gSoloSel != NULL || gEntrySel != NULL || gUbMenu != NULL || gMisSel != NULL || gTourMenu != NULL ||
         gDiscFusion != NULL || gTrain != NULL || gSurvSel != NULL || gSimTop != NULL ||
         gBracket != NULL || gTeamSel != NULL || gReplayMenu != NULL ||
-        gCharRef != NULL || gShop != NULL) {
+        gCharRef != NULL || gShop != NULL || gPortEvoTop != NULL || gEvoZ != NULL || gPortDcMenu != NULL ||
+        gPortDcList != NULL || gPortDcPass != NULL) {
         return 1;
     }
     m = gProgress->mode;
@@ -3608,6 +4244,11 @@ void PortA11y_GameTick(void) {
     replay_menu();
     char_ref();
     shop();
+    evo_top();
+    evo_z();
+    dc_menu();
+    dc_list();
+    dc_pass();
     disc_fusion();
     btl_menu();
     msg_window();
