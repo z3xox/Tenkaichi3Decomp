@@ -4,6 +4,8 @@
 #ifdef PORT
 extern void Port_MenuPage(int screen); /* port/src/gs_marker.c: widescreen menus */
 extern void Port_MenuFill(int on);
+/* The menu while EvoTop_Run runs (its work is on the stack), for the screen reader (port/src/a11y_game.c). */
+EvoTop *gPortEvoTop = NULL;
 #endif
 
 /*
@@ -446,6 +448,9 @@ s32 EvoTop_Run(s32 section) {
 
     memset(&m, 0, sizeof(EvoTop));
     EvoTop_Init(&m, section);
+#ifdef PORT
+    gPortEvoTop = &m;
+#endif
     ColorFade_StartIn(0, 0, 0, 20);
     while (1) {
         Gfx_BeginFrame();
@@ -463,6 +468,9 @@ s32 EvoTop_Run(s32 section) {
         }
         EvoTop_Input(&m);
     }
+#ifdef PORT
+    gPortEvoTop = NULL;
+#endif
     EvoTop_Term(&m);
     Dma_ResetBuffers();
     return m.result;

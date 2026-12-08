@@ -304,11 +304,11 @@ static void describe(const UiA11yItem &it, char *label, size_t labelCap, char *v
     value[0] = '\0';
     for (int i = 0; i < count; i++) {
         if (i != skip) {
-            add(value, valueCap, pieces[i], NULL, " ");
+            add(value, valueCap, PortA11y_Label(pieces[i]), NULL, " "); // (in the language spoken, when a11y_<code>.txt has it)
         }
     }
     if (!afterUsed) {
-        add(value, valueCap, it.after, NULL, " ");
+        add(value, valueCap, PortA11y_Label(it.after), NULL, " ");
     }
     state[0] = '\0';
     if (it.tab) {
@@ -360,7 +360,7 @@ extern "C" void UiA11y_End(void) {
         snprintf(sSaidTab, sizeof(sSaidTab), "%s", sTab);
         if (!(sNow.tab && sNow.id == sSaidId)) { // (the focused tab says "selected" itself)
             char tab[200];
-            snprintf(tab, sizeof(tab), PortA11y_Label("%s tab"), sTab);
+            snprintf(tab, sizeof(tab), PortA11y_Label("%s tab"), PortA11y_Label(sTab));
             add(line, sizeof(line), tab, NULL, ", ");
         }
     }
@@ -374,7 +374,7 @@ extern "C" void UiA11y_End(void) {
             if (sQueueNext) {
                 flags = 0; // (after the page that came up)
             }
-            add(item, sizeof(item), label, NULL, ", ");
+            add(item, sizeof(item), PortA11y_Label(label), NULL, ", ");
             add(item, sizeof(item), value, NULL, ", ");
             add(item, sizeof(item), state, NULL, ", ");
             if (line[0] != '\0' && item[0] != '\0') {
@@ -409,6 +409,10 @@ extern "C" void UiA11y_End(void) {
         snprintf(tip, sizeof(tip), "%s", sTip);
         for (char *p = tip; (p = strchr(p, '\n')) != NULL;) {
             *p = ' ';
+        }
+        const char *said = PortA11y_Label(tip); // the description in the language spoken (its line, on one line)
+        if (said != tip) {
+            snprintf(tip, sizeof(tip), "%s", said);
         }
         // in pieces the speaker takes (a message of a11y.c holds 1024 bytes): each ends with a sentence where it can
         for (char *p = tip; *p != '\0';) {
