@@ -4023,7 +4023,9 @@ static void shown_text(void) {
             continue;
         }
         e->done = 1;
-        if (subtitle(e->first)) {
+        /* (a result's screen after a fight is read all the same: the announcer says only part of it, "You Lose!",
+           and in English or Japanese while the screen reader may speak another language) */
+        if (subtitle(e->first) && !(gProgress != NULL && after_fight(gProgress->mode) && !in_battle())) {
             PortA11y_Note("text: a voice says it");
             continue;
         }
