@@ -3775,7 +3775,8 @@ static int subtitle(int first) {
 }
 
 /* The message window's line, whenever it shows another one: once it has stayed TEXT_STABLE blanks, and not when a
-   voice says it (the main menu's guides); queued behind the item it is about. */
+   voice says it (the main menu's guides) unless it teaches (Evolution Z's explanation); queued behind the item it is
+   about. */
 static void msg_window(void) {
     static uint16_t GAME_PTR shown;
     static int first, done;
@@ -3796,7 +3797,9 @@ static void msg_window(void) {
     if (shown[0] != 0xFEFF) {
         return;
     }
-    if (subtitle(first)) {
+    /* Evolution Z's explanation is read though it is voiced: the guide teaches there, and the voice is in English
+       (or Japanese) while the screen reader may speak another language. */
+    if (subtitle(first) && !(gPortEvoTop != NULL && (gPortEvoTop->flags & EVOTOP_EXPLAIN))) {
         PortA11y_Note("message window: a voice says it");
     } else if (PortA11y_Utf8(text, sizeof(text), (const uint16_t *)shown) > 0) {
         PortA11y_Say(text, 0);
