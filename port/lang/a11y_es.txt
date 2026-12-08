@@ -521,3 +521,384 @@ dfd76cb726caaa09	, %d luchadores en pie
 22301f9513285cb5	Izquierda y derecha eligen, Intro confirma, Escape vuelve al juego
 # Back to the game
 6376cd42a8789562	De vuelta al juego
+
+# The F1 window's states and keys, the Data Center and Evolution Z pages, Tenkaichi Budokai Online's pages,
+# and the fight alerts (a11y_fight_alerts).
+# Settings
+9d8b8aa2b404c2c8	Ajustes
+# Exit game
+52d5a94f25cf83b5	Salir del juego
+# Unlock everything?
+1f870aed69b6ca97	¿Desbloquear todo?
+# text field
+75c027602b1a366e	campo de texto
+# editing
+e0407fa1e3aa274f	editando
+# unavailable
+833996a486514c49	no disponible
+# tab
+56d7ae194448aa0c	pestaña
+# selected
+03c44f5a1b0581d4	seleccionado
+# not selected
+84a89aa5da625be7	no seleccionado
+# checked
+a01d5521a3fab666	marcado
+# not checked
+878eb0536a44064f	no marcado
+# expanded
+cbcd2d25940f8ef8	desplegado
+# collapsed
+df0ed011e7a2c72e	plegado
+# combo box
+3cf89d0892dc5594	cuadro combinado
+# button
+1aa9c45c0f9ef371	botón
+# %s tab
+95be84ab8260ed92	pestaña %s
+# small %c
+2e59adacc8eece10	%c minúscula
+# hash
+2e3d9ecc741a7811	almohadilla
+# dollar
+c4361a5b5c15e1ff	dólar
+# percent
+425314f720ae7f7a	por ciento
+# ampersand
+8f71c92571dc5a04	et
+# at sign
+320f4f8c2823eac9	arroba
+# exclamation mark
+e28363ccba1364db	exclamación
+# question mark
+da9dcf65350f4f2a	interrogación
+# minus
+8156a862b7957caf	menos
+# plus
+a5c0590db6f268b5	más
+# asterisk
+a56403ffa393ba21	asterisco
+# open bracket
+a448f89cf06fe215	abre paréntesis
+# close bracket
+a6452e0ee7b0ac6f	cierra paréntesis
+# blank
+4b31e8abbc4aafc1	vacío
+# Password, line 1:
+6631815e317c1e59	Contraseña, línea 1:
+# Line 2:
+c8146d9e3d835edd	Línea 2:
+# Triangle closes
+544af9b3889d58a2	Triángulo cierra
+# X or triangle closes
+89554d95b068ff9d	X o triángulo cierra
+# Customize characters
+42231fb21eb6867c	Personalizar personajes
+# Explanation
+1b23c41934894f30	Explicación
+# The guide explains. X goes on, triangle stops
+236bce2622d4aef4	La guía está explicando. X sigue, triángulo para
+# Equip items
+47016da40a720963	Equipar objetos
+# Password
+f6e1665c7022a1f8	Contraseña
+# Use Z points
+53a70303ca494a41	Usar puntos Z
+# Change
+2f64461723d3df5d	Cambiar
+# Remove
+ea4f08110bb8f15d	Quitar
+# Remove all
+f59f359396914fa2	Quitar todo
+# Tab 1
+347bf29023837caf	Pestaña 1
+# Tab 2
+347bf39023837e62	Pestaña 2
+# Tab 3
+347bf49023838015	Pestaña 3
+# Special slot items
+ec029dd71856bd48	Objetos de la casilla especial
+# Slots used: %d of %d
+e64c56a7e46d762a	Casillas usadas: %d de %d
+# . Experience %d, next level at %d
+4c81cd48efdac5d1	. Experiencia %d, siguiente nivel en %d
+# . Last level
+667b742a1c6358d1	. Último nivel
+# Item set %d of 3. 
+0dd48e2e8d5abb37	Juego de objetos %d de 3. 
+# Left and right change the item set
+9193c5df8cb9da8d	Izquierda y derecha cambian el juego de objetos
+# Action: %s. 
+8971bb8f4a0239f7	Acción: %s. 
+# Special slot: %s
+5b4d4630207ad42e	Casilla especial: %s
+# Slot %d: %s
+0518c02e5966ec9c	Casilla %d: %s
+# Left and right choose the action
+6266f8663adda01b	Izquierda y derecha eligen la acción
+# Z points to use: %d. You have %d zeni, %d more experience for the next level. Up and down change the amount, left and right choose the digit, X uses them. 
+935bad928998a2a4	Puntos Z a usar: %d. Tienes %d zeni, faltan %d de experiencia para el siguiente nivel. Arriba y abajo cambian la cantidad, izquierda y derecha eligen la cifra, X los usa. 
+# units
+4b78454e9ad2913c	unidades
+# tens
+fa42e7ef19ca8b85	decenas
+# hundreds
+908113671960f2b0	centenas
+# thousands
+c009b32abe31a508	millares
+# ten thousands
+e28afc368c7c4f3b	decenas de millar
+# Level up
+aa8e8064f75aadf2	Sube de nivel
+# Enter a password
+e5c44ac783d9f21b	Introducir una contraseña
+# Saved characters
+aa0b315242f4a9c0	Personajes guardados
+# Replays
+2a3922b16d820a93	Repeticiones
+# Items
+fe386c25c1567ecf	Objetos
+# Delete
+dc673e73b5c13aea	Borrar
+# Empty slot
+ede23f9bbb9f484e	Casilla vacía
+# Quit
+45156213b0fb2396	Salir
+# Change letters
+7454eb13e830e660	Cambiar mayúsculas y minúsculas
+# OK
+091d3d07b5b3076f	Aceptar
+# Cursor left
+e0093867580abdf8	Cursor a la izquierda
+# Cursor right
+5e1de3e3fc26662d	Cursor a la derecha
+# 34 characters. X types the key, circle changes capitals and small letters, L1 and R1 move in the text, triangle deletes, start goes to OK.
+2f89be12d71d315c	34 caracteres. X escribe la tecla, círculo cambia mayúsculas y minúsculas, L1 y R1 se mueven por el texto, triángulo borra, start va a Aceptar.
+# Character %d of 34: %s. 
+82d9dee111e21ff9	Carácter %d de 34: %s. 
+# Wrong password
+60de4a2ab0305e6f	Contraseña incorrecta
+# New character: %s. X goes on
+36326b3f9e51166d	Nuevo personaje: %s. X sigue
+# Choose the slot to keep it in
+1debcc03ed4e6ceb	Elige la casilla donde guardarlo
+# Typed %s. 
+b6b6b03c521c0ceb	Escrito: %s. 
+# Deleted %s. 
+5c3b2571a51331f8	Borrado: %s. 
+# New Lobby
+3eeea192f0350039	Nueva sala
+# Join
+6c6bf3ea2ad3d219	Unirse
+# Searching
+970de9ba0cf07677	Buscando
+# Quick Match
+ed0bbb8cffe03ccd	Partida rápida
+# Train While Waiting
+79152c74f9c0649b	Entrenar mientras esperas
+# Lobby
+e1dec2c72bcbb693	Sala
+# Tournament
+15502a3540ea4a92	Torneo
+# Join by Address
+74f47e55bf2d177a	Unirse por dirección
+# Ranked Match
+4f51c6d88c1f8533	Partida clasificatoria
+# Friends
+4c675180cc54b9ba	Amigos
+# Leaderboard
+84cff64095fd31ac	Clasificación
+# , soon
+f36b342f6b3c5886	, próximamente
+# Fight whoever is searching right now! No time limit, and you can train while you wait.
+079d2aee28cdaa60	¡Lucha con quien esté buscando ahora mismo! Sin límite de tiempo, y puedes entrenar mientras esperas.
+# Fights that move your rank, season by season. That one is coming soon!
+ccf7e5bd8fc17f72	Combates que mueven tu puesto, temporada a temporada. ¡Llegará pronto!
+# A lobby for your friends: up to eight, your rules, rematches, spectators and tournaments!
+f76a37557bfd32f6	Una sala para tus amigos: hasta ocho, tus reglas, revanchas, espectadores y torneos.
+# Got a lobby's code? Type it in to join, to play or to watch! By Address joins by the owner's address.
+f04309b66016c8dd	¿Tienes el código de una sala? ¡Escríbelo para unirte, jugar o mirar! Por dirección se une por la dirección del anfitrión.
+# Your rivals, who is online, and invites. That one is coming soon!
+9422c3dec382e093	Tus rivales, quién está en línea e invitaciones. ¡Llegará pronto!
+# The Tenkaichi Budokai itself: brackets of 4 to 16 players. That one is coming soon!
+e5e8361163b53872	El propio Tenkaichi Budokai: cuadros de 4 a 16 jugadores. ¡Llegará pronto!
+# Your last matches, saved to watch again. That one is coming soon!
+f30aa6dfa5490126	Tus últimas partidas, guardadas para verlas otra vez. ¡Llegará pronto!
+# The strongest in the world, among your friends, and with each fighter. Coming soon!
+837649b8226b0a4d	Los más fuertes del mundo, entre tus amigos y con cada luchador. ¡Próximamente!
+# The name your rivals see.
+e916463617dc0632	El nombre que ven tus rivales.
+# Enter the lobby's code, or Paste the one they sent you! Then Join: to play, or to watch from the stands.
+cd2aa6fc046f4d2b	¡Escribe el código de la sala, o pega el que te enviaron! Luego Unirse: para jugar, o para mirar desde la grada.
+# DELETE
+5cd15819e278608a	borrar
+# PASTE
+934a87017914a348	pegar
+# JOIN
+55f6f3e98cbfdd39	unirse
+# BY ADDRESS
+51ce311c5288bf4c	por dirección
+# Aa
+09084307b5a0b597	mayúsculas y minúsculas
+# SPACE
+c58fd8e487bbf685	espacio
+# DONE
+f069fc72c5583a91	hecho
+# Code: 
+5372a9552ba8505e	Código: 
+# Address: 
+1e04d9ddee957a31	Dirección: 
+# Chat: 
+d9a25916f37f9199	Chat: 
+# Name: 
+3934f6f7d7ba151c	Nombre: 
+# Open Lobby
+9569acb2e6ce57e1	Abrir sala
+# Host by Address
+6722965194ec4394	Alojar por dirección
+# WITH A CODE
+da1a7b772d24d477	con código
+# PORT %d
+8b21d476179d4fc3	puerto %d
+# Your rival is here! The match begins.
+620e334143c9314d	¡Tu rival está aquí! Empieza la partida.
+#  Your rival is from 
+a2ca08da016a3df8	 Tu rival es de 
+# Quick match, teams: searching
+8a3f05282178ffdd	Partida rápida, equipos: buscando
+# Quick match, one on one: searching
+a285e79b8a97d08e	Partida rápida, uno contra uno: buscando
+# Joining lobby 
+edd33319274eb609	Uniéndose a la sala 
+# Battle: teams
+b1593f1f3edabc1d	Combate: equipos
+# Battle: one on one
+150a0202f9ba621c	Combate: uno contra uno
+# Region: 
+bbcffc57ff40753f	Región: 
+# Search
+5d929ff1619ac0c9	Buscar
+# You: 
+4c67958fd6f46616	Tú: 
+# Partner: 
+01f4d4524d30a67b	Compañero: 
+# Start training
+1e0afe8020901f1f	Empezar el entrenamiento
+# No quick match. Quick match needs the original disc's data; with friends, both need the same data.
+15f1165c36c06bc8	Sin partida rápida. La partida rápida necesita los datos del disco original; con amigos, los dos necesitan los mismos datos.
+# AUTO
+f10fb88bd9f3cff6	automática
+# NORTH AMERICA
+9e2072916e979238	Norteamérica
+# SOUTH AMERICA
+fd82cd53ee4a969e	Sudamérica
+# EUROPE
+8497883090a82647	Europa
+# MIDDLE EAST
+e0dc24f8dd1d21d5	Oriente Medio
+# AFRICA
+c0389be1bdd3cfc7	África
+# ASIA
+26c6588bf8def3d7	Asia
+# OCEANIA
+d85344cf6edcea6b	Oceanía
+# ANYWHERE
+cc30391eb6cbaf40	cualquier lugar
+# North America
+9b2646330f37beb8	Norteamérica
+# South America
+3068deb5848e4e9e	Sudamérica
+# Europe
+0275e1d6bb363367	Europa
+# Africa
+17f7b586b1fe2567	África
+# Asia
+112a588b5b82efb7	Asia
+# Oceania
+187fcb65e9f393eb	Oceanía
+# Opening the lobby
+bdba0b8ad09c4b24	Abriendo la sala
+# Joining the lobby
+c32704515b84d194	Uniéndose a la sala
+# Close the lobby? 
+9dcf449495b837d7	¿Cerrar la sala? 
+# Leave the lobby? 
+ec50de0d5827f308	¿Salir de la sala? 
+# Call off the tournament? 
+72f91865a29c42a1	¿Cancelar el torneo? 
+# Move
+379c18aec5654894	Cambiar de sitio
+# Remove from the Lobby
+c076858311d9dd38	Expulsar de la sala
+# Back
+c16e00a7a8b2fde2	Volver
+# Spectator %d
+dd7ca82500dc053f	Espectador %d
+# Move to 
+341debf7b4cec70f	Mover a 
+# , owner
+35cf59b13f014c98	, anfitrión
+# , ready
+579266a9874aa438	, listo
+# Mode
+37cbecaec58e2192	Modo
+# Battle
+842625237cdf6677	Combate
+# Time Limit
+2eda8ec3492b2e2f	Límite de tiempo
+# Game Speed
+090d5d8c5b012280	Velocidad del juego
+# Rollback
+85866424ecc3b35d	Rollback
+# Input Delay
+338c90ebdf97e834	Retraso de entrada
+# Entrants
+923d8c3bfc9a8b16	Participantes
+# TOURNAMENT
+33d28c1462c67ef2	torneo
+# VERSUS
+9ff6cfde5ec99ac3	versus
+# OFF
+2fc09b19bf3ec20a	desactivado
+# 60 SECONDS
+1e9f046c352dfe2e	60 segundos
+# 90 SECONDS
+5b22357437686859	90 segundos
+# 180 SECONDS
+265caec700349481	180 segundos
+# 240 SECONDS
+e862abe3b5d7bf70	240 segundos
+# NO LIMIT
+82572655e809231d	sin límite
+# Match On
+28055da2020adedb	Partida en curso
+# Start Next Match
+792af679aae17591	Empezar la siguiente partida
+# New Tournament
+24e26b183b9c6b10	Nuevo torneo
+# Start Tournament
+47fbb13474a9fd5a	Empezar el torneo
+# Start Match
+1461b37685e6d1ae	Empezar la partida
+# Bracket
+7e87a6b2c1d7bc13	Cuadro
+# Not Ready
+b37aaf430e2b29dd	No estoy listo
+# Chat
+1d318e9d0ccba86b	Chat
+# Close Lobby
+d211d290c082bdaf	Cerrar la sala
+# Leave Lobby
+da259de0aca62c38	Salir de la sala
+# Back to the Lobby
+9950c2f673b381f8	Volver a la sala
+# Choose the winner: 
+f6a201f1a66354a8	Elige al ganador: 
+# Saved
+44fa1773e1e78784	Guardado
+# Health %d%%
+ebae9fe1dfd93642	Vida %d%%
+# ki %d of %d
+81fb9045f50feb04	ki %d de %d
+# Rival: 
+7a7accd5b8866759	Rival: 

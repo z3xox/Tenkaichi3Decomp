@@ -1,0 +1,900 @@
+# Screen reader: the Portuguese (Portugal) lines (port/src/gs/a11y.c, "translations").
+# One line each: the FNV-1a hash (64 bits, 16 hex digits) of the English label, a tab, the line to say. The note
+# above a line is its English.
+# These are the reader's own labels: none of the game's text is here (that is for a11y_pt_own.txt).
+# Dragon History
+6fef1d3d57e9788a	História do Dragão
+# Ultimate Battle
+104b7f197f7d2e58	Batalha Suprema
+# Dragon World Tour
+ddd6ac9e66399ecc	Torneio Mundial do Dragão
+# Duel
+47728b72f6c25e3b	Duelo
+# Dragon Net Battle
+a94212278ad76b25	Batalha Dragão em rede
+# Evolution Z
+3d369436311831a0	Evolução Z
+# Ultimate Training
+a3eef288166f4c08	Treino Supremo
+# Data Center
+8c3ea2d345ee40d2	Centro de Dados
+# Character Reference
+cb34bf43f5544c2d	Referência de Personagens
+# Options
+463b8c4e92751ba5	Opções
+# Shenron
+a465bd8f68fb8e88	Shenron
+# New Game
+b7a371822ed26471	Novo jogo
+# Continue
+81ecf2d4386b8e84	Continuar
+# Yes
+cb489a1a173ac3f0	Sim
+# No
+09205907b5b56cda	Não
+# Wasteland - Noon
+a92f090e1d88ecdf	Terra árida, meio-dia
+# Rocky Area - Noon
+2f2b6d7a5c6477c7	Zona rochosa, meio-dia
+# Planet Namek
+e68df78c1edbb22b	Planeta Namek
+# Dying Namek
+a9bcee967b23d6da	Namek a morrer
+# World Tournament Stage - Noon
+3c130f86b3fd73ef	Palco do Torneio Mundial, meio-dia
+# Kami's Lookout
+08945dddc181da1c	Palácio de Kami
+# Cell Games Arena - Evening
+a8efe0dd67743516	Arena dos Jogos de Cell, fim de tarde
+# Supreme Kai's World
+aeaaf8c875693aa1	Mundo do Kaioshin
+# Hyperbolic Time Chamber
+424b05e0ba93914d	Sala do Espírito e do Tempo
+# City Ruins - Noon
+ac48280a0c36bf98	Ruínas da cidade, meio-dia
+# Mountain Road - Noon
+9e500836248a8027	Estrada da montanha, meio-dia
+# Islands
+b96dd84c4100882d	Ilhas
+# Kame House
+9ec6c7c4af2f628f	Casa do Kame
+# Planet - Night
+457351029eb37cea	Planeta, noite
+# Glacier
+ee04f306ad5af932	Glaciar
+# Ruined Earth
+adc96cffc2669bde	Terra em ruínas
+# Outer Space
+a12b8e1f06b549a2	Espaço
+# Penguin Village
+e67e8529ccea2cab	Aldeia Pinguim
+# Hell
+3526fdd86112af06	Inferno
+# Desert - Noon
+e001d184ecd2118f	Deserto, meio-dia
+# King's Castle
+4db8655614215804	Castelo do Rei
+# Muscle Tower
+cb4c2d8c53dd93e3	Torre Músculo
+# Mount Paozu
+d88567c52795b11f	Monte Paozu
+# Wasteland - Evening
+4c476b1a3472d743	Terra árida, fim de tarde
+# Wasteland - Night
+4d6a560e0410379d	Terra árida, noite
+# Rocky Area - Evening
+d99f7b566929a3eb	Zona rochosa, fim de tarde
+# Rocky Area - Night
+5d4b91fd1fcec425	Zona rochosa, noite
+# World Tournament Stage - Evening
+8cd853657272f453	Palco do Torneio Mundial, fim de tarde
+# Cell Game - Noon
+654dcddacb08955c	Jogos de Cell, meio-dia
+# City Ruins - Evening
+b24dab6e8e0570a6	Ruínas da cidade, fim de tarde
+# City Ruins - Night
+f3184ce36b6dc180	Ruínas da cidade, noite
+# Desert - Evening
+934a5a2c0506e673	Deserto, fim de tarde
+# Desert - Night
+bde047f03ca0facd	Deserto, noite
+# Mountain Road - Evening
+f51cf178ea7b19cb	Estrada da montanha, fim de tarde
+# Planet - Evening
+333a2264593a28a8	Planeta, fim de tarde
+# Random
+8fb7a126449e0462	Aleatório
+# Locked
+e3e714766f25ef93	Bloqueado
+# Custom characters
+3839a4c2c86c9d2a	Personagens personalizadas
+# Empty
+500fd71a4232050e	Vazio
+# 1P vs CPU
+a2195b0072470e09	Jogador 1 contra CPU
+# 1P vs 2P
+e800f9a8e83b401f	Jogador 1 contra jogador 2
+# CPU vs CPU
+32ba9300249201de	CPU contra CPU
+# Battle Settings
+542e98f2af1009b8	Definições do combate
+# Single Battle
+e58ca663436dee69	Combate individual
+# Team Battle
+b7eadeb50195b08e	Combate por equipas
+# DP Battle
+699524d22a7f6659	Combate DP
+# 10 DP
+f808b0760b0ea2d8	10 DP
+# 15 DP
+44453c5e43f5228d	15 DP
+# 20 DP
+471ebc0c4a6b0de1	20 DP
+# Duel Time
+bbf2fb90fadb7438	Tempo do duelo
+# CPU Level
+4686f6ac617db5eb	Nível da CPU
+# Referee
+f9cde6d9d432680f	Árbitro
+# Transformation
+a458c5015ed94d30	Transformação
+# Stage Destruction
+08c86d9d2cbc867d	Destruição do cenário
+# Restore Defaults
+910b37b4dc95d345	Repor predefinições
+# 60
+07f58c07b4b7c89b	60
+# 90
+08140207b4d18eac	90
+# 180
+454dc7181805e6f4	180
+# 240
+6031301827820379	240
+# Infinite
+0c024c0024360a2d	Infinito
+# Very Weak
+4ab76c4dd119394f	Muito fraco
+# Weak
+680119021b521f09	Fraco
+# Normal
+9ff3121d30f88d52	Normal
+# Strong
+8e52c9ecf3c109ba	Forte
+# Very Strong
+3942ee29c6331e2c	Muito forte
+# Ox-King
+f10bf0d8985a32ee	Rei Ox
+# Videl
+85186d61e0d560c5	Videl
+# Supreme Kai
+5e7de8d5b0fcffa7	Kaioshin
+# Announcer 1
+890339300643b24b	Locutor 1
+# Announcer 2
+89033a300643b3fe	Locutor 2
+# Announcer 3
+89033b300643b5b1	Locutor 3
+# Sim Dragon
+e6d4d553c1380887	Sim Dragon
+# Mission 100
+ad7795985ec904ce	Missão 100
+# Survival
+a133b0539876f28f	Sobrevivência
+# Disc Fusion
+58ea7b855b647290	Fusão de discos
+# Open tournament
+0725c5d92a4f4358	Torneio aberto
+# Free play
+b0f5bfd680d6caf7	Jogo livre
+# World Tournament
+6335b87158fb1fc6	Torneio de Artes Marciais
+# Cell Games
+aeb94d5a65ca72c2	Jogos de Cell
+# Other World Tournament
+73af4ed16d15d3c4	Torneio do Outro Mundo
+# Yamcha Game
+b9169a45384ac19e	Jogo do Yamcha
+# Tenkaichi Budokai
+4a514b2049f62e1c	Tenkaichi Budokai
+# Novice
+b073bb3ffd367afb	Principiante
+# Advanced
+21b06c38fc4164db	Avançado
+# Expert
+5f45b0a663a21651	Perito
+# Choose a saga
+c4fef8f5b844b15d	Escolher saga
+# Level
+aa8aa81ad6f055fd	Nível
+# Easy
+483d9e6c1ccd1f9b	Fácil
+# Hard
+58c7b5d87587287c	Difícil
+# Free practice, choose a character
+fb20bd980f0fdfcd	Treino livre, escolher personagem
+# Lessons
+c167a2d4a83b8c36	Lições
+# Start
+ae1c7f13b7c0c47f	Começar
+# Ranking
+2cbcbf64d696b3b1	Classificação
+# How to play
+60cc0d3776de9158	Como jogar
+# Profile
+b061ff5a347a296e	Perfil
+# Voice
+47a9f592c61daa59	Voz
+# Chi-Chi's comment
+f3a6514635067705	Comentário da Chi-Chi
+# Model
+5da52af9b083c29a	Modelo
+# Buy
+166a4319b11387ab	Comprar
+# Collection
+a7eea45fe1e4d231	Coleção
+# Cancel
+2ceb11be2290bb1b	Cancelar
+# Details
+355b21b89ce5d9c5	Ver detalhes
+# Save / Load
+f28ef543998bda07	Guardar e carregar
+# Screen
+744d993d03f29851	Ecrã
+# Sound
+2593d0c70a1c5074	Som
+# Controller
+96785479b0f40a01	Comando
+# Exit
+122c4e6c8ff0ed45	Sair
+# Screen type
+2171a5d8b38ad9bb	Tipo de ecrã
+# Screen setting 2
+b464d4097d615c7b	Definição de ecrã 2
+# Screen position
+6a0c1e8acca9e2b0	Posição do ecrã
+# Default
+11326fd2590f4e5e	Repor
+# Stereo / Mono
+aa00ea63af24957f	Estéreo ou mono
+# Volume
+5b528a7f6c0c40af	Volume
+# Sound test
+3d68d449f6b0d5d8	Teste de som
+# Voices
+e3767266a468255e	Vozes
+# Button setup
+e7f7c870197dbc84	Configuração dos botões
+# Vibration
+598c7839e7feb2c9	Vibração
+# Save
+33f85f24c0f5f008	Guardar
+# Load
+4f20edb48a6287c9	Carregar
+# Type 1
+50b82a5325d72af2	Tipo 1
+# Type 2
+50b8295325d7293f	Tipo 2
+# Type 3
+50b8285325d7278c	Tipo 3
+# Choice 1
+96b9fafbae67b6a9	Opção 1
+# Choice 2
+96b9f7fbae67b190	Opção 2
+# Stereo
+5c73b6a46de9972d	Estéreo
+# Mono
+37edf2aec5ab122a	Mono
+# English
+4caed5b7a7e5d89b	Inglês
+# Japanese
+dd35b688281b6dea	Japonês
+# Off
+302cbb19bf9a174a	Desligado
+# On
+091d5807b5b33550	Ligado
+# default buttons
+68cabaf5f8f1c7c3	botões predefinidos
+# own buttons, X edits them
+e39148f495996d7b	botões próprios, X para os editar
+# choose a saga
+0828dbca8c95857d	escolhe uma saga
+# Episode list
+90a0ed5508d1f982	Lista de episódios
+# Episode result
+682c2399b941061f	Resultado do episódio
+# Saga ending
+21ec0cf200823c88	Final da saga
+# Choose a mission
+7c10a6e5c14fa47d	Escolhe uma missão
+# Choose your fighters, not read yet
+ed745c98595c9c82	Escolhe os teus lutadores, ainda sem leitura
+# Mission result
+09311c7a3b79ac92	Resultado da missão
+# Survival result
+f4721b1daf4b7fcc	Resultado da sobrevivência
+# Sim Dragon, the day
+fdcee8c41fbd3c80	Sim Dragon, jornada
+# Day result
+6c4b35c48111f9fe	Resultado da jornada
+# Result
+890e983a7be64da4	Resultado
+# Choose a course
+69c73414fc4e34d4	Escolhe um percurso
+# Tournament bracket
+b38d54b8751d04b6	Quadro do torneio
+# Team select, not read yet
+8bf44dc7ccd81bf5	Escolha de equipas, ainda sem leitura
+# opponent
+90eaf167ae67e404	adversário
+# opponents
+a71caa2d5a893635	adversários
+# Choose your fighter
+920480d1b63fb886	Escolhe o teu lutador
+# Tournament entry
+e38e35017a55308e	Inscrição no torneio
+# %d.%d
+211bf1f5e73b04e7	%d,%d
+# , %d of %d
+ec7b3f05f50df16a	, %d de %d
+# Press START button
+029b8581e5cff644	Prime START
+# Main Menu
+76813002d9c586bf	Menu principal
+# Page %d of %d:
+1218b4742012e117	Página %d de %d:
+# Mission %d
+78865cd5fa8f82ba	Missão %d
+# , cleared
+e8d4b9b9b642cd27	, concluída
+# , closed
+a769fcab8a811081	, fechado
+# , prizes %d and %d
+5d97253c7e4cb205	, prémios %d e %d
+# Level: %s
+b68d1cd63be685c7	Nível: %s
+# Entrants: %d
+43266d9bc674949d	Participantes: %d
+# Completed: %d percent
+35613091158e76d8	Concluído: %d por cento
+# Watch the ending
+3b07e2f05385d962	Ver o final
+# , new
+e63bab3ddfead73d	, nova
+# , %d of %d episodes cleared
+f2ade074ff228c94	, %d de %d episódios concluídos
+# Episode %d
+99f2e0a0f6175417	Episódio %d
+# , new|episode
+6d91f169cd9a36dc	, novo
+# , cleared|episode
+43a534c3ce122b36	, concluído
+# Class %d
+f43a3f58b73e4074	Classe %d
+# , %d of %d lessons cleared
+9fcffb6b7404f24f	, %d de %d lições concluídas
+# Lesson %d
+c5fb64b14a46a192	Lição %d
+# Course %d
+56b265b5cff48c69	Percurso %d
+# %s: X to start, triangle to go back
+fcdbe6082eb0819e	%s: X para começar, triângulo para voltar
+# . Best: %d opponents beaten, time %d:%02d:%02d, score %d
+574c18d6cdf3ea62	. Recorde: %d adversários derrotados, tempo %d:%02d:%02d, pontuação %d
+# Rank %d: no record
+42c1e6985680cb86	Posição %d: sem registo
+# Rank %d: %d points%s
+6835ac890f04251e	Posição %d: %d pontos%s
+# , cleared|ranking
+e5f47d61d9767a6d	, concluído
+# %sPage %d of %d
+a9b33ba36905cf01	%sPágina %d de %d
+# Character %d
+fd9aec8c72541291	Personagem %d
+# nobody
+1d3b7e9137dffe1e	ninguém
+#  (player %d)
+761113ab81f500a8	 (jogador %d)
+# %s wins
+76693856f4931e48	%s vence
+# Round %d:
+44cde10ed7e7e0b2	Ronda %d:
+# %s versus %s. X to go on
+bf07f9dc8bc02827	%s contra %s. X para continuar
+# , row %d of %d
+c8a4d9ecdb00d276	, linha %d de %d
+# No items
+a70d23a470af74da	Sem objetos
+# Item set %d
+136b9006844280c7	Conjunto de objetos %d
+# Item panel
+c0593df42382b810	Painel de objetos
+# Costume %d
+a7028809b2e475a2	Traje %d
+# Ready
+9c13a2548d254014	Pronto
+# Player %d: %s
+23f6f4167aa617c3	Jogador %d: %s
+# Random|song
+abd7f8391541aef3	Aleatória
+# Locked|song
+5010c586c500b2cc	Bloqueada
+# Stage and music
+ba7d1aaee7d3d163	Cenário e música
+# Music: %s
+da4aed893437c916	Música: %s
+# Character select
+c1733128deb8fab8	Escolha de personagens
+# Entrant %d of %d: %s
+3e1ea9cda45a5b1e	Participante %d de %d: %s
+# Confirm the team
+689fb7e4f7adff2d	Confirmar a equipa
+# Member %d:
+5f2e1e7562d63eba	Membro %d:
+# Member %d: empty
+ab3bbe2da8d301ef	Membro %d: vazio
+# Team ready
+b09ed0af0daa4313	Equipa pronta
+# . Team DP: %d of %d
+2d60fcb95f7f8b13	. DP da equipa: %d de %d
+# Member %d: %s
+7920481d4b1557ba	Membro %d: %s
+# Team %d: %s
+a22c88acde1dfb4f	Equipa %d: %s
+# Team select
+f71c8bdfa698487c	Escolha de equipas
+# Save replay data
+ae9388c15429fb55	Guardar repetição
+# View replay data
+dfb4752b6325b8c5	Ver repetições
+# Replay %d of %d:
+2ec14ac94d52e1cb	Repetição %d de %d:
+# empty
+904fefb3d01cb2ae	vazia
+#  versus
+e2a557ed91ba66a7	 contra
+# Character reference
+7489deed7e1b9f8d	Referência de personagens
+# %sX plays a line, triangle goes back
+efc01e70f86cac66	%sX reproduz uma fala, triângulo volta
+# Costume %d. X shows the model
+8fde59311a756e8c	Traje %d. X mostra o modelo
+# Model shown. Triangle goes back
+80d94efed1c0d360	Modelo no ecrã. Triângulo volta
+# Item shop
+b3712dcd4b15c8ee	Loja de objetos
+# . Money: %d zeni. Collection: %d of %d, %d percent
+c6a2e70147f00399	. Dinheiro: %d zeni. Coleção: %d de %d, %d por cento
+# Tab %d of %d%s.
+07002e4e059937d9	Separador %d de %d%s.
+# , all
+6487493d96841708	, todos
+# Not owned
+11be46552c22e797	Não obtido
+# Item %d
+de5e2e2723bc7063	Objeto %d
+# %s, owned
+84ab42d5e3d52796	%s, já o tens
+# %s, %d zeni
+c82d80095f275878	%s, %d zeni
+# Buy %s for %d zeni? You have %d.
+5d4e05ec12b977f0	Comprar %s por %d zeni? Tens %d.
+# Bought %s. %d zeni left. X to go on
+5acf97467b7dd114	Compraste %s. Restam %d zeni. X para continuar
+# : 1P %s, 2P %s
+e5bdf85006acf000	: jogador 1 %s, jogador 2 %s
+# Duel|screen
+57073441b53ba5f1	Menu de duelo
+# %dP: %s
+12f0a0c827d1c036	Jogador %d: %s
+# %s, %d of 9
+c6f823748b71d23a	%s, %d de 9
+# Effects
+d004bbafa47097e5	Efeitos
+# Music
+9ca372a6096ddd54	Música
+# Player %d
+484012a7c7abc741	Jogador %d
+# Player %d, vibration: %s
+39595d2ce369e98b	Jogador %d, vibração: %s
+# Volume change dropped, it was not kept with X
+217a0f05a31f3eb2	Alteração de volume descartada, não foi guardada com X
+# Volume. Left and right change it, X keeps it, triangle leaves and undoes what was not kept
+9b68e823db8baec2	Volume. Esquerda e direita mudam, X guarda, triângulo sai e desfaz o que não foi guardado
+# Kept
+d5e577de736671b9	Guardado
+# Item %d|menu
+ea95648875dd6d42	Opção %d
+# Fight over
+40ab375948ddef79	Fim do combate
+# Pause
+061cc20e3432dead	Pausa
+# Player %d: health %s of %s bars, ki %s of %d, blast %d of %d
+51941966a23e3c69	Jogador %d: vida %s de %s barras, ki %s de %d, blast %d de %d
+# , max power
+4d3dc239edc30f60	, no poder máximo
+# , %d fighters still up
+dfd76cb726caaa09	, %d lutadores ainda de pé
+# Close the game? Progress that was not saved is lost.
+0560a602fbaf05f4	Fechar o jogo? O progresso que não foi guardado perde-se.
+# Left and right choose, Enter confirms, Escape goes back to the game
+22301f9513285cb5	Esquerda e direita escolhem, Enter confirma, Escape volta ao jogo
+# Back to the game
+6376cd42a8789562	De volta ao jogo
+# Settings
+9d8b8aa2b404c2c8	Definições
+# Exit game
+52d5a94f25cf83b5	Sair do jogo
+# Unlock everything?
+1f870aed69b6ca97	Desbloquear tudo?
+# text field
+75c027602b1a366e	campo de texto
+# editing
+e0407fa1e3aa274f	a editar
+# unavailable
+833996a486514c49	indisponível
+# tab
+56d7ae194448aa0c	separador
+# selected
+03c44f5a1b0581d4	selecionado
+# not selected
+84a89aa5da625be7	não selecionado
+# checked
+a01d5521a3fab666	marcado
+# not checked
+878eb0536a44064f	desmarcado
+# expanded
+cbcd2d25940f8ef8	expandido
+# collapsed
+df0ed011e7a2c72e	fechado
+# combo box
+3cf89d0892dc5594	caixa de escolha
+# button
+1aa9c45c0f9ef371	botão
+# %s tab
+95be84ab8260ed92	separador %s
+# small %c
+2e59adacc8eece10	%c minúsculo
+# hash
+2e3d9ecc741a7811	cardinal
+# dollar
+c4361a5b5c15e1ff	cifrão
+# percent
+425314f720ae7f7a	percentagem
+# ampersand
+8f71c92571dc5a04	e comercial
+# at sign
+320f4f8c2823eac9	arroba
+# exclamation mark
+e28363ccba1364db	ponto de exclamação
+# question mark
+da9dcf65350f4f2a	ponto de interrogação
+# minus
+8156a862b7957caf	menos
+# plus
+a5c0590db6f268b5	mais
+# asterisk
+a56403ffa393ba21	asterisco
+# open bracket
+a448f89cf06fe215	abre parêntesis
+# close bracket
+a6452e0ee7b0ac6f	fecha parêntesis
+# blank
+4b31e8abbc4aafc1	vazio
+# Password, line 1:
+6631815e317c1e59	Palavra-passe, linha 1:
+# Line 2:
+c8146d9e3d835edd	Linha 2:
+# Triangle closes
+544af9b3889d58a2	Triângulo fecha
+# X or triangle closes
+89554d95b068ff9d	X ou triângulo fecha
+# Customize characters
+42231fb21eb6867c	Personalizar personagens
+# Explanation
+1b23c41934894f30	Explicação
+# The guide explains. X goes on, triangle stops
+236bce2622d4aef4	O guia está a explicar. X avança, triângulo para
+# Equip items
+47016da40a720963	Equipar objetos
+# Password
+f6e1665c7022a1f8	Palavra-passe
+# Use Z points
+53a70303ca494a41	Usar pontos Z
+# Change
+2f64461723d3df5d	Trocar
+# Remove
+ea4f08110bb8f15d	Tirar
+# Remove all
+f59f359396914fa2	Tirar tudo
+# Tab 1
+347bf29023837caf	Separador 1
+# Tab 2
+347bf39023837e62	Separador 2
+# Tab 3
+347bf49023838015	Separador 3
+# Special slot items
+ec029dd71856bd48	Objetos do espaço especial
+# Slots used: %d of %d
+e64c56a7e46d762a	Espaços usados: %d de %d
+# . Experience %d, next level at %d
+4c81cd48efdac5d1	. Experiência %d, próximo nível aos %d
+# . Last level
+667b742a1c6358d1	. Nível máximo
+# Item set %d of 3. 
+0dd48e2e8d5abb37	Conjunto de objetos %d de 3. 
+# Left and right change the item set
+9193c5df8cb9da8d	Esquerda e direita mudam o conjunto de objetos
+# Action: %s. 
+8971bb8f4a0239f7	Ação: %s. 
+# Special slot: %s
+5b4d4630207ad42e	Espaço especial: %s
+# Slot %d: %s
+0518c02e5966ec9c	Espaço %d: %s
+# Left and right choose the action
+6266f8663adda01b	Esquerda e direita escolhem a ação
+# Z points to use: %d. You have %d zeni, %d more experience for the next level. Up and down change the amount, left and right choose the digit, X uses them. 
+935bad928998a2a4	Pontos Z a usar: %d. Tens %d zeni, faltam %d de experiência para o próximo nível. Cima e baixo mudam a quantia, esquerda e direita escolhem o algarismo, X usa-os. 
+# units
+4b78454e9ad2913c	unidades
+# tens
+fa42e7ef19ca8b85	dezenas
+# hundreds
+908113671960f2b0	centenas
+# thousands
+c009b32abe31a508	milhares
+# ten thousands
+e28afc368c7c4f3b	dezenas de milhar
+# Level up
+aa8e8064f75aadf2	Subiu de nível
+# Enter a password
+e5c44ac783d9f21b	Introduzir uma palavra-passe
+# Saved characters
+aa0b315242f4a9c0	Personagens guardadas
+# Replays
+2a3922b16d820a93	Repetições
+# Items
+fe386c25c1567ecf	Objetos
+# Delete
+dc673e73b5c13aea	Apagar
+# Empty slot
+ede23f9bbb9f484e	Espaço vazio
+# Quit
+45156213b0fb2396	Sair
+# Change letters
+7454eb13e830e660	Mudar maiúsculas e minúsculas
+# OK
+091d3d07b5b3076f	OK
+# Cursor left
+e0093867580abdf8	Cursor para a esquerda
+# Cursor right
+5e1de3e3fc26662d	Cursor para a direita
+# 34 characters. X types the key, circle changes capitals and small letters, L1 and R1 move in the text, triangle deletes, start goes to OK.
+2f89be12d71d315c	34 caracteres. X escreve a tecla, círculo muda maiúsculas e minúsculas, L1 e R1 andam no texto, triângulo apaga, start vai para o OK.
+# Character %d of 34: %s. 
+82d9dee111e21ff9	Carácter %d de 34: %s. 
+# Wrong password
+60de4a2ab0305e6f	Palavra-passe errada
+# New character: %s. X goes on
+36326b3f9e51166d	Nova personagem: %s. X continua
+# Choose the slot to keep it in
+1debcc03ed4e6ceb	Escolhe o espaço onde a guardar
+# Typed %s. 
+b6b6b03c521c0ceb	Escrito: %s. 
+# Deleted %s. 
+5c3b2571a51331f8	Apagado: %s. 
+# New Lobby
+3eeea192f0350039	Nova sala
+# Join
+6c6bf3ea2ad3d219	Entrar
+# Searching
+970de9ba0cf07677	A procurar
+# Quick Match
+ed0bbb8cffe03ccd	Partida rápida
+# Train While Waiting
+79152c74f9c0649b	Treinar enquanto esperas
+# Lobby
+e1dec2c72bcbb693	Sala
+# Tournament
+15502a3540ea4a92	Torneio
+# Join by Address
+74f47e55bf2d177a	Entrar por endereço
+# Ranked Match
+4f51c6d88c1f8533	Partida classificada
+# Friends
+4c675180cc54b9ba	Amigos
+# Leaderboard
+84cff64095fd31ac	Tabela de classificação
+# , soon
+f36b342f6b3c5886	, em breve
+# Fight whoever is searching right now! No time limit, and you can train while you wait.
+079d2aee28cdaa60	Luta com quem estiver a procurar agora mesmo! Sem limite de tempo, e podes treinar enquanto esperas.
+# Fights that move your rank, season by season. That one is coming soon!
+ccf7e5bd8fc17f72	Combates que mexem na tua posição, época a época. Isto chega em breve!
+# A lobby for your friends: up to eight, your rules, rematches, spectators and tournaments!
+f76a37557bfd32f6	Uma sala para os teus amigos: até oito, as tuas regras, desforras, espectadores e torneios!
+# Got a lobby's code? Type it in to join, to play or to watch! By Address joins by the owner's address.
+f04309b66016c8dd	Tens o código de uma sala? Escreve-o para entrar, jogar ou ver! Por endereço entra pelo endereço do dono.
+# Your rivals, who is online, and invites. That one is coming soon!
+9422c3dec382e093	Os teus rivais, quem está online e convites. Isto chega em breve!
+# The Tenkaichi Budokai itself: brackets of 4 to 16 players. That one is coming soon!
+e5e8361163b53872	O próprio Tenkaichi Budokai: quadros de 4 a 16 jogadores. Isto chega em breve!
+# Your last matches, saved to watch again. That one is coming soon!
+f30aa6dfa5490126	As tuas últimas partidas, guardadas para veres outra vez. Isto chega em breve!
+# The strongest in the world, among your friends, and with each fighter. Coming soon!
+837649b8226b0a4d	Os mais fortes do mundo, entre os teus amigos e com cada lutador. Em breve!
+# The name your rivals see.
+e916463617dc0632	O nome que os teus rivais veem.
+# Enter the lobby's code, or Paste the one they sent you! Then Join: to play, or to watch from the stands.
+cd2aa6fc046f4d2b	Escreve o código da sala, ou cola o que te enviaram! Depois Entrar: para jogar, ou para ver da bancada.
+# DELETE
+5cd15819e278608a	apagar
+# PASTE
+934a87017914a348	colar
+# JOIN
+55f6f3e98cbfdd39	entrar
+# BY ADDRESS
+51ce311c5288bf4c	por endereço
+# Aa
+09084307b5a0b597	maiúsculas e minúsculas
+# SPACE
+c58fd8e487bbf685	espaço
+# DONE
+f069fc72c5583a91	concluído
+# Code: 
+5372a9552ba8505e	Código: 
+# Address: 
+1e04d9ddee957a31	Endereço: 
+# Chat: 
+d9a25916f37f9199	Conversa: 
+# Name: 
+3934f6f7d7ba151c	Nome: 
+# Open Lobby
+9569acb2e6ce57e1	Abrir sala
+# Host by Address
+6722965194ec4394	Receber por endereço
+# WITH A CODE
+da1a7b772d24d477	com código
+# PORT %d
+8b21d476179d4fc3	porta %d
+# Your rival is here! The match begins.
+620e334143c9314d	O teu rival chegou! A partida começa.
+#  Your rival is from 
+a2ca08da016a3df8	 O teu rival é de 
+# Quick match, teams: searching
+8a3f05282178ffdd	Partida rápida, equipas: a procurar
+# Quick match, one on one: searching
+a285e79b8a97d08e	Partida rápida, um contra um: a procurar
+# Joining lobby 
+edd33319274eb609	A entrar na sala 
+# Battle: teams
+b1593f1f3edabc1d	Combate: equipas
+# Battle: one on one
+150a0202f9ba621c	Combate: um contra um
+# Region: 
+bbcffc57ff40753f	Região: 
+# Search
+5d929ff1619ac0c9	Procurar
+# You: 
+4c67958fd6f46616	Tu: 
+# Partner: 
+01f4d4524d30a67b	Parceiro: 
+# Start training
+1e0afe8020901f1f	Começar o treino
+# No quick match. Quick match needs the original disc's data; with friends, both need the same data.
+15f1165c36c06bc8	Sem partida rápida. A partida rápida precisa dos dados do disco original; com amigos, os dois precisam dos mesmos dados.
+# AUTO
+f10fb88bd9f3cff6	automática
+# NORTH AMERICA
+9e2072916e979238	América do Norte
+# SOUTH AMERICA
+fd82cd53ee4a969e	América do Sul
+# EUROPE
+8497883090a82647	Europa
+# MIDDLE EAST
+e0dc24f8dd1d21d5	Médio Oriente
+# AFRICA
+c0389be1bdd3cfc7	África
+# ASIA
+26c6588bf8def3d7	Ásia
+# OCEANIA
+d85344cf6edcea6b	Oceânia
+# ANYWHERE
+cc30391eb6cbaf40	qualquer lado
+# North America
+9b2646330f37beb8	América do Norte
+# South America
+3068deb5848e4e9e	América do Sul
+# Europe
+0275e1d6bb363367	Europa
+# Africa
+17f7b586b1fe2567	África
+# Asia
+112a588b5b82efb7	Ásia
+# Oceania
+187fcb65e9f393eb	Oceânia
+# Opening the lobby
+bdba0b8ad09c4b24	A abrir a sala
+# Joining the lobby
+c32704515b84d194	A entrar na sala
+# Close the lobby? 
+9dcf449495b837d7	Fechar a sala? 
+# Leave the lobby? 
+ec50de0d5827f308	Sair da sala? 
+# Call off the tournament? 
+72f91865a29c42a1	Cancelar o torneio? 
+# Move
+379c18aec5654894	Mudar de lugar
+# Remove from the Lobby
+c076858311d9dd38	Expulsar da sala
+# Back
+c16e00a7a8b2fde2	Voltar
+# Spectator %d
+dd7ca82500dc053f	Espectador %d
+# Move to 
+341debf7b4cec70f	Mudar para 
+# , owner
+35cf59b13f014c98	, dono
+# , ready
+579266a9874aa438	, pronto
+# Mode
+37cbecaec58e2192	Modo
+# Battle
+842625237cdf6677	Combate
+# Time Limit
+2eda8ec3492b2e2f	Limite de tempo
+# Game Speed
+090d5d8c5b012280	Velocidade do jogo
+# Rollback
+85866424ecc3b35d	Rollback
+# Input Delay
+338c90ebdf97e834	Atraso dos comandos
+# Entrants
+923d8c3bfc9a8b16	Participantes
+# TOURNAMENT
+33d28c1462c67ef2	torneio
+# VERSUS
+9ff6cfde5ec99ac3	versus
+# OFF
+2fc09b19bf3ec20a	desligado
+# 60 SECONDS
+1e9f046c352dfe2e	60 segundos
+# 90 SECONDS
+5b22357437686859	90 segundos
+# 180 SECONDS
+265caec700349481	180 segundos
+# 240 SECONDS
+e862abe3b5d7bf70	240 segundos
+# NO LIMIT
+82572655e809231d	sem limite
+# Match On
+28055da2020adedb	Partida a decorrer
+# Start Next Match
+792af679aae17591	Começar a partida seguinte
+# New Tournament
+24e26b183b9c6b10	Novo torneio
+# Start Tournament
+47fbb13474a9fd5a	Começar o torneio
+# Start Match
+1461b37685e6d1ae	Começar a partida
+# Bracket
+7e87a6b2c1d7bc13	Quadro
+# Not Ready
+b37aaf430e2b29dd	Não estou pronto
+# Chat
+1d318e9d0ccba86b	Conversa
+# Close Lobby
+d211d290c082bdaf	Fechar a sala
+# Leave Lobby
+da259de0aca62c38	Sair da sala
+# Back to the Lobby
+9950c2f673b381f8	Voltar à sala
+# Choose the winner: 
+f6a201f1a66354a8	Escolhe o vencedor: 
+# Saved
+44fa1773e1e78784	Guardado
+# Health %d%%
+ebae9fe1dfd93642	Vida %d%%
+# ki %d of %d
+81fb9045f50feb04	ki %d de %d
+# Rival: 
+7a7accd5b8866759	Adversário: 
