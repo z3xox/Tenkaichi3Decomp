@@ -1678,3 +1678,256 @@ c7204770b7d5907e	%s: di nuovo disponibile
 a3d3230c5526637e	F3 ripete lo stato del tabellone
 # Round %d. X starts the fight
 80a52f122d847e52	Round %d. X inizia il combattimento
+# covas2003's additions (#306 on top of a11y-nvda): Data Center, Evolution Z, the ki alerts, the online pages, the reading options
+# Profile
+b061ff5a347a296e	Profilo
+# Line 2:
+c8146d9e3d835edd	Riga 2:
+# Change
+2f64461723d3df5d	Cambia
+# . Experience %d, next level at %d
+4c81cd48efdac5d1	. Esperienza %d, livello successivo a %d
+# . Last level
+667b742a1c6358d1	. Ultimo livello
+# Item set %d of 3. 
+0dd48e2e8d5abb37	Set di oggetti %d di 3. 
+# Left and right change the item set
+9193c5df8cb9da8d	Sinistra e destra cambiano il set di oggetti
+# Special slot: %s
+5b4d4630207ad42e	Slot speciale: %s
+# Slot %d: %s
+0518c02e5966ec9c	Slot %d: %s
+# Left and right choose the action
+6266f8663adda01b	Sinistra e destra scelgono l'azione
+# units
+4b78454e9ad2913c	unità
+# tens
+fa42e7ef19ca8b85	decine
+# hundreds
+908113671960f2b0	centinaia
+# thousands
+c009b32abe31a508	migliaia
+# ten thousands
+e28afc368c7c4f3b	decine di migliaia
+# Replays
+2a3922b16d820a93	Replay
+# Wrong password
+60de4a2ab0305e6f	Password errata
+# New Lobby
+3eeea192f0350039	Nuova lobby
+# Searching
+970de9ba0cf07677	Ricerca
+# Quick Match
+ed0bbb8cffe03ccd	Partita rapida
+# Train While Waiting
+79152c74f9c0649b	Allenati mentre aspetti
+# Lobby
+e1dec2c72bcbb693	Lobby
+# Tournament
+15502a3540ea4a92	Torneo
+# Join by Address
+74f47e55bf2d177a	Unisciti per indirizzo
+# Ranked Match
+4f51c6d88c1f8533	Partita classificata
+# Friends
+4c675180cc54b9ba	Amici
+# Leaderboard
+84cff64095fd31ac	Classifica
+# , soon
+f36b342f6b3c5886	, presto
+# Fight whoever is searching right now! No time limit, and you can train while you wait.
+079d2aee28cdaa60	Combatti contro chiunque stia cercando adesso! Nessun limite di tempo, e puoi allenarti mentre aspetti.
+# Fights that move your rank, season by season. That one is coming soon!
+ccf7e5bd8fc17f72	Incontri che cambiano il tuo grado, stagione dopo stagione. Arriva presto!
+# A lobby for your friends: up to eight, your rules, rematches, spectators and tournaments!
+f76a37557bfd32f6	Una lobby per i tuoi amici: fino a otto, le tue regole, rivincite, spettatori e tornei!
+# Got a lobby's code? Type it in to join, to play or to watch! By Address joins by the owner's address.
+f04309b66016c8dd	Hai il codice di una lobby? Scrivilo per unirti, giocare o guardare! "Per indirizzo" si unisce con l'indirizzo del proprietario.
+# Your rivals, who is online, and invites. That one is coming soon!
+9422c3dec382e093	I tuoi avversari, chi è online, e gli inviti. Arriva presto!
+# The Tenkaichi Budokai itself: brackets of 4 to 16 players. That one is coming soon!
+e5e8361163b53872	Il Tenkaichi Budokai vero e proprio: tabelloni da 4 a 16 giocatori. Arriva presto!
+# Your last matches, saved to watch again. That one is coming soon!
+f30aa6dfa5490126	I tuoi ultimi incontri, salvati per rivederli. Arriva presto!
+# The strongest in the world, among your friends, and with each fighter. Coming soon!
+837649b8226b0a4d	I più forti del mondo, tra i tuoi amici e con ogni combattente. Arriva presto!
+# The name your rivals see.
+e916463617dc0632	Il nome che vedono i tuoi avversari.
+# Enter the lobby's code, or Paste the one they sent you! Then Join: to play, or to watch from the stands.
+cd2aa6fc046f4d2b	Scrivi il codice della lobby, o incolla quello che ti hanno mandato! Poi Unisciti: per giocare, o per guardare dagli spalti.
+# DELETE
+5cd15819e278608a	cancella
+# PASTE
+934a87017914a348	incolla
+# JOIN
+55f6f3e98cbfdd39	unisciti
+# BY ADDRESS
+51ce311c5288bf4c	per indirizzo
+# Aa
+09084307b5a0b597	maiuscole e minuscole
+# SPACE
+c58fd8e487bbf685	spazio
+# DONE
+f069fc72c5583a91	fatto
+# Code: 
+5372a9552ba8505e	Codice: 
+# Address: 
+1e04d9ddee957a31	Indirizzo: 
+# Chat: 
+d9a25916f37f9199	Chat: 
+# Name: 
+3934f6f7d7ba151c	Nome: 
+# Open Lobby
+9569acb2e6ce57e1	Apri una lobby
+# Host by Address
+6722965194ec4394	Ospita per indirizzo
+# WITH A CODE
+da1a7b772d24d477	con un codice
+# PORT %d
+8b21d476179d4fc3	porta %d
+# Your rival is here! The match begins.
+620e334143c9314d	Il tuo avversario è qui! L'incontro comincia.
+#  Your rival is from 
+a2ca08da016a3df8	 Il tuo avversario viene da 
+# Quick match, teams: searching
+8a3f05282178ffdd	Partita rapida, squadre: ricerca
+# Quick match, one on one: searching
+a285e79b8a97d08e	Partita rapida, uno contro uno: ricerca
+# Joining lobby 
+edd33319274eb609	Ingresso nella lobby 
+# Battle: teams
+b1593f1f3edabc1d	Battaglia: squadre
+# Battle: one on one
+150a0202f9ba621c	Battaglia: uno contro uno
+# Region: 
+bbcffc57ff40753f	Regione: 
+# Search
+5d929ff1619ac0c9	Cerca
+# You: 
+4c67958fd6f46616	Tu: 
+# Partner: 
+01f4d4524d30a67b	Compagno: 
+# Start training
+1e0afe8020901f1f	Inizia l'allenamento
+# No quick match. Quick match needs the original disc's data; with friends, both need the same data.
+15f1165c36c06bc8	Niente partita rapida. La partita rapida richiede i dati del disco originale; con gli amici, servono gli stessi dati per entrambi.
+# AUTO
+f10fb88bd9f3cff6	automatica
+# NORTH AMERICA
+9e2072916e979238	Nord America
+# SOUTH AMERICA
+fd82cd53ee4a969e	Sud America
+# EUROPE
+8497883090a82647	Europa
+# MIDDLE EAST
+e0dc24f8dd1d21d5	Medio Oriente
+# AFRICA
+c0389be1bdd3cfc7	Africa
+# ASIA
+26c6588bf8def3d7	Asia
+# OCEANIA
+d85344cf6edcea6b	Oceania
+# ANYWHERE
+cc30391eb6cbaf40	ovunque
+# North America
+9b2646330f37beb8	Nord America
+# South America
+3068deb5848e4e9e	Sud America
+# Europe
+0275e1d6bb363367	Europa
+# Africa
+17f7b586b1fe2567	Africa
+# Asia
+112a588b5b82efb7	Asia
+# Oceania
+187fcb65e9f393eb	Oceania
+# Opening the lobby
+bdba0b8ad09c4b24	Apertura della lobby
+# Joining the lobby
+c32704515b84d194	Ingresso nella lobby
+# Close the lobby? 
+9dcf449495b837d7	Chiudere la lobby? 
+# Leave the lobby? 
+ec50de0d5827f308	Lasciare la lobby? 
+# Call off the tournament? 
+72f91865a29c42a1	Annullare il torneo? 
+# Move
+379c18aec5654894	Sposta
+# Remove from the Lobby
+c076858311d9dd38	Rimuovi dalla lobby
+# Spectator %d
+dd7ca82500dc053f	Spettatore %d
+# Move to 
+341debf7b4cec70f	Sposta in 
+# , owner
+35cf59b13f014c98	, proprietario
+# , ready
+579266a9874aa438	, pronto
+# Mode
+37cbecaec58e2192	Modalità
+# Time Limit
+2eda8ec3492b2e2f	Limite di tempo
+# Game Speed
+090d5d8c5b012280	Velocità di gioco
+# Input Delay
+338c90ebdf97e834	Ritardo dei comandi
+# Entrants
+923d8c3bfc9a8b16	Partecipanti
+# TOURNAMENT
+33d28c1462c67ef2	torneo
+# VERSUS
+9ff6cfde5ec99ac3	versus
+# OFF
+2fc09b19bf3ec20a	no
+# 60 SECONDS
+1e9f046c352dfe2e	60 secondi
+# 90 SECONDS
+5b22357437686859	90 secondi
+# 180 SECONDS
+265caec700349481	180 secondi
+# 240 SECONDS
+e862abe3b5d7bf70	240 secondi
+# NO LIMIT
+82572655e809231d	nessun limite
+# Match On
+28055da2020adedb	Incontro in corso
+# Start Next Match
+792af679aae17591	Avvia il prossimo incontro
+# New Tournament
+24e26b183b9c6b10	Nuovo torneo
+# Start Tournament
+47fbb13474a9fd5a	Avvia il torneo
+# Start Match
+1461b37685e6d1ae	Avvia l'incontro
+# Bracket
+7e87a6b2c1d7bc13	Tabellone
+# Not Ready
+b37aaf430e2b29dd	Non pronto
+# Chat
+1d318e9d0ccba86b	Chat
+# Close Lobby
+d211d290c082bdaf	Chiudi la lobby
+# Leave Lobby
+da259de0aca62c38	Lascia la lobby
+# Back to the Lobby
+9950c2f673b381f8	Torna alla lobby
+# Choose the winner: 
+f6a201f1a66354a8	Scegli il vincitore: 
+# Line 1:
+c809eb9e3d7a2d72	Riga 1:
+# Special slot: %s. 
+1d754b77c5a82a60	Slot speciale: %s. 
+# , special slot items
+d38fbb8f9792bf94	, oggetti dello slot speciale
+# Up and down change the amount, left and right choose the digit, X uses them
+14843578ac808aeb	Su e giù cambiano la quantità, sinistra e destra scelgono la cifra, X li usa
+# Player %d: ki %d of %d
+13f65b2d5c3f1a12	Giocatore %d: ki %d di %d
+# Screen reader: read the menu voice lines
+a692138dd2b57f11	Lettore di schermo: leggi le frasi della voce dei menu
+# The lines the menus' voice says as the cursor moves ("In the World Tour mode, ..."). Off: they are left to the voice.
+c948cea66f905c16	Le frasi che dice la voce dei menu quando il cursore si muove ("Nella modalità Torneo mondiale, ..."). Disattivato: restano alla voce.
+# Screen reader: read the story and fight voice lines
+9732323d239291da	Lettore di schermo: leggi le frasi doppiate della storia e dei combattimenti
+# The lines a voice says in a fight: the story's scenes and the fighters' talk. Off: they are left to the voice.
+f28a531c1e768018	Le frasi che dice una voce in combattimento: le scene della storia e le battute dei combattenti. Disattivato: restano alla voce.
