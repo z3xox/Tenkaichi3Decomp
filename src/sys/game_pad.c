@@ -2,6 +2,37 @@
 #include "sys/pad.h"
 #include "sys/game_pad.h"
 
+#ifdef PORT
+extern int Port_Setting(const char *name, int def);
+extern int Port_NetSession(void);
+extern int Port_NetActive(void);
+
+/* A setting of the PC version (menu_left_stick=1, bt3_settings.txt): the left stick moves the menus' cursors as the
+   d-pad does. The game's menu word has the d-pad and the right stick but not the left stick (docs/systems/input.md);
+   a fight does not read this word (src/battle/btl_input.c reads `held`), so the fight is unchanged. Not in an online
+   session: both copies must make the same word from the same pads. */
+static u32 Pad_PortLeftStickAsDpad(s32 pad) {
+    u32 btn = 0;
+
+    if (Port_NetSession() || Port_NetActive() || !Port_Setting("menu_left_stick", 0)) {
+        return 0;
+    }
+    if (Pad_IsHeld(pad, PAD_LSTICK_LEFT)) {
+        btn |= PADG_LEFT | PADG_LEFT2;
+    }
+    if (Pad_IsHeld(pad, PAD_LSTICK_RIGHT)) {
+        btn |= PADG_RIGHT | PADG_RIGHT2;
+    }
+    if (Pad_IsHeld(pad, PAD_LSTICK_DOWN)) {
+        btn |= PADG_DOWN | PADG_DOWN2;
+    }
+    if (Pad_IsHeld(pad, PAD_LSTICK_UP)) {
+        btn |= PADG_UP | PADG_UP2;
+    }
+    return btn;
+}
+#endif
+
 /* Translates gPad[pad].held (PAD_*) into the game button word (PADG_*), derives pressed/repeat, copies the sticks. */
 void Pad_UpdateGameButtons(s32 pad) {
     Pad *p = &gPad[pad];
@@ -82,6 +113,9 @@ void Pad_UpdateGameButtons(s32 pad) {
     if (Pad_IsHeld(pad, PAD_UP)) {
         btn |= PADG_UP2;
     }
+#ifdef PORT
+    btn |= Pad_PortLeftStickAsDpad(pad);
+#endif
 
     p->gamePressed = btn & ~p->gameHeld;
     p->gameHeld = btn;
