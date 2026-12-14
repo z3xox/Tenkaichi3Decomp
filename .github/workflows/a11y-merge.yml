@@ -1,0 +1,82 @@
+# The screen reader's fixes without the maintainer's time (a proposal: only z3xox decides whether it stays).
+# Once an hour, an open pull request into main is merged here when all of these hold:
+#   - every file it changes (and the old name of a renamed one) is one of the reader's files listed in READER below,
+#     the same files as in .github/CODEOWNERS;
+#   - one of the reader's owners (OWNERS below) approved its latest commit, and that owner did not open it;
+#   - no owner asks for changes on that commit;
+#   - it is not a draft, and every check on that commit finished without failing (at least one ran: macos.yml).
+# Anything else, or anything touching another file, waits for the maintainer as before. Nothing of the pull request is
+# checked out or run here: only GitHub's lists of its files, reviews and checks are read. The merge names the commit
+# that was approved, so a push after the approval is not merged. To stop it: disable this workflow, or delete it.
+# To change who looks after the reader: OWNERS here and .github/CODEOWNERS. (A merge made with this workflow's token
+# does not start release.yml: the next push to main, or its "Run workflow" button, builds it.)
+name: a11y-merge
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  checks: read
+
+concurrency:
+  group: a11y-merge
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: github.repository == 'z3xox/Tenkaichi3Decomp'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/github-script@v7
+        env:
+          OWNERS: "Jose2025 covas2003"
+        with:
+          script: |
+            const READER = [
+              /^port\/src\/a11y_game\.c$/,
+              /^port\/src\/gs\/a11y\.c$/,
+              /^port\/src\/gs\/ui_a11y\.cpp$/,
+              /^port\/lang\/a11y_[a-z]+\.txt$/,
+              /^port\/tools\/a11y_names\.py$/,
+            ];
+            const owners = process.env.OWNERS.split(/\s+/).filter(Boolean).map(o => o.toLowerCase());
+            const reader = name => READER.some(r => r.test(name));
+            const { owner, repo } = context.repo;
+            const pulls = await github.paginate(github.rest.pulls.list, { owner, repo, state: 'open', base: 'main', per_page: 100 });
+            for (const pr of pulls) {
+              const sha = pr.head.sha;
+              const why = text => core.info(`#${pr.number}: ${text}`);
+              if (pr.draft) { why('a draft'); continue; }
+              const files = await github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number: pr.number, per_page: 100 });
+              if (files.length === 0 || files.length >= 3000) { why('no files, or too many to list'); continue; }
+              const other = files.find(f => !reader(f.filename) || (f.previous_filename && !reader(f.previous_filename)));
+              if (other) { why(`changes ${other.filename}, not a reader file`); continue; }
+              const reviews = await github.paginate(github.rest.pulls.listReviews, { owner, repo, pull_number: pr.number, per_page: 100 });
+              const last = {}; // each owner's latest approval or request for changes on this commit
+              for (const r of reviews) {
+                const who = (r.user && r.user.login || '').toLowerCase();
+                if (r.commit_id === sha && owners.includes(who) && (r.state === 'APPROVED' || r.state === 'CHANGES_REQUESTED' || r.state === 'DISMISSED')) {
+                  last[who] = r.state;
+                }
+              }
+              const author = (pr.user && pr.user.login || '').toLowerCase();
+              if (Object.values(last).includes('CHANGES_REQUESTED')) { why('an owner asks for changes'); continue; }
+              if (!Object.keys(last).some(who => last[who] === 'APPROVED' && who !== author)) { why('not approved by another owner on its latest commit'); continue; }
+              const runs = await github.paginate(github.rest.checks.listForRef, { owner, repo, ref: sha, per_page: 100 });
+              if (runs.length === 0) { why('no checks ran yet'); continue; }
+              const open = runs.find(c => c.status !== 'completed');
+              if (open) { why(`check ${open.name} still running`); continue; }
+              const bad = runs.find(c => !['success', 'neutral', 'skipped'].includes(c.conclusion));
+              if (bad) { why(`check ${bad.name}: ${bad.conclusion}`); continue; }
+              try {
+                await github.rest.pulls.merge({ owner, repo, pull_number: pr.number, sha, merge_method: 'squash' });
+                why('merged');
+              } catch (e) {
+                why(`not merged: ${e.message}`);
+              }
+            }
