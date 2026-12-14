@@ -698,6 +698,7 @@ LAYOUT_ASSERT(offsetof(A11yDiscFusion, msgText) == 0x8 && offsetof(A11yDiscFusio
                    offsetof(A11yDiscFusion, cursor) == 0x1E4 && offsetof(A11yDiscFusion, dlgStep) == 0x204 &&
                    offsetof(A11yDiscFusion, voiceLine) == 0x208 && offsetof(A11yDiscFusion, have) == 0x25C, "DiscFusion");
 static int sSubtitles; /* (below: a11y_subtitles) */
+static int sMenuGuides; /* (below: a11y_menu_guides) */
 static int sDiscMsg; /* the guide's line was said by disc_fusion (msg_window leaves it then) */
 static int sSimMsg; /* the message window's line is the Sim Dragon board's own (said by sim_day: msg_window leaves it) */
 static int dc_pass_window_shut(void); /* the password screen's message window is closed (dc_pass) */
@@ -721,7 +722,7 @@ static void disc_fusion(void) {
         return;
     }
     /* the guide's line (its subtitle): said when the line changes, straight from the screen's text */
-    if ((d->flags & DISCFUSION_STARTED) && !(d->flags & DISCFUSION_LEAVING) && sSubtitles && d->voiceLine != voice &&
+    if ((d->flags & DISCFUSION_STARTED) && !(d->flags & DISCFUSION_LEAVING) && sSubtitles && sMenuGuides && d->voiceLine != voice &&
         d->voiceLine >= 0 && d->voiceLine < 0x100) {
         voice = d->voiceLine;
         sDiscMsg = text_line(line, sizeof(line), d->msgText, voice) > 0;
@@ -3811,6 +3812,20 @@ static int sFightVoices = 100;   /* bt3_settings.txt a11y_fight_voices, percent 
 static int sSubtitles = 1;        /* bt3_settings.txt a11y_subtitles: 1 says the lines a voice also says (the guides', the story's) */
 static int sMenuGuides = 1;       /* bt3_settings.txt a11y_menu_guides: 0 leaves the menus' guide lines (the voice that
                                      talks as the cursor moves: "In the World Tour mode, ...") to the voice */
+static int sStorySubtitles = 1;   /* bt3_settings.txt a11y_story_subtitles: 0 leaves the lines a voice says in a fight
+                                     (the story's scenes, the fighters' talk) to the voice */
+
+/* 0: a line a voice says (`first`: the blank it was first shown in) is left to the voice, by a11y_subtitles,
+   a11y_menu_guides (in the menus) or a11y_story_subtitles (in a fight); the dragon's words follow a11y_subtitles only */
+static int subtitle_read(int inBattle) {
+    if (!sSubtitles) {
+        return 0;
+    }
+    if (inBattle) {
+        return sStorySubtitles;
+    }
+    return sMenuGuides || gPortShen != NULL;
+}
 /* gs/snd_adx.c, ADXT_StartAfs: the game started a stream (path: its file). */
 void PortA11y_StreamStart(const char *path) {
     const char *dir;
@@ -3921,11 +3936,8 @@ static void msg_window(void) {
     }
     if (gCharRef != NULL && gCharRef->state >= CHARREF_ST_DETAILS && gCharRef->state != CHARREF_ST_COMMENT) {
         PortA11y_Note("message window in the character reference: not said (the page's menu and the voice sample draw the last comment's line again)");
-    } else if (subtitle(first) && !sSubtitles) {
+    } else if (subtitle(first) && !subtitle_read(in_battle())) {
         PortA11y_Note("message window: a voice says it");
-    } else if (subtitle(first) && !sMenuGuides && !in_battle() && gPortShen == NULL) {
-        /* (a guide's line in a menu, with a11y_menu_guides=0; not the dragon's words) */
-        PortA11y_Note("message window: a menu guide's voice says it (a11y_menu_guides=0)");
     } else if (PortA11y_Utf8(text, sizeof(text), (const uint16_t *)shown) > 0) {
         PortA11y_Say(text, 0);
     }
@@ -6434,12 +6446,8 @@ static void shown_text(void) {
         }
         e->done = 1;
         if (subtitle(e->first)) {
-            if (!sSubtitles) {
+            if (!subtitle_read(in_battle())) {
                 PortA11y_Note("text: a voice says it");
-                continue;
-            }
-            if (!sMenuGuides && !in_battle() && gPortShen == NULL) {
-                PortA11y_Note("text: a menu guide's voice says it (a11y_menu_guides=0)");
                 continue;
             }
             spoken = 1; /* (a subtitle is said even in a fight: a story scene's lines) */
@@ -6922,6 +6930,7 @@ void PortA11y_GameTick(void) {
         sAlertStep = v <= 0 ? 0 : v < 5 ? 5 : v > 50 ? 50 : v;
         sSubtitles = Port_Setting("a11y_subtitles", 1) != 0;
         sMenuGuides = Port_Setting("a11y_menu_guides", 1) != 0;
+        sStorySubtitles = Port_Setting("a11y_story_subtitles", 1) != 0;
         sRadar = Port_Setting("a11y_radar", 0) != 0;
         sRadarSide = Port_Setting("a11y_radar_side", 1) == 2;
         sRadarFlip = Port_Setting("a11y_radar_flip", 0);
