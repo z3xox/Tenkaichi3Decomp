@@ -1805,6 +1805,13 @@ static void char_side(A11yCharSel GAME_PTR cs, int i) {
             cell = &cs->cells[i][cellIdx];
             count = cell->formCount >= 1 && cell->formCount <= 7 ? cell->formCount : 0;
         }
+        if (s->state != sSide[i].state || pos != sSide[i].pos) { /* (for a11y_log: which character each chip is) */
+            char note[96];
+
+            snprintf(note, sizeof(note), "select: player %d, form chip %d of %d: character %d", i + 1, pos + 1, count,
+                     s->chara);
+            PortA11y_Note(note);
+        }
         break;
     case CHARSEL_ST_ITEMSET:
         pos = s->customPlate;
@@ -4238,7 +4245,14 @@ static void dc_list(void) {
         if (d->menuCursor < 0 || d->menuCursor > 2 || (state == DCL_ST_MENU && key == d->menuCursor)) {
             break;
         }
-        snprintf(text, sizeof(text), "%s", tr(kDcListMenu[d->menuCursor]));
+        text[0] = '\0';
+        now = d->top + d->row;
+        if (state == DCL_ST_LIST && now >= 0 && now < DC_SLOTS && d->rec[now].chara >= 0) { /* (coming from the list: whose menu it is) */
+            chara_name(name, sizeof(name), d->nameText, d->formText, d->rec[now].chara);
+            snprintf(text, sizeof(text), "%s. ", name);
+        }
+        item = (int)strlen(text);
+        snprintf(text + item, sizeof(text) - item, "%s", tr(kDcListMenu[d->menuCursor]));
         add_position(text, sizeof(text), d->menuCursor, 3);
         PortA11y_Say(text, follow());
         key = d->menuCursor;
@@ -4249,11 +4263,16 @@ static void dc_list(void) {
             break;
         }
         item = d->rec[d->top + d->row].item[d->itemCursor];
-        if (item <= 0 || item > SAVE_ITEMS || text_line(name, sizeof(name), d->itemText, item - 1) == 0) {
-            snprintf(name, sizeof(name), "%s", tr("Empty slot"));
+        if (item <= 0 || item > SAVE_ITEMS) {
+            snprintf(name, sizeof(name), "%s", tr("Empty"));
+        } else if (text_line(name, sizeof(name), d->itemText, item - 1) == 0) {
+            snprintf(name, sizeof(name), tr("Item %d"), item);
         }
-        snprintf(text, sizeof(text), "%s", name);
-        add_position(text, sizeof(text), d->itemCursor, 7);
+        if (d->itemCursor == 7) { /* (the eighth slot takes only the special items) */
+            snprintf(text, sizeof(text), tr("Special slot: %s"), name);
+        } else {
+            snprintf(text, sizeof(text), tr("Slot %d: %s"), d->itemCursor + 1, name);
+        }
         PortA11y_Say(text, follow());
         key = d->itemCursor;
         break;
@@ -4402,6 +4421,11 @@ static void dc_pass(void) {
             PortA11y_Say(text, follow());
         }
         lastLen = len;
+        break;
+    case 1: /* the password gave nothing (the guide's line about it is the message window's) */
+        if (state != 1) {
+            PortA11y_Say(tr("Wrong password"), A11Y_INTERRUPT);
+        }
         break;
     case 2: /* the new character */
         if (state != 2 && p->newChara >= 0) {
@@ -4559,7 +4583,9 @@ static void hist_result(void) {
 extern char gChrPassText[0x30]; /* src/sys/misc_a_b.c: what ChrPass_Encode wrote, the password window's text */
 
 /* The password the window shows, character by character: capitals as they are, a small letter with "small" before
-   it, the symbols by name. 0 while it has not been written yet. */
+   it, the symbols by name, in the window's two lines of 17 (the order it is typed in on the password screen). 0
+   while it has not been written yet. */
+#define PASS_LINE 17
 static int say_password(void) {
     char text[2 * A11Y_TEXT], one[64];
     const char *sym;
@@ -4573,7 +4599,16 @@ static int say_password(void) {
         return 0;
     }
     n = (size_t)snprintf(text, sizeof(text), tr("Password, %d characters: "), len);
+    if (len > PASS_LINE && n < sizeof(text)) {
+        n += (size_t)snprintf(text + n, sizeof(text) - n, "%s ", tr("Line 1:"));
+    }
     for (i = 0; i < len && n < sizeof(text); i++) {
+        if (i == PASS_LINE) {
+            n += (size_t)snprintf(text + n, sizeof(text) - n, ". %s", tr("Line 2:"));
+            if (n >= sizeof(text)) {
+                break;
+            }
+        }
         c = gChrPassText[i];
         if (c >= 'a' && c <= 'z') {
             snprintf(one, sizeof(one), tr("small %c"), c - 'a' + 'A');
@@ -4582,7 +4617,7 @@ static int say_password(void) {
         } else {
             snprintf(one, sizeof(one), "%c", c);
         }
-        n += (size_t)snprintf(text + n, sizeof(text) - n, "%s%s", i > 0 ? ", " : "", one);
+        n += (size_t)snprintf(text + n, sizeof(text) - n, "%s%s", i == PASS_LINE ? " " : i > 0 ? ", " : "", one);
     }
     say_long(text, A11Y_INTERRUPT);
     return 1;
@@ -4695,16 +4730,36 @@ static void evo_custom(void) {
     case EVOZ_ST_GRID:
         if (e->chara >= 0 && (entered || e->chara != chara)) {
             chara_name(name, sizeof(name), e->text[0], e->text[1], e->chara);
-            snprintf(text, sizeof(text), tr("%s, ability limit %d, %d item slots"), name, evoz_custom_level(cell),
-                     e->capacity);
+            len = snprintf(text, sizeof(text), tr("%s, ability limit %d, %d item slots"), name, evoz_custom_level(cell),
+                           e->capacity);
+            if (len > 0 && len < (int)sizeof(text)) { /* (the status panel's experience) */
+                if (e->nextExp != 0) {
+                    snprintf(text + len, sizeof(text) - len, tr(". Experience %d, next level at %d"), e->exp, e->nextExp);
+                } else {
+                    snprintf(text + len, sizeof(text) - len, "%s", tr(". Last level"));
+                }
+            }
             PortA11y_Say(text, follow());
             chara = e->chara;
         }
         break;
     case EVOZ_ST_MENU:
         if (e->cur[1] >= 0 && e->cur[1] < 3 && (entered || e->cur[1] != plate)) {
-            snprintf(text, sizeof(text), "%s", tr(kEvoZMenu[e->cur[1]]));
+            text[0] = '\0';
+            if (entered && e->cur[2] >= 0 && e->cur[2] < 3) {
+                snprintf(text, sizeof(text), tr("Item set %d of 3. "), e->cur[2] + 1);
+            }
+            len = (int)strlen(text);
+            snprintf(text + len, sizeof(text) - len, "%s", tr(kEvoZMenu[e->cur[1]]));
+            if (e->cur[1] == 2 && e->nextExp == 0) { /* (at the last level the points have nothing to buy) */
+                len = (int)strlen(text);
+                snprintf(text + len, sizeof(text) - len, ", %s", tr("unavailable"));
+            }
             add_position(text, sizeof(text), e->cur[1], 3);
+            if (entered) {
+                len = (int)strlen(text);
+                snprintf(text + len, sizeof(text) - len, ". %s", tr("Left and right change the item set"));
+            }
             PortA11y_Say(text, follow());
             plate = e->cur[1];
         } else if (e->cur[2] >= 0 && e->cur[2] < 3 && e->cur[2] != set) {
@@ -4723,9 +4778,17 @@ static void evo_custom(void) {
                 if (id <= 0 || text_line(name, sizeof(name), e->text[2], id - 1) == 0) {
                     snprintf(name, sizeof(name), "%s", tr("Empty slot"));
                 }
-                len = snprintf(text, sizeof(text), tr("Slot %d of %d: %s. "), e->cur[3] + 1, EVOZ_SLOTS, name);
+                if (e->cur[3] == EVOZ_SLOTS - 1) { /* (the eighth slot takes only the special items) */
+                    len = snprintf(text, sizeof(text), tr("Special slot: %s. "), name);
+                } else {
+                    len = snprintf(text, sizeof(text), tr("Slot %d of %d: %s. "), e->cur[3] + 1, EVOZ_SLOTS, name);
+                }
             }
             snprintf(text + len, sizeof(text) - len, "%s", tr(kEvoZActions[e->cur[8]]));
+            if (entered) {
+                len = (int)strlen(text);
+                snprintf(text + len, sizeof(text) - len, ". %s", tr("Left and right choose the action"));
+            }
             PortA11y_Say(text, follow());
             slot = e->cur[3];
             action = e->cur[8];
@@ -4737,7 +4800,8 @@ static void evo_custom(void) {
 
             text[0] = '\0';
             if (entered || e->listTab != tab) {
-                snprintf(text, sizeof(text), tr("Tab %d of %d%s. "), e->listTab + 1, 4, e->listTab == 0 ? tr(", all") : "");
+                snprintf(text, sizeof(text), tr("Tab %d of %d%s. "), e->listTab + 1, 4,
+                         e->listTab == 0 ? tr(", all") : e->listTab == 3 ? tr(", special slot items") : "");
             }
             len = (int)strlen(text);
             if (count <= 0 || idx < 0 || idx >= count || idx >= 350) {
@@ -4770,13 +4834,18 @@ static void evo_custom(void) {
         break;
     case EVOZ_ST_ZP:
         if (entered || e->zp != zp) {
-            snprintf(text, sizeof(text), tr("%d Z points, %d needed for the next level, you have %d"), e->zp, e->expLeft,
-                     gSaveData->money);
+            len = snprintf(text, sizeof(text), tr("%d Z points, %d needed for the next level, you have %d"), e->zp,
+                           e->expLeft, gSaveData->money);
+            if (entered && len > 0 && len < (int)sizeof(text)) {
+                snprintf(text + len, sizeof(text) - len, ". %s",
+                         tr("Up and down change the amount, left and right choose the digit, X uses them"));
+            }
             PortA11y_Say(text, follow());
             zp = e->zp;
-        } else if (e->cur[5] != digit) {
-            snprintf(text, sizeof(text), tr("Digit %d"), e->cur[5] + 1);
-            PortA11y_Say(text, follow());
+        } else if (e->cur[5] != digit && e->cur[5] >= 0 && e->cur[5] < 5) {
+            static const char *const kDigits[5] = {"units", "tens", "hundreds", "thousands", "ten thousands"};
+
+            PortA11y_Say(tr(kDigits[e->cur[5]]), follow());
         }
         digit = e->cur[5];
         break;
@@ -6553,19 +6622,48 @@ static void fight_cues(void) {
 
 /* ---- the fight's health alerts ---- */
 
-static int sAlerts = 3; /* bt3_settings.txt a11y_alerts: bit 0 player 1, bit 1 player 2 */
+static int sAlerts = 3; /* bt3_settings.txt a11y_alerts: bit 0 player 1's health, bit 1 player 2's, bit 2 player
+                           1's ki, bit 3 player 2's ki */
+static int sAlertStep;  /* bt3_settings.txt a11y_alerts_step: 0 the three levels below; 5 to 50, every step of that
+                           many percent of the whole, down and up */
 
 #define ALERT_LEVELS 3
 #define ALERT_RECOVER 5 /* percent above a level that it takes to be told again, after the health has gone up */
+#define ALERT_KI 2      /* the bit of a11y_alerts for player 1's ki (<< 1 for player 2's) */
+#define ALERT_STEADY 20 /* blanks a step or a ki bar must hold before it is said: a gauge that moves on is said once,
+                           where it stops (a big technique that takes three bars: once) */
 static const int kAlertPercent[ALERT_LEVELS] = {50, 25, 10};
+
+/* Ki said by itself each time it goes past a whole bar, up or down, for the sides a11y_alerts asks for. */
+static void ki_alert(int side, int fresh) {
+    static int said[2], run[2];
+    char text[96];
+    int ki = BtlCharApi_GetKi(side) / GAUGE_KI_BAR;
+
+    if (fresh || ki == said[side]) {
+        said[side] = ki;
+        run[side] = 0;
+        return;
+    }
+    if (++run[side] < ALERT_STEADY) {
+        return;
+    }
+    said[side] = ki;
+    run[side] = 0;
+    if (sAlerts & (1 << (ALERT_KI + side))) {
+        snprintf(text, sizeof(text), tr("Player %d: ki %d of %d"), side + 1, ki, GAUGE_KI_BARS);
+        PortA11y_Say(text, 0);
+    }
+}
 
 /* Health said by itself when it falls to half, a quarter and a tenth of the bar's full (as the HUD counts it), once
    for each level; if it goes up again past a level (a recovery, a senzu bean) it is told again on the next fall. The
-   last level cuts what is being said, the others wait for it. A fighter that comes in (the next of a team, a new
+   last level cuts what is being said, the others wait for it. With a11y_alerts_step, instead, at every step of that
+   many percent, down or up, once it has held ALERT_STEADY blanks. A fighter that comes in (the next of a team, a new
    fight) starts from where its health is, silently. Nothing while the gauges are hidden or a menu is over the
    fight; the knock-out itself is the game's own voice's to tell. */
 static void fight_alerts(void) {
-    static int level[2], who[2];
+    static int level[2], who[2], run[2];
     char text[96], note[96];
     int side, now, hp, hpMax, percent, l;
 
@@ -6579,13 +6677,33 @@ static void fight_alerts(void) {
         hp = BtlCharApi_GetHp(side);
         percent = (int)((int64_t)hp * 100 / hpMax);
         l = 0;
-        while (l < ALERT_LEVELS && percent <= kAlertPercent[l]) {
-            l++;
+        if (sAlertStep > 0) {
+            l = percent > 0 ? (percent + sAlertStep - 1) / sAlertStep : 0; /* (100: the top step) */
+        } else {
+            while (l < ALERT_LEVELS && percent <= kAlertPercent[l]) {
+                l++;
+            }
         }
         now = (BtlCharApi_GetActiveMember(side) << 16) | (BtlCharApi_GetChara(side) + 1);
         if (now != who[side]) {
             who[side] = now;
             level[side] = l; /* (a new fighter: from where its health is) */
+            run[side] = 0;
+            ki_alert(side, 1);
+            continue;
+        }
+        ki_alert(side, 0);
+        if (sAlertStep > 0) {
+            if (l == level[side]) {
+                run[side] = 0;
+            } else if (++run[side] >= ALERT_STEADY) {
+                level[side] = l;
+                run[side] = 0;
+                if (hp > 0 && (sAlerts & (1 << side))) {
+                    snprintf(text, sizeof(text), tr("Player %d: health at %d percent"), side + 1, percent);
+                    PortA11y_Say(text, 0);
+                }
+            }
             continue;
         }
         while (level[side] > 0 && percent > kAlertPercent[level[side] - 1] + ALERT_RECOVER) {
@@ -6791,7 +6909,9 @@ void PortA11y_GameTick(void) {
         sMenuVoices = v < 0 ? 0 : v > 100 ? 100 : v;
         v = Port_Setting("a11y_fight_voices", sMenuVoices);
         sFightVoices = v < 0 ? 0 : v > 100 ? 100 : v;
-        sAlerts = Port_Setting("a11y_alerts", 3) & 3;
+        sAlerts = Port_Setting("a11y_alerts", 3) & 15;
+        v = Port_Setting("a11y_alerts_step", 0);
+        sAlertStep = v <= 0 ? 0 : v < 5 ? 5 : v > 50 ? 50 : v;
         sSubtitles = Port_Setting("a11y_subtitles", 1) != 0;
         sRadar = Port_Setting("a11y_radar", 0) != 0;
         sRadarSide = Port_Setting("a11y_radar_side", 1) == 2;
