@@ -2080,3 +2080,11 @@ d38fbb8f9792bf94	, objetos de la casilla especial
 14843578ac808aeb	Arriba y abajo cambian la cantidad, izquierda y derecha eligen la cifra, X los usa
 # Player %d: ki %d of %d
 13f65b2d5c3f1a12	Jugador %d: ki %d de %d
+# Screen reader: read the menu voice lines
+a692138dd2b57f11	Lector de pantalla: leer las frases de la voz de los menús
+# The lines the menus' voice says as the cursor moves ("In the World Tour mode, ..."). Off: they are left to the voice.
+c948cea66f905c16	Las frases que dice la voz de los menús al mover el cursor ("En el modo Torneo Mundial, ..."). Desactivado: se dejan a la voz.
+# Screen reader: read the story and fight voice lines
+9732323d239291da	Lector de pantalla: leer las frases con voz de la historia y los combates
+# The lines a voice says in a fight: the story's scenes and the fighters' talk. Off: they are left to the voice.
+f28a531c1e768018	Las frases que dice una voz en un combate: las escenas de la historia y la charla de los luchadores. Desactivado: se dejan a la voz.

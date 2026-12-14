@@ -2079,3 +2079,11 @@ d38fbb8f9792bf94	, objetos do espaço especial
 14843578ac808aeb	Cima e baixo mudam a quantia, esquerda e direita escolhem o algarismo, X usa-os
 # Player %d: ki %d of %d
 13f65b2d5c3f1a12	Jogador %d: ki %d de %d
+# Screen reader: read the menu voice lines
+a692138dd2b57f11	Leitor de ecrã: ler as falas da voz dos menus
+# The lines the menus' voice says as the cursor moves ("In the World Tour mode, ..."). Off: they are left to the voice.
+c948cea66f905c16	As falas que a voz dos menus diz quando o cursor se move ("No modo Torneio Mundial, ..."). Desligado: ficam só para a voz.
+# Screen reader: read the story and fight voice lines
+9732323d239291da	Leitor de ecrã: ler as falas com voz da história e dos combates
+# The lines a voice says in a fight: the story's scenes and the fighters' talk. Off: they are left to the voice.
+f28a531c1e768018	As falas que uma voz diz num combate: as cenas da história e a conversa dos lutadores. Desligado: ficam só para a voz.
