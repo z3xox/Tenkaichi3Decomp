@@ -1,0 +1,8 @@
+# The screen reader's files (only z3xox decides whether this file stays).
+# Its owners review every change to these files. GitHub only counts an owner who has write access to the repository;
+# .github/workflows/a11y-merge.yml lets a change that touches nothing else in without one (see the comment there).
+/port/src/a11y_game.c @Jose2025 @covas2003
+/port/src/gs/a11y.c @Jose2025 @covas2003
+/port/src/gs/ui_a11y.cpp @Jose2025 @covas2003
+/port/lang/a11y_*.txt @Jose2025 @covas2003
+/port/tools/a11y_names.py @Jose2025 @covas2003
