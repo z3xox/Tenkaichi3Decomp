@@ -3088,6 +3088,7 @@ Settings (`bt3_settings.txt`; none of them in the settings window):
 | `a11y_key_gauges1`, `a11y_key_gauges2` | the keys for player 1's and player 2's gauges (default F3, F4) |
 | `a11y_cue_volume` | the two cues, percent (default 60; 0: none) |
 | `a11y_subtitles` | 1 (default): the lines a voice also says (the main menu guides', the story's) are read as subtitles; 0: left to the voice |
+| `a11y_menu_guides` | 1 (default): with `a11y_subtitles`, the guide's lines in the menus (the voice that talks as the cursor moves: "In the World Tour mode, ...") are read too; 0: only those are left to the voice, the story's and the fights' are still read |
 | `a11y_alerts` | whose health is said by itself at 50, 25 and 10 percent: 1 player 1, 2 player 2, 3 both (default), 0 none; add 4 for player 1's ki at each whole bar, 8 for player 2's (15: everything) |
 | `a11y_alerts_step` | 0 (default): the health levels above; 5 to 50: the health is said instead at every step of that many percent, down and up |
 | `menu_left_stick` | 1: the left stick moves the cursor in the menus as the d-pad does; 0 (default): as on the console. Never online |
