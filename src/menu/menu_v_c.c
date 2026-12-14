@@ -60,12 +60,25 @@ void ItemHelp_Term(void) {
     }
 }
 
+#ifdef PORT
+/* PC build, for the screen reader (port/src/a11y_game.c): each opening of the page counted, and the item the page
+   drew last with the opening it drew it for (the callers open the page, then set the item it draws). */
+int gPortItemHelpSeq = 0;
+int gPortItemHelpDrawnSeq = -1;
+int gPortItemHelpItem = -1;
+#endif
+
 /* Advances and draws the page for one item (0-based index into the item table). */
 void ItemHelp_Draw(s32 item) {
     MFlashRef ref;
     MFlashUv uv;
     MFlash *flash;
     s32 i;
+
+#ifdef PORT
+    gPortItemHelpItem = item;
+    gPortItemHelpDrawnSeq = gPortItemHelpSeq;
+#endif
 
     for (i = 0; i < ITEMHELP_FLASH_NUM; i++) {
         Flash_Advance(&gItemHelp->flash[i]);
@@ -112,6 +125,9 @@ void ItemHelp_Draw(s32 item) {
 
 /* Plays the page's opening animation. */
 void ItemHelp_Open(void) {
+#ifdef PORT
+    gPortItemHelpSeq++;
+#endif
     Flash_GotoLabel(&gItemHelp->flash[0], "fl_details_in", 1);
 }
 

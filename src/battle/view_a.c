@@ -37,6 +37,11 @@ extern void TextBox_AttachLine(Flash *flash, FlashRef *ref, s32 a, s32 b, s32 li
 
 /* Defined here: this object's .sdata (0x2FF0D0). */
 GetWin *gGetWin = NULL;
+#ifdef PORT
+/* PC build: counts the rewards the window has shown (opened, or "next"), for the screen reader (port/src/a11y_game.c),
+   which says each one as it comes. */
+int gPortGetWinSeq = 0;
+#endif
 
 /* Allocates the reward window and builds its movie and five text boxes from a pack file. */
 void GetWin_Init(u32 *pack, s32 lang) {
@@ -246,6 +251,9 @@ void GetWin_Draw(void) {
 
 /* Plays the opening animation and its sound. */
 void GetWin_Open(void) {
+#ifdef PORT
+    gPortGetWinSeq++;
+#endif
     Flash_GotoLabel(gGetWin->flash, "fl_get_in", 1);
     Snd_PlaySe(2, gGetWin->se);
 }
@@ -257,6 +265,9 @@ void GetWin_Close(void) {
 
 /* Plays the "next reward" animation and its sound. */
 void GetWin_Next(void) {
+#ifdef PORT
+    gPortGetWinSeq++;
+#endif
     Flash_GotoLabel(gGetWin->flash, "fl_next_get", 1);
     Snd_PlaySe(2, gGetWin->se);
 }

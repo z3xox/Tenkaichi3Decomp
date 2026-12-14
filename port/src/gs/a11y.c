@@ -18,8 +18,20 @@
  *                     a11y_log=1        the log below, into a11y_log.txt in the program's folder (for a report)
  *                     a11y_cue_volume   the fight's cues (a11y_game.c: a transformation or the Ultimate Blast within
  *                                       reach), in percent: default 60, 0 turns them off
+ *                     a11y_key_foe1     the keys that say where the rival is, from player 1's and player 2's side, in a
+ *                     a11y_key_foe2     fight: how far, in which direction and how high (default F5 and F6)
+ *                     a11y_key_radar    switches the radar on and off (default F7): a short tone, repeated, that says
+ *                                       where the rival is (PortA11y_Ping); a11y_radar=1 has it on from the start
+ *                     a11y_radar_side   the player the radar follows, 1 or 2 (default 1)
+ *                     a11y_radar_volume the radar's tone, in percent: default 50, 0 turns it off
+ *                     a11y_radar_flip   1 swaps left and right, 2 ahead and behind: for a camera whose axes are the
+ *                                       other way round than a11y_game.c assumes (add them: 3 swaps both)
+ *                     a11y_subtitles    1 (default) reads the lines a voice also says (the guides', the story's)
+ *                     a11y_alerts       whose health is said at 50, 25 and 10 percent: 1 player 1, 2 player 2, 3 both
+ *                                       (default 3), 0 none
  *                     a11y_lang="pt"    the language to speak, a code of two or three letters (default: the
- *                                       system's preferred language)
+ *                                       game's, menu_lang, as its language select or F1 > UI chose it; without
+ *                                       one, the system's preferred language)
  *                     a11y_missing=1    out of English, adds each line said without a translation, once, to
  *                                       a11y_untranslated.txt in the program's folder (for whoever translates)
  *   $BT3_A11Y_LOG=<file>                writes what is said, one line each with the blank (tests without a screen
@@ -204,9 +216,13 @@ static PrismBackend *choose_backend(PrismContext *ctx) {
 
 static volatile int sOn; /* set once by the game's thread before the speaker starts; read by the render thread */
 static int sRepeatKey, sGaugeKey[2], sCueVolume;
+static int sFoeKey[2], sRadarKey, sRadarVolume;
 static int sTranslate;         /* the language is not English */
 static char sLang[4] = "en";   /* its code: two or three small letters */
+static int sLangPinned;        /* the language comes from a11y_lang or $BT3_A11Y_LANG, not from the game's */
 static int sFrame; /* blanks since the start (only for the log) */
+static SDL_AtomicInt sFoeAsk;  /* the rival's place asked for and not said yet: 1 + the player's side, 0 none */
+static SDL_AtomicInt sRadarPress; /* the radar's key pressed and not taken yet */
 static SDL_AtomicInt sAsk;   /* the gauges asked for and not said yet: 1 + the player's side, 0 none */
 static SDL_AtomicInt sFight; /* 1 while a fight is on with no menu over it (a11y_game.c says so every blank) */
 static float sTouchX = -1;   /* where a finger last touched the controller's touchpad, 0 left to 1 right (render
@@ -296,7 +312,9 @@ static int SDLCALL speaker(void *unused) {
  *
  * Either file may also have lines "~word<tab>words": in the game's own lines (not the labels) that whole word is
  * said as the words after the tab. A full stop at the word's end ("~Abbr.<tab>Abbreviation") is taken with the word
- * when one follows it. For a disc whose text abbreviates, or spells a name otherwise than the player wants. */
+ * when one follows it. The word's first letter is taken in either case ("~mod." takes "Mod." too, said "Modelo").
+ * For a disc whose text abbreviates, or spells a name otherwise than the player wants. With a11y_missing=1 the words
+ * of the game's lines that look shortened go to a11y_untranslated.txt as "~word.<tab>", to finish and keep. */
 
 typedef struct {
     uint64_t hash;
@@ -514,6 +532,18 @@ const char *PortA11y_Label(const char *label) {
     return sOn ? label_line(label, NULL) : label;
 }
 
+/* A text a window drew (gs/ui_a11y.cpp): the line the files have for it, as it is, or the text itself. It is the text
+   as drawn, so a '%' in it is a '%' and no conversion (label_line would not take "100% is"), and a text without a line
+   is not noted in a11y_untranslated.txt (most of them are numbers). */
+const char *PortA11y_Said(const char *text) {
+    const char *line;
+
+    if (!sOn || !sTranslate || text == NULL || text[0] == '\0' || (line = find_line(text, 0)) == NULL) {
+        return text;
+    }
+    return line;
+}
+
 /* The same for a label that some language says another way in this sense ("song": a feminine noun in Spanish). */
 const char *PortA11y_TrSense(const char *sense, const char *label) {
     return label_line(label, sense);
@@ -530,6 +560,9 @@ static FILE *open_missing(const char *base) {
         while (fgets(line, sizeof(line), fp) != NULL && sMissedCount < (int)(sizeof(sMissed) / sizeof(sMissed[0]))) {
             if (start && strlen(line) > 16 && line[16] == '\t') {
                 sMissed[sMissedCount++] = strtoull(line, NULL, 16);
+            } else if (start && line[0] == '~' && strchr(line, '\t') != NULL) {
+                *strchr(line, '\t') = '\0';
+                sMissed[sMissedCount++] = fnv1a(line);
             }
             start = strchr(line, '\n') != NULL;
         }
@@ -543,37 +576,100 @@ static int word_byte(char c) {
     return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (uint8_t)c >= 0x80;
 }
 
-/* The files' word replacements ("~word<tab>words") on `out` (n bytes, room for cap with the terminator); returns the
-   new length. A replacement that does not fit is left out. */
-static int own_words(char *out, int n, int cap) {
-    size_t from, to;
+/* `c` with the case of an ASCII letter turned the other way (any other byte as it is). */
+static char other_case(char c) {
+    return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') ? (char)(c ^ 0x20) : c;
+}
+
+/* One word replacement on `out` (n bytes, room for cap with the terminator), its word starting with `first` (the
+   file's own first letter, or the other case of it: then the words said start in that case too). Returns the new
+   length. A replacement that does not fit is left out. */
+static int own_word(char *out, int n, int cap, const A11yWord *w, char first) {
+    size_t from = strlen(w->from), to = strlen(w->to), take;
+    int upper = first != w->from[0];
     char *p;
+
+    for (p = strchr(out, first); p != NULL; p = strchr(p, first)) {
+        if ((p > out && word_byte(p[-1])) || strncmp(p + 1, w->from + 1, from - 1) != 0 || word_byte(p[from])) {
+            p++;
+            continue;
+        }
+        take = from + (w->dot && p[from] == '.');
+        if (n + (int)to - (int)take >= cap) {
+            break;
+        }
+        memmove(p + to, p + take, n - (size_t)(p - out) - take + 1);
+        memcpy(p, w->to, to);
+        if (upper) {
+            p[0] = other_case(p[0]);
+        }
+        n += (int)to - (int)take;
+        p += to;
+    }
+    return n;
+}
+
+/* The files' word replacements ("~word<tab>words") on `out`; returns the new length. A word is found with its first
+   letter in either case ("~mod." takes "Mod." too, said "Modelo"). */
+static int own_words(char *out, int n, int cap) {
     int k;
 
     if (cap <= 0) {
         return n;
     }
     for (k = 0; k < sWordCount; k++) {
-        to = strlen(sWords[k].to);
-        for (p = strstr(out, sWords[k].from); p != NULL; p = strstr(p, sWords[k].from)) {
-            from = strlen(sWords[k].from);
-            if ((p > out && word_byte(p[-1])) || word_byte(p[from])) {
-                p++;
-                continue;
-            }
-            if (sWords[k].dot && p[from] == '.') {
-                from++;
-            }
-            if (n + (int)to - (int)from >= cap) {
-                break;
-            }
-            memmove(p + to, p + from, n - (size_t)(p - out) - from + 1);
-            memcpy(p, sWords[k].to, to);
-            n += (int)to - (int)from;
-            p += to;
+        n = own_word(out, n, cap, &sWords[k], sWords[k].from[0]);
+        if (other_case(sWords[k].from[0]) != sWords[k].from[0]) {
+            n = own_word(out, n, cap, &sWords[k], other_case(sWords[k].from[0]));
         }
     }
     return n;
+}
+
+/* With a11y_missing=1: the words of one of the game's lines (`out`, after the replacements) that look shortened, put
+   in a11y_untranslated.txt once each as "~word.<tab>", to be finished with the whole word and kept in a11y_<code>.txt
+   or a11y_<code>_own.txt. Shortened: 2 to 12 bytes of letters and a full stop that is not a sentence's end, so one
+   with a small letter, a digit or ')' ',' ':' after it ("Introduc. personajes"), or the end of a short line with no
+   other stop ("Ver mod."). */
+static void note_short_words(const char *out) {
+    char word[16];
+    const char *p, *s, *q;
+    int len = (int)strlen(out), dots = 0, i;
+    uint64_t hash;
+
+    if (sMissing == NULL) {
+        return;
+    }
+    for (p = out; *p != '\0'; p++) {
+        dots += *p == '.' || *p == '!' || *p == '?';
+    }
+    for (p = out; (p = strchr(p, '.')) != NULL; p++) {
+        for (s = p; s > out && word_byte(s[-1]); s--) {
+        }
+        if (p - s < 2 || p - s > 12 || (s > out && (s[-1] == '.' || s[-1] == '-')) || p[1] == '.') {
+            continue;
+        }
+        for (q = p + 1; *q == ' '; q++) {
+        }
+        if (!(*q == '\0' ? len <= 40 && dots == 1 && q == p + 1
+                          : (*q >= 'a' && *q <= 'z') || (*q >= '0' && *q <= '9') || strchr("),:", *q) != NULL ||
+                                ((uint8_t)q[0] == 0xC3 && (uint8_t)q[1] >= 0xA0 && (uint8_t)q[1] <= 0xBF))) {
+            continue;
+        }
+        word[0] = '~';
+        memcpy(word + 1, s, (size_t)(p - s) + 1);
+        word[p - s + 2] = '\0';
+        hash = fnv1a(word);
+        SDL_LockMutex(sLock);
+        for (i = 0; i < sMissedCount && sMissed[i] != hash; i++) {
+        }
+        if (i == sMissedCount && sMissedCount < (int)(sizeof(sMissed) / sizeof(sMissed[0]))) {
+            sMissed[sMissedCount++] = hash;
+            fprintf(sMissing, "%s\t\n", word);
+            fflush(sMissing);
+        }
+        SDL_UnlockMutex(sLock);
+    }
 }
 
 /* The language from a code like "pt-BR" or "es_AR": its first letters, lowercase, at most three. The code becomes
@@ -616,6 +712,14 @@ static void start(void) {
     if (lang == NULL && code[0] != '\0') {
         lang = code;
     }
+    sLangPinned = lang != NULL;
+    if (lang == NULL && (lang = getenv("BT3_MENU_LANG")) != NULL && lang[0] == '\0') {
+        lang = NULL;
+    }
+    if (lang == NULL) { /* the game's language (gs/menu_translation.c), the one its text is in */
+        Port_SettingText("menu_lang", "", code, sizeof(code));
+        lang = code[0] != '\0' ? code : NULL;
+    }
     if (lang != NULL) {
         set_lang(lang);
     } else if ((loc = SDL_GetPreferredLocales(&n)) != NULL) {
@@ -638,6 +742,11 @@ static void start(void) {
     sGaugeKey[1] = Port_Setting("a11y_key_gauges2", SDL_SCANCODE_F4);
     sCueVolume = Port_Setting("a11y_cue_volume", 60);
     sCueVolume = sCueVolume < 0 ? 0 : sCueVolume > 100 ? 100 : sCueVolume;
+    sFoeKey[0] = Port_Setting("a11y_key_foe1", SDL_SCANCODE_F5);
+    sFoeKey[1] = Port_Setting("a11y_key_foe2", SDL_SCANCODE_F6);
+    sRadarKey = Port_Setting("a11y_key_radar", SDL_SCANCODE_F7);
+    sRadarVolume = Port_Setting("a11y_radar_volume", 50);
+    sRadarVolume = sRadarVolume < 0 ? 0 : sRadarVolume > 100 ? 100 : sRadarVolume;
     sLock = SDL_CreateMutex();
     sWake = SDL_CreateCondition();
     if (sLock == NULL || sWake == NULL || SDL_CreateThread(speaker, "a11y", NULL) == NULL) {
@@ -645,6 +754,33 @@ static void start(void) {
         return;
     }
     sOn = 1;
+}
+
+/* The game's language select (src/menu/port_language.c) chose `locale`: the reader speaks it from now on, unless
+   a11y_lang or $BT3_A11Y_LANG says which. The lines of the language before stay in memory (a label the render
+   thread is drawing may still point into them); while the new ones are read, labels are said in English. */
+void PortA11y_LanguageChosen(const char *locale) {
+    char before[sizeof(sLang)];
+
+    if (!sOn || sLangPinned || locale == NULL || locale[0] == '\0') {
+        return;
+    }
+    memcpy(before, sLang, sizeof(before));
+    set_lang(locale);
+    if (strcmp(before, sLang) == 0) {
+        return;
+    }
+    SDL_LockMutex(sLock);
+    __atomic_store_n(&sTranslate, 0, __ATOMIC_SEQ_CST);
+    sLines = NULL; /* (not freed: see above) */
+    sLineCount = 0;
+    sWords = NULL;
+    sWordCount = 0;
+    if (strcmp(sLang, "en") != 0) {
+        load_lines();
+        __atomic_store_n(&sTranslate, 1, __ATOMIC_SEQ_CST);
+    }
+    SDL_UnlockMutex(sLock);
 }
 
 /* Once per blank, before anything is said in it: 1 while the accessibility is on. The first call starts it. */
@@ -732,6 +868,10 @@ void PortA11y_Event(const SDL_Event *ev) {
             PortA11y_Repeat();
         } else if ((int)ev->key.scancode == sGaugeKey[0] || (int)ev->key.scancode == sGaugeKey[1]) {
             SDL_SetAtomicInt(&sAsk, (int)ev->key.scancode == sGaugeKey[0] ? 1 : 2);
+        } else if ((int)ev->key.scancode == sFoeKey[0] || (int)ev->key.scancode == sFoeKey[1]) {
+            SDL_SetAtomicInt(&sFoeAsk, (int)ev->key.scancode == sFoeKey[0] ? 1 : 2);
+        } else if ((int)ev->key.scancode == sRadarKey) {
+            SDL_SetAtomicInt(&sRadarPress, 1);
         }
     } else if (ev->type == SDL_EVENT_GAMEPAD_BUTTON_DOWN && ev->gbutton.button == SDL_GAMEPAD_BUTTON_TOUCHPAD) {
         side = sTouchX >= 0.5f ? 1 : 0;
@@ -760,6 +900,27 @@ int PortA11y_GaugesAsked(int fight) {
         ask = 1 + (sFrame / every & 1);
     }
     return ask;
+}
+
+/* For a11y_game.c, once per blank: the rival's place asked for since the last call (1 + the player's side whose
+   view it is told from, 0 none). BT3_A11Y_FOE=<n> asks every n blanks, player 1's and player 2's in turn (tests). */
+int PortA11y_FoeAsked(void) {
+    static int every = -1;
+    int ask;
+
+    if (every < 0) {
+        every = getenv("BT3_A11Y_FOE") != NULL ? atoi(getenv("BT3_A11Y_FOE")) : 0;
+    }
+    ask = SDL_SetAtomicInt(&sFoeAsk, 0);
+    if (ask == 0 && every > 0 && sFrame % every == 0) {
+        ask = 1 + (sFrame / every & 1);
+    }
+    return ask;
+}
+
+/* 1 once for each press of the radar's key. */
+int PortA11y_RadarPressed(void) {
+    return SDL_SetAtomicInt(&sRadarPress, 0);
 }
 
 /* ---- the fight's cues ---- */
@@ -825,17 +986,14 @@ static int cue_pcm(int side, int kind, int16_t *out) {
 
 /* A cue for a11y_game.c (the game's thread), made here, not one of the game's sounds: kind 0, one transformation
    more can be taken; kind 1, the Ultimate Blast can be fired. Two at the same time sound one after the other. */
-void PortA11y_Cue(int side, int kind) {
-    static int16_t buf[CUE_MAX * 2];
+/* The stream the cues and the radar's tone are played on, made when first needed (1: there is one). */
+static int cue_stream(void) {
     SDL_AudioDeviceID dev;
     SDL_AudioSpec spec;
 
-    if (!sOn || sCueVolume <= 0 || (unsigned)kind > 1) {
-        return;
-    }
     if (sCue == NULL && !sCueTried) {
         if ((dev = Port_AudioDevice()) == 0) {
-            return; /* (no sound device, or none yet) */
+            return 0; /* (no sound device, or none yet) */
         }
         sCueTried = 1;
         spec.format = SDL_AUDIO_S16;
@@ -846,9 +1004,52 @@ void PortA11y_Cue(int side, int kind) {
             sCue = NULL;
         }
     }
-    if (sCue != NULL) {
+    return sCue != NULL;
+}
+
+void PortA11y_Cue(int side, int kind) {
+    static int16_t buf[CUE_MAX * 2];
+
+    if (!sOn || sCueVolume <= 0 || (unsigned)kind > 1) {
+        return;
+    }
+    if (cue_stream()) {
         SDL_PutAudioStreamData(sCue, buf, cue_pcm(side, kind, buf) * 4);
     }
+}
+
+#define PING_LEN (CUE_RATE * 70 / 1000) /* the radar's tone: 70 ms */
+
+/* The radar's tone (a11y_game.c, fight_radar), made here like the cues, not one of the game's sounds. `pan` is
+   -1 (the rival is on the left) to 1 (on the right), `closeness` 0 (far) to 1 (touching) and sets the loudness,
+   `freq` is the pitch in Hz (a11y_game.c raises it when the rival is above and lowers it when it is below), and
+   `behind` gives the tone a buzzing edge in place of a pure one. Equal power between the two sides. A tone is left
+   out while more than 300 ms of sound are waiting, so that a slow device does not build up a delay. */
+void PortA11y_Ping(float pan, float closeness, float freq, int behind) {
+    static int16_t buf[PING_LEN * 2];
+    float gain, left, right, phase = 0.0f, env, s;
+    int i;
+
+    if (!sOn || sRadarVolume <= 0 || !cue_stream() || SDL_GetAudioStreamQueued(sCue) > CUE_RATE * 4 * 300 / 1000) {
+        return;
+    }
+    pan = pan < -1.0f ? -1.0f : pan > 1.0f ? 1.0f : pan;
+    closeness = closeness < 0.0f ? 0.0f : closeness > 1.0f ? 1.0f : closeness;
+    freq = freq < 100.0f ? 100.0f : freq > 2000.0f ? 2000.0f : freq;
+    gain = 0.3f * (float)sRadarVolume / 100.0f * (0.3f + 0.7f * closeness);
+    left = cosf((pan + 1.0f) * 0.7853982f); /* (pi / 4) */
+    right = sinf((pan + 1.0f) * 0.7853982f);
+    for (i = 0; i < PING_LEN; i++) {
+        phase += CUE_TAU * freq / CUE_RATE;
+        phase -= phase > CUE_TAU ? CUE_TAU : 0.0f;
+        s = behind ? 0.6f * sinf(phase) + 0.3f * sinf(2.0f * phase) + 0.2f * sinf(3.0f * phase) : sinf(phase);
+        /* in over 5 ms, then a straight fall to nothing */
+        env = i < CUE_EDGE ? (float)i / CUE_EDGE : (float)(PING_LEN - i) / (PING_LEN - CUE_EDGE);
+        s *= env * gain;
+        buf[i * 2] = (int16_t)(s * left * 32767.0f);
+        buf[i * 2 + 1] = (int16_t)(s * right * 32767.0f);
+    }
+    SDL_PutAudioStreamData(sCue, buf, PING_LEN * 4);
 }
 
 /* One of the game's strings (UTF-16 in the machine's order, U+FEFF first, '\n' between lines) as UTF-8 on one
@@ -897,5 +1098,7 @@ int PortA11y_Utf8(char *out, int cap, const uint16_t *str) {
     if (cap > 0) {
         out[n] = '\0';
     }
-    return own_words(out, translated_line(out, cap, n), cap);
+    n = own_words(out, translated_line(out, cap, n), cap);
+    note_short_words(out);
+    return n;
 }

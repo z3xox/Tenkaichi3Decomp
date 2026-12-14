@@ -12,6 +12,7 @@ extern int gPortOverlayOpen;
 extern void PortA11y_Say(const char *text, int flags);
 extern void MenuText_BootLanguageChosen(void);
 extern void Ui_LanguageChosen(const char *locale);
+extern void PortA11y_LanguageChosen(const char *locale); /* port/src/gs/a11y.c: the screen reader speaks it too */
 extern void Port_SettingText(const char *name, const char *def, char *out, int size);
 
 #define LANGUAGE_MAX 256
@@ -196,5 +197,6 @@ void PortLanguage_Run(void) {
     MenuTranslation_SaveChoice(sLanguage[choice].locale);
     MenuText_BootLanguageChosen();
     Ui_LanguageChosen(sLanguage[choice].locale);
+    PortA11y_LanguageChosen(sLanguage[choice].locale);
 }
 #endif

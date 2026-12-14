@@ -1245,10 +1245,17 @@ s32 DcList_CheckLeave(DcList *list) {
 }
 
 /* Runs the saved-character list (progress mode 55) with its own frame loop; the work is on the stack. */
+#ifdef PORT
+DcList *gPortDcList = NULL; /* PC build: the screen reader (port/src/a11y_game.c) reads the cursor through this */
+#endif
+
 s32 DcList_Run(s32 section) {
     DcList list;
 
     memset(&list, 0, sizeof(DcList));
+#ifdef PORT
+    gPortDcList = &list;
+#endif
     DcList_Reset(&list);
     list.section = section;
     DcList_Init(&list);
@@ -1270,6 +1277,9 @@ s32 DcList_Run(s32 section) {
         DcList_Input(&list);
         DcList_UpdateFace(&list);
     }
+#ifdef PORT
+    gPortDcList = NULL;
+#endif
     DcList_Term(&list);
     Dma_ResetBuffers();
     return list.result;

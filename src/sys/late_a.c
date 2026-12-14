@@ -846,10 +846,17 @@ s32 Shen_UpdateExit(ShenWork *work) {
  * Shen_UpdateExit and, while that returns 0, Shen_Update. Leaves when the fade-out started by the end of the
  * backdrop is complete.
  */
+#ifdef PORT
+ShenWork *gPortShen = NULL; /* PC build: the screen reader (port/src/a11y_game.c) reads the wish list through this */
+#endif
+
 s32 Shen_Run(s32 section) {
     ShenWork work;
 
     memset(&work, 0, sizeof(ShenWork));
+#ifdef PORT
+    gPortShen = &work;
+#endif
     Shen_Init(&work, section);
     ColorFade_StartIn(0, 0, 0, 20);
     for (;;) {
@@ -868,6 +875,9 @@ s32 Shen_Run(s32 section) {
         }
         Shen_Update(&work);
     }
+#ifdef PORT
+    gPortShen = NULL;
+#endif
     Shen_Term(&work);
     Dma_ResetBuffers();
     return work.result;

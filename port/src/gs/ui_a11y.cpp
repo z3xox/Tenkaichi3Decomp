@@ -28,6 +28,7 @@
 
 extern "C" void PortA11y_Say(const char *text, int flags); // gs/a11y.c
 extern "C" const char *PortA11y_Label(const char *label);
+extern "C" const char *PortA11y_Said(const char *text); // the text a window drew, in the language's words if it has them
 #define A11Y_INTERRUPT 1 // (gs/a11y.c)
 
 // What was drawn of the focused item in one frame.
@@ -101,6 +102,16 @@ static void shown(char *out, size_t cap, const char *label) {
     out[n] = '\0';
 }
 
+// Out of English a11y_<code>.txt may give the text drawn in the language's words (the speech only: the window is drawn
+// as it is). A text without a line there is said as it is.
+static void retr(char *buf, size_t cap) {
+    const char *t = PortA11y_Said(buf);
+
+    if (t != buf && t[0] != '\0') {
+        snprintf(buf, cap, "%s", t);
+    }
+}
+
 static bool same_line(const ImRect &a, const ImRect &b) {
     return a.Min.y < b.Max.y && b.Min.y < a.Max.y;
 }
@@ -141,6 +152,7 @@ void ImGuiTestEngineHook_ItemInfo(ImGuiContext *ctx, ImGuiID id, const char *lab
     bool tab = bar != NULL && ImGui::TabBarFindTabByID(bar, id) != NULL;
     if (tab && bar->SelectedTabId == id && ctx->NavWindow != NULL && ctx->CurrentWindow->RootWindow == ctx->NavWindow->RootWindow) {
         shown(sTab, sizeof(sTab), label); // (the focused window's tab bar: its tab that is open)
+        retr(sTab, sizeof(sTab));
     }
     if (tab && id == ctx->NavId && sNow.id == 0) { // (a tab says its label before it is added: it starts here)
         sNow.id = id;
@@ -154,6 +166,7 @@ void ImGuiTestEngineHook_ItemInfo(ImGuiContext *ctx, ImGuiID id, const char *lab
     sNow.tab = tab;
     sNow.tabSelected = tab && bar->SelectedTabId == id;
     shown(sNow.label, sizeof(sNow.label), label);
+    retr(sNow.label, sizeof(sNow.label));
     sAfterOpen = true; // (a text beside it, before the next item, belongs to it: "per press", a unit)
 }
 
@@ -175,6 +188,18 @@ void ImGuiA11yHook_Text(const char *begin, const char *end) {
     ImGuiWindow *window = g.CurrentWindow;
     if (!g.WithinFrameScope || window == NULL) {
         return;
+    }
+    char said[2048]; // the text in the language's words, when a11y_<code>.txt has them
+    {
+        size_t n = end != NULL ? (size_t)(end - begin) : strlen(begin);
+
+        if (n < sizeof(said)) {
+            memcpy(said, begin, n);
+            said[n] = '\0';
+            retr(said, sizeof(said));
+            begin = said;
+            end = NULL;
+        }
     }
     if (window->Flags & ImGuiWindowFlags_Tooltip) {
         add(sTip, sizeof(sTip), begin, end, "\n");
@@ -360,7 +385,7 @@ extern "C" void UiA11y_End(void) {
         snprintf(sSaidTab, sizeof(sSaidTab), "%s", sTab);
         if (!(sNow.tab && sNow.id == sSaidId)) { // (the focused tab says "selected" itself)
             char tab[200];
-            snprintf(tab, sizeof(tab), PortA11y_Label("%s tab"), sTab);
+            snprintf(tab, sizeof(tab), PortA11y_Label("%s tab"), PortA11y_Label(sTab));
             add(line, sizeof(line), tab, NULL, ", ");
         }
     }

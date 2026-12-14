@@ -112,14 +112,30 @@ void Logo_Show(u32 *pack, s32 section, s32 frames, s32 fade, s32 skip, s32 inBla
     Dma_ResetBuffers();
 }
 
+#ifdef PORT
+/* PC build: what the boot screens show, for the screen reader (port/src/a11y_game.c): 1..6 the logo picture being
+   shown, 10 the copyright page (Title_Run), 0 neither. */
+int gPortBootScreen = 0;
+#define PORT_BOOT_SCREEN(n) (gPortBootScreen = (n))
+#else
+#define PORT_BOOT_SCREEN(n) ((void)0)
+#endif
+
 /* The six boot pictures in order: sections 6, 7, 8, 3, 4, 5 of the unpacked pack, 120 frames each. */
 void Logo_ShowAll(u32 *pack) {
+    PORT_BOOT_SCREEN(1);
     Logo_Show(pack, 6, 0x78, 0x3C, LOGO_SKIP_ANY, 1, 0, 0);
+    PORT_BOOT_SCREEN(2);
     Logo_Show(pack, 7, 0x78, 0x3C, LOGO_SKIP_ANY, 0, 0, 0);
+    PORT_BOOT_SCREEN(3);
     Logo_Show(pack, 8, 0x78, 0x3C, LOGO_SKIP_ANY, 0, 0, 0);
+    PORT_BOOT_SCREEN(4);
     Logo_Show(pack, 3, 0x78, 0x3C, LOGO_SKIP_ANY, 0, 0, 0);
+    PORT_BOOT_SCREEN(5);
     Logo_Show(pack, 4, 0x78, 0x3C, LOGO_SKIP_ANY, 0, 0, 0);
+    PORT_BOOT_SCREEN(6);
     Logo_Show(pack, 5, 0x78, 0x3C, LOGO_SKIP_NONE, 0, 1, 0);
+    PORT_BOOT_SCREEN(0);
 }
 
 /* If partition `pt` is not loaded yet, shows the loading screen until it is. */

@@ -1942,6 +1942,26 @@ static char *sTbNetLines[] = {
     "No room with that code, or the matchmaking service does not take spectators yet. (Codes last ten minutes; a host on 0.1.38.7 or older gives its room up when the match begins.)",
     "The matchmaking service could not be reached (is the network up?).",
     "Too many wrong codes from this address; try again in an hour.",
+    /* (the matchmaking's other answers: the search screen shows them, and the screen reader says them) */
+    "This computer's clock is wrong: set its date and time, then try again.",
+    "This computer's address could not be found (no network?).",
+    "Quick match needs an official release of the game.",
+    "Too many searches from this address; try again in a few minutes.",
+    "The matchmaking service does not know quick match yet.",
+    "The matchmaking service gave no answer.",
+    "The matchmaking service does not take lobbies yet. A lobby by address (a port) still works.",
+    "Room codes need an official release of the game. Playing by address still works.",
+    "Too many rooms from this address; try again in a few minutes.",
+    "The matchmaking service gave no room.",
+    "Nobody joined: the room code has run out. Host again for a new one.",
+    "Room codes need an official release of the game. Watching by address still works.",
+    "The matchmaking service does not take spectators yet. Watching by address still works.",
+    "The host's game is a different version: both players need the same release.",
+    "Someone has already joined that room.",
+    "No room with that code (codes last ten minutes).",
+    "Too many wrong codes from this address, or too many joining that lobby at once; try again soon.",
+    "The lobby's room code has run out (the matchmaking service no longer knows it). Members by address can still come.",
+    "The matchmaking could not be started.",
 };
 #define TB_LOBBY_NAMED 11
 static char *sTbLobbyNamed[TB_LOBBY_NAMED] = {"%s joined the lobby", "%s left the lobby", "%s was removed from the lobby", "%s lost the connection to the lobby",
@@ -3040,6 +3060,10 @@ static u16 *Tb_LobbyBox(void) {
 }
 
 static void Tb_KeyFocus(char *out, s32 rows, char (*keys)[KEY_COLS + 1], const TbKeyBtn *b, s32 nb);
+/* A piece of what the screen reader says, in its language (port/src/gs/a11y.c: the line of a11y_<code>.txt for it,
+   or itself). */
+extern const char *PortA11y_Label(const char *label);
+#define TB_TR(s) PortA11y_Label(s)
 /* What the screen reader says the lobby's cursor is on (Tb_Speak). */
 static void Tb_LobbyFocus(char *focus, char *now) {
     static char part[64];
@@ -3047,7 +3071,7 @@ static void Tb_LobbyFocus(char *focus, char *now) {
     s32 i = sTb->lbPlace;
 
     if (v->state == 1) {
-        Ps_Copy(focus, v->owner ? "Opening the lobby" : "Joining the lobby", 160);
+        Ps_Copy(focus, TB_TR(v->owner ? "Opening the lobby" : "Joining the lobby"), 160);
     } else if (v->state == 3) {
         if (v->error[0] != 0) {
             Tb_LobbyLine(focus, 160, v->error);
@@ -3058,42 +3082,42 @@ static void Tb_LobbyFocus(char *focus, char *now) {
         Tb_KeyFocus(focus, NAME_ROWS, sTbNameKeys[sTb->lower], sTbNameBtn, 4);
         Ps_Copy(now, sTb->chat, 40);
     } else if (sTb->lbPop == LB_POP_LEAVE) {
-        Ps_Copy(focus, v->owner ? "Close the lobby? " : "Leave the lobby? ", 160);
-        Ps_Cat(focus, Tb_LobbyPopItem(sTb->lbPopCur), 160);
+        Ps_Copy(focus, TB_TR(v->owner ? "Close the lobby? " : "Leave the lobby? "), 160);
+        Ps_Cat(focus, TB_TR(Tb_LobbyPopItem(sTb->lbPopCur)), 160);
     } else if (sTb->lbPop == LB_POP_CALLOFF) {
-        Ps_Copy(focus, "Call off the tournament? ", 160);
-        Ps_Cat(focus, Tb_LobbyPopItem(sTb->lbPopCur), 160);
+        Ps_Copy(focus, TB_TR("Call off the tournament? "), 160);
+        Ps_Cat(focus, TB_TR(Tb_LobbyPopItem(sTb->lbPopCur)), 160);
     } else if (sTb->lbPop == LB_POP_MEMBER) {
         Ps_Copy(focus, v->name[sTb->lbPopPlace], 160);
         Ps_Cat(focus, ": ", 160);
-        Ps_Cat(focus, Tb_LobbyPopItem(sTb->lbPopCur), 160);
+        Ps_Cat(focus, TB_TR(Tb_LobbyPopItem(sTb->lbPopCur)), 160);
     } else if (sTb->lbCol == 0) {
         if (i < v->entrants) {
-            sprintf(part, Tb_Fmt("Player %d"), (int)(i + 1));
+            sprintf(part, TB_TR("Player %d"), (int)(i + 1));
         } else {
-            sprintf(part, Tb_Fmt("Spectator %d"), (int)(i - v->entrants + 1));
+            sprintf(part, TB_TR("Spectator %d"), (int)(i - v->entrants + 1));
         }
-        Ps_Copy(focus, sTb->lbPicked >= 0 ? "Move to " : "", 160);
+        Ps_Copy(focus, sTb->lbPicked >= 0 ? TB_TR("Move to ") : "", 160);
         Ps_Cat(focus, part, 160);
         Ps_Cat(focus, ": ", 160);
         if (v->taken[i]) {
             Ps_Cat(focus, v->name[i], 160);
         } else {
-            Ps_Cat(focus, "empty", 160);
+            Ps_Cat(focus, TB_TR("empty"), 160);
         }
         if (v->taken[i] && v->isOwner[i]) {
-            Ps_Cat(focus, ", owner", 160);
+            Ps_Cat(focus, TB_TR(", owner"), 160);
         }
         if (v->taken[i] && v->ready[i]) {
-            Ps_Cat(focus, ", ready", 160);
+            Ps_Cat(focus, TB_TR(", ready"), 160);
         }
     } else if (sTb->lbRight < LB_BTN) {
-        Ps_Copy(focus, Tb_RuleName(sTb->lbRight), 160); /* (the row's: Tb_RuleValue takes the row too) */
+        Ps_Copy(focus, TB_TR(Tb_RuleName(sTb->lbRight)), 160); /* (the row's: Tb_RuleValue takes the row too) */
         Ps_Cat(focus, ": ", 160);
         Tb_RuleValue(part, sTb->lbRight);
-        Ps_Cat(focus, part, 160);
+        Ps_Cat(focus, TB_TR(part), 160);
     } else {
-        Ps_Copy(focus, Tb_LobbyActName(Tb_LobbyAct(sTb->lbRight - LB_BTN)), 160);
+        Ps_Copy(focus, TB_TR(Tb_LobbyActName(Tb_LobbyAct(sTb->lbRight - LB_BTN))), 160);
     }
 }
 
@@ -3546,8 +3570,12 @@ static char *Tb_BracketHelp(void) {
 static void Tb_BracketFocus(char *focus) {
     s32 act = Tb_BracketAct(sTb->brCur);
 
-    Ps_Copy(focus, act == BR_ACT_PICK_A || act == BR_ACT_PICK_B ? "Choose the winner: " : "", 160);
-    Ps_Cat(focus, Tb_BracketActName(act), 160);
+    if (act == BR_ACT_PICK_A || act == BR_ACT_PICK_B) { /* (a name: not translated) */
+        Ps_Copy(focus, TB_TR("Choose the winner: "), 160);
+        Ps_Cat(focus, Tb_BracketActName(act), 160);
+    } else {
+        Ps_Copy(focus, TB_TR(Tb_BracketActName(act)), 160);
+    }
 }
 
 /* What the hosts say in the box at the foot of the screen (two lines at most). */
@@ -3639,7 +3667,7 @@ static void Tb_KeyFocus(char *out, s32 rows, char (*keys)[KEY_COLS + 1], const T
     }
     for (k = 0; k < nb; k++) {
         if (sTb->keyRow == rows + b[k].row && sTb->keyCol >= b[k].c0 && sTb->keyCol <= b[k].c1) {
-            Ps_Copy(out, b[k].label, 32);
+            Ps_Copy(out, TB_TR(b[k].label), 32);
         }
     }
 }
@@ -3662,17 +3690,21 @@ static void Tb_Speak(void) {
     now[0] = 0;
     switch (sTb->mode) {
     case TB_HUB:
-        Ps_Copy(focus, sTbHubName[sTb->hubCur], 160);
+        Ps_Copy(focus, TB_TR(sTbHubName[sTb->hubCur]), 160);
         if (!sTbHubReady[sTb->hubCur]) {
-            Ps_Cat(focus, ", soon", 160);
+            Ps_Cat(focus, TB_TR(", soon"), 160);
         }
         break;
     case TB_CREATE: {
-        Ps_Copy(focus, sTbCreateLabel[sTb->crCur], 160);
-        Tb_CreateValue(part, sTb->crCur);
+        Ps_Copy(focus, TB_TR(sTbCreateLabel[sTb->crCur]), 160);
+        if (sTb->crCur == CR_ADDR) {
+            sprintf(part, TB_TR("PORT %d"), (int)sTb->port);
+        } else {
+            Tb_CreateValue(part, sTb->crCur);
+        }
         if (part[0] != 0) {
             Ps_Cat(focus, ": ", 160);
-            Ps_Cat(focus, part, 160);
+            Ps_Cat(focus, TB_TR(part), 160);
         }
         break;
     }
@@ -3690,42 +3722,42 @@ static void Tb_Speak(void) {
         break;
     case TB_WAIT:
         if (sTb->found) {
-            Ps_Copy(focus, "Your rival is here! The match begins.", 160);
+            Ps_Copy(focus, TB_TR("Your rival is here! The match begins."), 160);
             if (Port_LobbyRivalRegion()[0] != 0) {
-                Ps_Cat(focus, " Your rival is from ", 160);
-                Ps_Cat(focus, (char *)Port_LobbyRivalRegion(), 160);
+                Ps_Cat(focus, TB_TR(" Your rival is from "), 160);
+                Ps_Cat(focus, TB_TR(Port_LobbyRivalRegion()), 160);
             }
         } else if (sTb->host == 2) {
-            Ps_Copy(focus, sTb->queue ? "Quick match, teams: searching" : "Quick match, one on one: searching", 160);
+            Ps_Copy(focus, TB_TR(sTb->queue ? "Quick match, teams: searching" : "Quick match, one on one: searching"), 160);
         } else {
-            Ps_Copy(focus, "Joining lobby ", 160);
+            Ps_Copy(focus, TB_TR("Joining lobby "), 160);
             Tb_Spell(part, sTb->code, 64);
             Ps_Cat(focus, part, 160);
         }
         break;
     case TB_QUICK:
         if (sTb->qkCur == 0) {
-            Ps_Copy(focus, sTb->queue ? "Battle: teams" : "Battle: one on one", 160);
+            Ps_Copy(focus, TB_TR(sTb->queue ? "Battle: teams" : "Battle: one on one"), 160);
         } else if (sTb->qkCur == 1) {
-            Ps_Copy(focus, "Region: ", 160);
-            Ps_Cat(focus, sTbRegionName[sTb->region], 160);
+            Ps_Copy(focus, TB_TR("Region: "), 160);
+            Ps_Cat(focus, TB_TR(sTbRegionName[sTb->region]), 160);
         } else {
-            Ps_Copy(focus, "Search", 160);
+            Ps_Copy(focus, TB_TR("Search"), 160);
         }
         break;
     case TB_SPAR:
         if (sTb->spCur == 0) {
-            Ps_Copy(focus, "You: ", 160);
+            Ps_Copy(focus, TB_TR("You: "), 160);
             Ps_Cat(focus, Tb_Fighter(sTb->spMe), 160);
         } else if (sTb->spCur == 1) {
-            Ps_Copy(focus, "Partner: ", 160);
+            Ps_Copy(focus, TB_TR("Partner: "), 160);
             Ps_Cat(focus, Tb_Fighter(sTb->spFoe), 160);
         } else {
-            Ps_Copy(focus, "Start training", 160);
+            Ps_Copy(focus, TB_TR("Start training"), 160);
         }
         break;
     case TB_BLOCK:
-        Ps_Copy(focus, "No quick match. Quick match needs the original disc's data; with friends, both need the same data.", 160);
+        Ps_Copy(focus, TB_TR("No quick match. Quick match needs the original disc's data; with friends, both need the same data."), 160);
         break;
     case TB_LOBBY:
         Tb_LobbyFocus(focus, now);
@@ -3734,7 +3766,7 @@ static void Tb_Speak(void) {
         Tb_BracketFocus(focus);
         break;
     default:
-        Ps_Copy(focus, "Name: ", 160);
+        Ps_Copy(focus, TB_TR("Name: "), 160);
         Ps_Cat(focus, (char *)Port_NetNameGet(), 160);
         break;
     }
@@ -3742,7 +3774,7 @@ static void Tb_Speak(void) {
         static char line[224];
 
         mode = sTb->mode;
-        Ps_Copy(line, sTbTitle[mode], 224);
+        Ps_Copy(line, TB_TR(sTbTitle[mode]), 224);
         Ps_Cat(line, ". ", 224);
         Ps_Cat(line, focus, 224);
         PortA11y_Say(line, TB_SAY_INTERRUPT);
@@ -3757,12 +3789,12 @@ static void Tb_Speak(void) {
         }
         if (now[k] != typed[k]) { /* the code or the name typed so far */
             Ps_Copy(typed, now, 40);
-            Ps_Copy(line, sTb->mode == TB_JOIN ? "Code: " : sTb->mode == TB_ADDR ? "Address: " : sTb->mode == TB_LOBBY ? "Chat: " : "Name: ", 256);
+            Ps_Copy(line, TB_TR(sTb->mode == TB_JOIN ? "Code: " : sTb->mode == TB_ADDR ? "Address: " : sTb->mode == TB_LOBBY ? "Chat: " : "Name: "), 256);
             if (sTb->mode == TB_JOIN) {
                 Tb_Spell(part, now, 64);
-                Ps_Cat(line, now[0] != 0 ? part : "empty", 256);
+                Ps_Cat(line, now[0] != 0 ? part : TB_TR("empty"), 256);
             } else {
-                Ps_Cat(line, now[0] != 0 ? now : "empty", 256);
+                Ps_Cat(line, now[0] != 0 ? now : TB_TR("empty"), 256);
             }
         }
         for (k = 0; focus[k] == said[k] && focus[k] != 0; k++) {
@@ -3779,7 +3811,7 @@ static void Tb_Speak(void) {
         }
     }
     if (sTb->note > 0 && !noted) { /* a note (copied, a code that did not work ...) */
-        PortA11y_Say(sTb->noteLine, 0);
+        PortA11y_Say(TB_TR(sTb->noteLine), 0);
     }
     {   /* the lobby: what happened (who came, the chat) as it comes */
         static unsigned heard;
