@@ -644,6 +644,7 @@ static bool pad_pressed(ImGuiKey key) {
 
 extern "C" void PortA11y_Say(const char *text, int flags);
 extern "C" const char *PortA11y_Label(const char *label);
+extern "C" void PortA11y_ReadingSet(int menuGuides, int storySubtitles); // a11y_game.c: the UI tab's screen reader rows
 static void say_quit_button(int which, int flags);
 
 int Ui_QuitAsk(void) {
@@ -1954,6 +1955,24 @@ static void ui_tab(PortVideo &v) {
         font_picker("Form font", sPanelFont[1], "The form under the portrait. The game's fonts, as for the Menu font.\n"
                                                 "Default: the first of the list.");
     }
+    // the screen reader (a11y_game.c): which of the lines a voice also says it reads, taken at once
+    ImGui::Separator();
+    bool guides = Port_Setting("a11y_menu_guides", 1) != 0;
+    bool story = Port_Setting("a11y_story_subtitles", 1) != 0;
+    if (ImGui::Checkbox("Screen reader: read the menu voice lines", &guides)) {
+        Port_SettingSave("a11y_menu_guides", guides);
+        Port_SettingsWrite();
+        PortA11y_ReadingSet(guides, story);
+    }
+    ImGui::SetItemTooltip("The lines the menus' voice says as the cursor moves (\"In the World Tour mode, ...\").\n"
+                          "Off: they are left to the voice.");
+    if (ImGui::Checkbox("Screen reader: read the story and fight voice lines", &story)) {
+        Port_SettingSave("a11y_story_subtitles", story);
+        Port_SettingsWrite();
+        PortA11y_ReadingSet(guides, story);
+    }
+    ImGui::SetItemTooltip("The lines a voice says in a fight: the story's scenes and the fighters' talk.\n"
+                          "Off: they are left to the voice.");
 }
 
 extern "C" int gPortMusicFollows; // snd_adx.c: 1 = looping music is sped up or slowed down with the game

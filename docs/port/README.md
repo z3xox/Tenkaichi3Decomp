@@ -3088,7 +3088,11 @@ Settings (`bt3_settings.txt`; none of them in the settings window):
 | `a11y_key_gauges1`, `a11y_key_gauges2` | the keys for player 1's and player 2's gauges (default F3, F4) |
 | `a11y_cue_volume` | the two cues, percent (default 60; 0: none) |
 | `a11y_subtitles` | 1 (default): the lines a voice also says (the main menu guides', the story's) are read as subtitles; 0: left to the voice |
-| `a11y_alerts` | whose health is said by itself at 50, 25 and 10 percent: 1 player 1, 2 player 2, 3 both (default), 0 none |
+| `a11y_menu_guides` | 1 (default): with `a11y_subtitles`, the guide's lines in the menus (the voice that talks as the cursor moves: "In the World Tour mode, ...") are read too; 0: only those are left to the voice, the story's and the fights' are still read. Also in the settings window (F1, or START + SELECT), UI tab: "Screen reader: read the menu voice lines", taken at once |
+| `a11y_story_subtitles` | 1 (default): with `a11y_subtitles`, the lines a voice says in a fight (the story's scenes, the fighters' talk) are read too; 0: only those are left to the voice. Also in the settings window, UI tab: "Screen reader: read the story and fight voice lines", taken at once |
+| `a11y_alerts` | whose health is said by itself at 50, 25 and 10 percent: 1 player 1, 2 player 2, 3 both (default), 0 none; add 4 for player 1's ki at each whole bar, 8 for player 2's (15: everything) |
+| `a11y_alerts_step` | 0 (default): the health levels above; 5 to 50: the health is said instead at every step of that many percent, down and up |
+| `menu_left_stick` | 1: the left stick moves the cursor in the menus as the d-pad does; 0 (default): as on the console. Never online |
 | `a11y_key_foe1`, `a11y_key_foe2` | the keys that say where the rival is from player 1's and player 2's side: how far, in which direction, how high (default F5, F6) |
 | `a11y_key_radar`, `a11y_radar` | the key that switches the radar on and off (default F7), and whether it starts on (default 0) |
 | `a11y_radar_side`, `a11y_radar_volume` | the player the radar follows, 1 or 2 (default 1); the tone's volume, percent (default 50; 0: none) |
@@ -3185,6 +3189,17 @@ They only read the game's state, like the rest of it: nothing is written, no ran
   the bar, once for each level; the last cuts what is being said. After a recovery (more than 5 percent above the
   level) it is told again on the next fall, so health that wavers around a line does not repeat. A fighter that comes
   in (the next of a team, a new fight) starts silently from where its health is. `a11y_alerts` chooses whose.
+  With `a11y_alerts_step` (5 to 50) the health is said at every step of that many percent of the whole instead, down
+  and up, once it has held 20 blanks: a gauge that moves on is said once, where it stops. The ki (`a11y_alerts` 4 and
+  8) is said the same way at each whole bar ("Player 1: ki 3 of 5").
+- **The left stick in the menus** (`src/sys/game_pad.c`, `menu_left_stick=1`): the left stick is also put in the
+  menus' button word as the d-pad, so a menu can be gone through without moving the thumb; a fight does not read that
+  word, so it is unchanged. Off in an online session, where both games must make the same word from the same pads.
+- **Data Center and Evolution Z, what was added**: the item pages say each slot ("Slot 3: ...", the eighth "Special
+  slot: ..."); the menu of a saved character starts with its name; a password that gives nothing says "Wrong
+  password"; a password is read in the window's two lines of 17. In Customize, the character's experience, the item
+  set when the menu opens, "unavailable" on Distribute Z Points at the last level, the special items' tab, the hints
+  for left and right, and the Z points' digit by name (units, tens ...).
 - **The rival's place on request** (`say_foe`, F5 from player 1's side, F6 from player 2's): "Player 2: 34 meters,
   ahead and to the right, 12 meters above". The distance is in metres (the units of `src/battle/btl_char_move.h`), from
   the two fighters' pose blocks (`fighter + 0x10`); the direction is in eight steps of 45 degrees, from the camera's
@@ -3256,6 +3271,11 @@ messages (the menus, the Evolution Z and Shenron lines, the boot screens, the on
 settings explanations, and the long ones); the eight saga names and the 48 episode names are translated (from the English list,
 in the game's order, 3, 4, 7, 5, 16, 5, 4, 4 episodes; English says that list's names, kept in `kHistNames`), and the
 rest of the lines of the game are the disc's own. Written without a speaker of those languages to read them.
+
+**European Portuguese.** `port/lang/a11y_pt.txt` has every line of `a11y_es.txt` (the same keys), the sagas and
+episodes included; the game's own text is not in it (a player's `a11y_pt_own.txt` is for that). The lines of the
+Data Center, Evolution Z, the fight's alerts and the online screens were played with NVDA by a Portuguese player; the
+others were translated from the English and the Spanish. `a11y_lang="pt"` picks it, or the system's language.
 
 **Not run.** This was written and checked without the game's build or a screen reader: the changed files pass a
 syntax check with gcc (64-bit pointers), the new structures' offsets were checked with 4-byte pointers, and the
