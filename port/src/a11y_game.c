@@ -3826,6 +3826,12 @@ static int subtitle_read(int inBattle) {
     }
     return sMenuGuides || gPortShen != NULL;
 }
+/* gs/ui.cpp, the settings window's UI tab: a11y_menu_guides and a11y_story_subtitles changed there, taken at once
+   (the window has written them to bt3_settings.txt) */
+void PortA11y_ReadingSet(int menuGuides, int storySubtitles) {
+    sMenuGuides = menuGuides != 0;
+    sStorySubtitles = storySubtitles != 0;
+}
 /* gs/snd_adx.c, ADXT_StartAfs: the game started a stream (path: its file). */
 void PortA11y_StreamStart(const char *path) {
     const char *dir;
