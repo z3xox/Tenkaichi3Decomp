@@ -3809,7 +3809,8 @@ static int sVoiceBlank = -1000;  /* the blank the last voice with a shown line s
 static int sMenuVoices = 100;    /* bt3_settings.txt a11y_menu_voices, percent */
 static int sFightVoices = 100;   /* bt3_settings.txt a11y_fight_voices, percent (default: a11y_menu_voices) */
 static int sSubtitles = 1;        /* bt3_settings.txt a11y_subtitles: 1 says the lines a voice also says (the guides', the story's) */
-
+static int sMenuGuides = 1;       /* bt3_settings.txt a11y_menu_guides: 0 leaves the menus' guide lines (the voice that
+                                     talks as the cursor moves: "In the World Tour mode, ...") to the voice */
 /* gs/snd_adx.c, ADXT_StartAfs: the game started a stream (path: its file). */
 void PortA11y_StreamStart(const char *path) {
     const char *dir;
@@ -3922,6 +3923,9 @@ static void msg_window(void) {
         PortA11y_Note("message window in the character reference: not said (the page's menu and the voice sample draw the last comment's line again)");
     } else if (subtitle(first) && !sSubtitles) {
         PortA11y_Note("message window: a voice says it");
+    } else if (subtitle(first) && !sMenuGuides && !in_battle() && gPortShen == NULL) {
+        /* (a guide's line in a menu, with a11y_menu_guides=0; not the dragon's words) */
+        PortA11y_Note("message window: a menu guide's voice says it (a11y_menu_guides=0)");
     } else if (PortA11y_Utf8(text, sizeof(text), (const uint16_t *)shown) > 0) {
         PortA11y_Say(text, 0);
     }
@@ -6434,6 +6438,10 @@ static void shown_text(void) {
                 PortA11y_Note("text: a voice says it");
                 continue;
             }
+            if (!sMenuGuides && !in_battle() && gPortShen == NULL) {
+                PortA11y_Note("text: a menu guide's voice says it (a11y_menu_guides=0)");
+                continue;
+            }
             spoken = 1; /* (a subtitle is said even in a fight: a story scene's lines) */
         }
         for (j = n++; j > 0 && sShown[idx[j - 1]].order > e->order; j--) {
@@ -6913,6 +6921,7 @@ void PortA11y_GameTick(void) {
         v = Port_Setting("a11y_alerts_step", 0);
         sAlertStep = v <= 0 ? 0 : v < 5 ? 5 : v > 50 ? 50 : v;
         sSubtitles = Port_Setting("a11y_subtitles", 1) != 0;
+        sMenuGuides = Port_Setting("a11y_menu_guides", 1) != 0;
         sRadar = Port_Setting("a11y_radar", 0) != 0;
         sRadarSide = Port_Setting("a11y_radar_side", 1) == 2;
         sRadarFlip = Port_Setting("a11y_radar_flip", 0);
