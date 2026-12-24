@@ -1916,6 +1916,21 @@ Checked from the music player's output at a game speed of 120% (BT3_SND_DUMP, th
 of it is an exact copy of the original, advancing 1.000 per sample; on, 70% and 1.201. Not checked: by ear; the
 checkbox on screen.
 
+## Music louder than 16 bits is no longer cut off (2026-12-24)
+
+The game gives its music pan 0 on both channels, so `decode` (snd_adx.c) puts left + right on each speaker, and
+their sum was cut off at 16 bits: heard as distortion in loud passages. Measured over the disc's music (files 64974
+and on of the third archive): 20 of the 30 stereo streams go past the limit, in 0.1% to 1.1% of their samples and by
+up to 1.66 times; the title song in 1.1%. Now `decode` mixes at half level (`MIX_SCALE`), where the sum always fits,
+and `apply_volume` gives the factor back in the stream's gain, which SDL applies in floating point. At the game's
+own volume (-12.9 dB for the title song with the default options) the full sum fits the output. mp3 / wav / flac
+files do not pass here (snd_ma.c).
+
+Checked on Windows with the title song, from BT3_SND_DUMP (which is at half level now) and from the final mix (SDL's
+disk driver): before, 0.85% of the first 8 seconds' samples were cut off, by up to 12,100 of 32,768; now the song is
+the disc's left + right throughout, at the same loudness (-12.89 dB both). Not checked: Linux, macOS; by ear on
+other songs.
+
 ## The online name is remembered (2026-10-12)
 
 The settings file takes text besides numbers: `name="text"` lines, written after the numbers
