@@ -217,6 +217,12 @@ static void adx_coefs(uint32_t highpass, uint32_t rate, int *c1, int *c2) {
     *c2 = (int)(c * c * -4096.0);
 }
 
+/* The game gives its music pan 0 on both channels, so each speaker gets left + right, which can be more than 16 bits
+   hold: mixed at full level it was cut off there, heard as distortion. So decode() mixes at half level, where the
+   sum always fits, and apply_volume() gives the factor back in the stream's gain, which SDL applies in floating
+   point. */
+#define MIX_SCALE 0.5f
+
 /* Decodes up to `frames` 32-sample frames at p->pos (a multiple of 32) into interleaved stereo; returns samples. */
 static int decode(Player *p, int16_t *out, int frames) {
     int n = 0, f, ch, i;
@@ -225,8 +231,8 @@ static int decode(Player *p, int16_t *out, int frames) {
     for (ch = 0; ch < 2; ch++) { /* pan per input channel */
         int pan = p->pan[ch] != PAN_AUTO ? p->pan[ch] : p->channels == 1 ? 0 : ch == 0 ? -15 : 15;
         if (sMono) { pan = 0; }
-        gl[ch] = pan <= 0 ? 1.0f : (float)(15 - pan) / 15.0f;
-        gr[ch] = pan >= 0 ? 1.0f : (float)(15 + pan) / 15.0f;
+        gl[ch] = (pan <= 0 ? 1.0f : (float)(15 - pan) / 15.0f) * MIX_SCALE;
+        gr[ch] = (pan >= 0 ? 1.0f : (float)(15 + pan) / 15.0f) * MIX_SCALE;
     }
     for (f = 0; f < frames; f++) {
         uint32_t end = p->loop ? p->loopEnd : p->total, index = p->pos / 32;
@@ -425,7 +431,7 @@ static float player_gain(Player *p) {
 
 static void apply_volume(Player *p) {
     if (p->stream != NULL) {
-        SDL_SetAudioStreamGain(p->stream, player_gain(p));
+        SDL_SetAudioStreamGain(p->stream, player_gain(p) / MIX_SCALE); /* (decode mixes at that level) */
     }
     if (p->ma != NULL) {
         PortMa_SetVolume(p->ma, player_gain(p)); /* the same figure, on the miniaudio side */
